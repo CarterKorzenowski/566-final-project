@@ -1,0 +1,7 @@
+smolagents[litellm]
+
+# Other requirements:
+    # python -m venv .venv
+    # source .venv/bin/activate
+    # ollama pull qwen2.5-coder:3b
+    # git clone https://github.com/huggingface/smolagents.git
