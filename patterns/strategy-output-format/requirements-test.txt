@@ -1,0 +1,16 @@
+# Everything needed to re-run the Strategy validation (tests, probe, speed check).
+# Install into the repo's venv:  pip install -r patterns/strategy-output-format/requirements-test.txt
+smolagents[litellm]==1.26.0   # the original (baseline) version; the refactored copy lives in ./src
+pytest
+numpy
+pandas
+scipy
+sympy
+scikit-learn
+pytest-datadir
+pytest-timeout
+ipython
+pillow
+mcp
+ddgs
+gradio

@@ -1,1 +1,14 @@
 proposal*
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local-only verification tools and outputs in pattern folders (run locally, not uploaded)
+patterns/*/checks/
+patterns/*/results/
+patterns/*/run_demo.py
+patterns/*/PROVENANCE.md
+patterns/*/README-full.md
