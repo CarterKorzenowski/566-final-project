@@ -22,6 +22,14 @@ PROVIDER_DEFAULTS = {
     "codex": {
         "model": "openai/gpt-5-codex",
         "api_base": None,
+        "api_key_env": "OPENAI_API_KEY",
+    },
+    "gemini": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        # "model": "gemini/gemini-3.8-flash",
+        # "model": "gemini/gemini-4-hydrogen",
+        "api_base": None,
+        "api_key_env": "GEMINI_API_KEY",
     },
 }
 OUTPUT_SCHEMA_PATH = WORKSPACE / "llm_pipeline" / "output_schemas" / "pattern_analysis.json"
@@ -65,8 +73,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--api-key-env",
-        default="OPENAI_API_KEY",
-        help="Environment variable containing the Codex API key.",
+        default=None,
+        help="Override the provider's default API-key environment variable.",
     )
     parser.add_argument(
         "--runs-dir",
@@ -237,6 +245,8 @@ def validate_analysis(
             symbols = location["symbols"]
             if not isinstance(symbols, list) or any(not isinstance(symbol, str) for symbol in symbols):
                 raise ValueError(f"Invalid symbol list for {path}.")
+            print("set(symbols): ", set(symbols))
+            print("known_symbols[path]: ", known_symbols[path])
             unknown_symbols = set(symbols) - known_symbols[path]
             if unknown_symbols:
                 raise ValueError(
@@ -255,15 +265,21 @@ def model_settings(args: argparse.Namespace) -> dict:
         "model": args.model or defaults["model"],
         "api_base": args.api_base or defaults["api_base"],
     }
-    if args.provider == "codex":
+    if args.provider in ("codex", "gemini"):
         load_dotenv(WORKSPACE / ".env")
-        api_key = os.environ.get(args.api_key_env)
-        if not api_key:
+        key_env = args.api_key_env or defaults["api_key_env"]
+        api_key = os.environ.get(key_env)
+        if args.provider == "codex" and not api_key:
             for name in ("CODEX_API_KEY", "OPENAI_API_KEY"):
                 api_key = os.environ.get(name)
                 if api_key:
                     break
         if not api_key:
+            if args.provider == "gemini":
+                raise EnvironmentError(
+                    f"Gemini requires an API key in the workspace .env file or "
+                    f"process environment variable {key_env}."
+                )
             raise EnvironmentError(
                 "Codex requires an API key in the workspace .env file or process "
                 "environment (OPENAI_API_KEY or CODEX_API_KEY)."
@@ -321,10 +337,26 @@ def call_llm(
             "`pip install 'smolagents[litellm]'`."
         ) from error
 
+    if provider == "gemini":
+        response_format = {
+            "type": "json_schema",
+            "json_schema": {
+                "name": "pattern_analysis",
+                "schema": {
+                    key: value
+                    for key, value in schema.items()
+                    if key != "$schema"
+                },
+                "strict": True,
+            },
+        }
+    else:
+        response_format = {"type": "json_object"}
+
     response = litellm.completion(
         model=settings["model"],
         messages=[{"role": "user", "content": prompt}],
-        response_format={"type": "json_object"},
+        response_format=response_format,
         **{
             key: value
             for key, value in settings.items()
@@ -405,7 +437,12 @@ def main() -> None:
 
     inventory = inventory_as_dict(source_dir)
     known_symbols = {
-        module.path: set(module.classes + module.functions)
+        module.path: set(
+            module.classes
+            + module.functions
+            + module.qualified_methods
+            + module.module_variables
+        )
         for module in modules
     }
     batches = build_batches(source_dir, modules, args.max_batch_chars)

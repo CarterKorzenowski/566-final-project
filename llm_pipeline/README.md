@@ -64,7 +64,7 @@ runs/
 ## Code-only inventory
 
 The inventory stage creates an AST-based index of modules, classes, functions,
-imports, and line counts. It does not call a model:
+class-qualified methods, module-level bindings, imports, and line counts. It does not call a model:
 
 ```bash
 python llm_pipeline/architecture_analysis.py
@@ -91,11 +91,39 @@ Then run the analysis:
 python llm_pipeline/llm_pattern_analysis.py --provider qwen
 ```
 
+Each analysis batch contains a single source file (a large file may span
+multiple batches). To continue from a file after an interrupted run, pass that
+run directory and the source-relative file path:
+
+```bash
+python llm_pipeline/llm_pattern_analysis.py \
+  --provider gemini \
+  --resume-from llm_pipeline/runs/<previous-run> \
+  --start-from agents.py
+```
+
+The new run revalidates and reuses the saved responses for files before
+`agents.py`, then processes that file and the remaining modules. The previous
+run must contain prompts and responses for all earlier files; source file paths
+and line counts must match. New runs also record source hashes for stronger
+resume checks.
+
 Codex remains optional:
 
 ```bash
 python llm_pipeline/llm_pattern_analysis.py --provider codex
 ```
+
+Google AI Studio Gemini is also available. Store `GEMINI_API_KEY` in the
+workspace `.env` file and select the provider:
+
+```bash
+python llm_pipeline/llm_pattern_analysis.py --provider gemini
+```
+
+The default Gemini model is `gemini/gemini-2.5-flash`. Override the model with
+`--model gemini/<model-id>` or the key variable with `--api-key-env`. Gemini
+requests use LiteLLM's strict JSON Schema response format; Codex uses JSON mode.
 
 The run directory stores prompts, raw model responses, source inventory,
 metadata, and the final `pattern_analysis.json`. Use `--max-batch-chars` to

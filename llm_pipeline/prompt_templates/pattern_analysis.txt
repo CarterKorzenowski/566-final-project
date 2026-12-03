@@ -19,6 +19,9 @@ This is analysis only: do not produce a patch or modify any source. Rank applica
 For every ranked item:
 - Identify one or two real locations in the supplied source code.
 - Cite concrete classes or functions and explain the code evidence.
+- In each location's `symbols` list, use the exact names shown in the source inventory.
+  Qualify methods as `ClassName.method_name` (or `Outer.Inner.method_name` for
+  nested classes); use bare names for classes, functions, and module-level bindings.
 - Explain the likely structural benefit.
 - Explain behavior-preservation risks.
 - Describe a test that would help verify behavior preservation.
