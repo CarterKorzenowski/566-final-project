@@ -1,0 +1,11 @@
+[03:12:19] reference checks on 'baseline' (cached after the first time)
+[03:12:19] stage 1: reusing runs/qwen7b-baseline/stage1/plan.json (4 targets)
+[03:13:48] step 1 (Chain of Responsibility -> evaluate_ast) attempt 1: REFACTORING
+[03:14:54] step 2 (Strategy -> instance_to_source) attempt 1: REFACTORING
+[03:16:02] step 3 (Factory -> DockerExecutor.__init__) attempt 1: NO STRUCTURAL GAIN
+[03:17:10] step 3 (Factory -> DockerExecutor.__init__) attempt 2: REFACTORING
+[03:18:21] step 4 (Command -> CodeAgent._step_stream) attempt 1: NO STRUCTURAL GAIN
+[03:18:50] step 4 (Command -> CodeAgent._step_stream) attempt 2: INVALID [The new code uses names that are not defined (or redefines names):]
+[03:20:06] step 4 (Command -> CodeAgent._step_stream) attempt 3: REFACTORING
+[03:20:06] full validation of the final code
+[03:21:15] done in 8.9 min: 4 steps kept. See ~/cis566-final/final-pipeline/runs/codex-on-qwen7b-plan/summary.md

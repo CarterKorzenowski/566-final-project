@@ -1,0 +1,14 @@
+[04:32:20] reference checks on 'run/codex-baseline' (cached after the first time)
+[04:33:20] stage 1: 8 targets (Chain of Responsibility -> evaluate_call, Chain of Responsibility -> get_clean_message_list, Strategy -> CodeAgent._step_stream, Strategy -> evaluate_augassign, Factory -> tool, Factory -> instance_to_source, Command -> evaluate_class_def, Command -> evaluate_condition)
+[04:34:34] step 1 (Chain of Responsibility -> evaluate_call) attempt 1: REFACTORING
+[04:35:54] step 2 (Chain of Responsibility -> get_clean_message_list) attempt 1: REFACTORING
+[04:36:26] step 3 (Strategy -> CodeAgent._step_stream) attempt 1: INVALID [The new code uses names that are not defined (or redefines names):]
+[04:37:40] step 3 (Strategy -> CodeAgent._step_stream) attempt 2: NOT A REFACTORING
+[04:38:57] step 3 (Strategy -> CodeAgent._step_stream) attempt 3: REFACTORING
+[04:40:04] step 4 (Strategy -> evaluate_augassign) attempt 1: REFACTORING
+[04:41:12] step 5 (Factory -> tool) attempt 1: REFACTORING
+[04:42:17] step 6 (Factory -> instance_to_source) attempt 1: REFACTORING
+[04:43:27] step 7 (Command -> evaluate_class_def) attempt 1: REFACTORING
+[04:44:30] step 8 (Command -> evaluate_condition) attempt 1: REFACTORING
+[04:44:30] full validation of the final code
+[04:45:54] done in 13.6 min: 8 steps kept. See ~/cis566-final/final-pipeline/runs/codex-baseline-round2/summary.md

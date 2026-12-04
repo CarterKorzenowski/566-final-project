@@ -1,0 +1,74 @@
+{
+ "model": "codex",
+ "order": [
+  "Chain of Responsibility",
+  "Strategy",
+  "Factory",
+  "Command"
+ ],
+ "plan": [
+  {
+   "pattern": "Chain of Responsibility",
+   "file": "src/smolagents/local_python_executor.py",
+   "qualname": "evaluate_call",
+   "ccn": 34,
+   "reason": "It tries several AST callable forms in sequence, with the first matching form determining how the function is resolved."
+  },
+  {
+   "pattern": "Chain of Responsibility",
+   "file": "src/smolagents/models.py",
+   "qualname": "get_clean_message_list",
+   "ccn": 16,
+   "reason": "It processes different message content shapes and image handling cases in sequence, where the matching case determines how each element is converted."
+  },
+  {
+   "pattern": "Strategy",
+   "file": "src/smolagents/agents.py",
+   "qualname": "CodeAgent._step_stream",
+   "ccn": 21,
+   "reason": "Its behavior switches between streaming and non-streaming model generation, making those interchangeable output strategies."
+  },
+  {
+   "pattern": "Strategy",
+   "file": "src/smolagents/local_python_executor.py",
+   "qualname": "evaluate_augassign",
+   "ccn": 15,
+   "reason": "It selects an arithmetic algorithm based on the augmented assignment operator."
+  },
+  {
+   "pattern": "Factory",
+   "file": "src/smolagents/tools.py",
+   "qualname": "tool",
+   "ccn": 16,
+   "reason": "It constructs and configures a Tool subclass from a function\u2019s schema and signature."
+  },
+  {
+   "pattern": "Factory",
+   "file": "src/smolagents/utils.py",
+   "qualname": "instance_to_source",
+   "ccn": 30,
+   "reason": "It chooses how to construct class source fragments based on the instance\u2019s attributes, methods, and base class."
+  },
+  {
+   "pattern": "Command",
+   "file": "src/smolagents/local_python_executor.py",
+   "qualname": "evaluate_class_def",
+   "ccn": 24,
+   "reason": "It dispatches class body statements by AST node type and performs a distinct operation for each."
+  },
+  {
+   "pattern": "Command",
+   "file": "src/smolagents/local_python_executor.py",
+   "qualname": "evaluate_condition",
+   "ccn": 15,
+   "reason": "It dispatches comparison operators to different evaluation operations, each of which could be represented as an executable command."
+  }
+ ],
+ "problems": [],
+ "usage": {
+  "input_tokens": 21828,
+  "output_tokens": 465,
+  "llm_seconds": 11.2
+ },
+ "patterns_without_target": []
+}

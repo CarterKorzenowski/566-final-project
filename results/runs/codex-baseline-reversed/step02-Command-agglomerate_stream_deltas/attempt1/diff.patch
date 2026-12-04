@@ -1,0 +1,114 @@
+diff --git a/src/smolagents/models.py b/src/smolagents/models.py
+index b0aea59..35d9727 100644
+--- a/src/smolagents/models.py
++++ b/src/smolagents/models.py
+@@ -217,34 +217,41 @@ class ChatMessageStreamDelta:
+     token_usage: TokenUsage | None = None
+ 
+ 
+-def agglomerate_stream_deltas(
+-    stream_deltas: list[ChatMessageStreamDelta], role: MessageRole = MessageRole.ASSISTANT
+-) -> ChatMessage:
+-    """
+-    Agglomerate a list of stream deltas into a single stream delta.
+-    """
+-    accumulated_tool_calls: dict[int, ChatMessageToolCallStreamDelta] = {}
+-    accumulated_content = ""
+-    total_input_tokens = 0
+-    total_output_tokens = 0
+-    for stream_delta in stream_deltas:
++@dataclass
++class _StreamDeltaAccumulator:
++    accumulated_tool_calls: dict[int, ChatMessageToolCallStreamDelta]
++    accumulated_content: str
++    total_input_tokens: int
++    total_output_tokens: int
++
++
++class _TokenUsageDeltaCommand:
++    def execute(self, accumulator: _StreamDeltaAccumulator, stream_delta: ChatMessageStreamDelta) -> None:
+         if stream_delta.token_usage:
+-            total_input_tokens += stream_delta.token_usage.input_tokens
+-            total_output_tokens += stream_delta.token_usage.output_tokens
++            accumulator.total_input_tokens += stream_delta.token_usage.input_tokens
++            accumulator.total_output_tokens += stream_delta.token_usage.output_tokens
++
++
++class _ContentDeltaCommand:
++    def execute(self, accumulator: _StreamDeltaAccumulator, stream_delta: ChatMessageStreamDelta) -> None:
+         if stream_delta.content:
+-            accumulated_content += stream_delta.content
++            accumulator.accumulated_content += stream_delta.content
++
++
++class _ToolCallsDeltaCommand:
++    def execute(self, accumulator: _StreamDeltaAccumulator, stream_delta: ChatMessageStreamDelta) -> None:
+         if stream_delta.tool_calls:
+             for tool_call_delta in stream_delta.tool_calls:  # ?ormally there should be only one call at a time
+                 # Extend accumulated_tool_calls list to accommodate the new tool call if needed
+                 if tool_call_delta.index is not None:
+-                    if tool_call_delta.index not in accumulated_tool_calls:
+-                        accumulated_tool_calls[tool_call_delta.index] = ChatMessageToolCallStreamDelta(
++                    if tool_call_delta.index not in accumulator.accumulated_tool_calls:
++                        accumulator.accumulated_tool_calls[tool_call_delta.index] = ChatMessageToolCallStreamDelta(
+                             id=tool_call_delta.id,
+                             type=tool_call_delta.type,
+                             function=ChatMessageToolCallFunction(name="", arguments=""),
+                         )
+                     # Update the tool call at the specific index
+-                    tool_call = accumulated_tool_calls[tool_call_delta.index]
++                    tool_call = accumulator.accumulated_tool_calls[tool_call_delta.index]
+                     if tool_call_delta.id:
+                         tool_call.id = tool_call_delta.id
+                     if tool_call_delta.type:
+@@ -257,9 +264,33 @@ def agglomerate_stream_deltas(
+                 else:
+                     raise ValueError(f"Tool call index is not provided in tool delta: {tool_call_delta}")
+ 
++
++_STREAM_DELTA_COMMANDS = (
++    _TokenUsageDeltaCommand(),
++    _ContentDeltaCommand(),
++    _ToolCallsDeltaCommand(),
++)
++
++
++def agglomerate_stream_deltas(
++    stream_deltas: list[ChatMessageStreamDelta], role: MessageRole = MessageRole.ASSISTANT
++) -> ChatMessage:
++    """
++    Agglomerate a list of stream deltas into a single stream delta.
++    """
++    accumulator = _StreamDeltaAccumulator(
++        accumulated_tool_calls={},
++        accumulated_content="",
++        total_input_tokens=0,
++        total_output_tokens=0,
++    )
++    for stream_delta in stream_deltas:
++        for command in _STREAM_DELTA_COMMANDS:
++            command.execute(accumulator, stream_delta)
++
+     return ChatMessage(
+         role=role,
+-        content=accumulated_content,
++        content=accumulator.accumulated_content,
+         tool_calls=[
+             ChatMessageToolCall(
+                 function=ChatMessageToolCallFunction(
+@@ -269,12 +300,12 @@ def agglomerate_stream_deltas(
+                 id=tool_call_stream_delta.id or "",
+                 type="function",
+             )
+-            for tool_call_stream_delta in accumulated_tool_calls.values()
++            for tool_call_stream_delta in accumulator.accumulated_tool_calls.values()
+             if tool_call_stream_delta.function
+         ],
+         token_usage=TokenUsage(
+-            input_tokens=total_input_tokens,
+-            output_tokens=total_output_tokens,
++            input_tokens=accumulator.total_input_tokens,
++            output_tokens=accumulator.total_output_tokens,
+         ),
+     )
+ 

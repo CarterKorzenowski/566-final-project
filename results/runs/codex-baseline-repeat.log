@@ -1,0 +1,15 @@
+[03:55:46] reference checks on 'baseline' (cached after the first time)
+[03:55:46] stage 1: reusing runs/codex-baseline/stage1/plan.json (8 targets)
+[03:57:15] step 1 (Chain of Responsibility -> evaluate_ast) attempt 1: REFACTORING
+[03:58:36] step 2 (Chain of Responsibility -> SafeSerializer.to_json_safe) attempt 1: REFACTORING
+[03:59:08] step 3 (Strategy -> CodeAgent._step_stream) attempt 1: INVALID [The new code uses names that are not defined (or redefines names):]
+[04:00:27] step 3 (Strategy -> CodeAgent._step_stream) attempt 2: NO STRUCTURAL GAIN
+[04:00:46] step 3 (Strategy -> CodeAgent._step_stream) attempt 3: INVALID [Your code has a syntax error: expected 'except' or 'finally' block (line 38 of the block)]
+[04:00:46] step 3: not accepted; reset to the last kept commit
+[04:01:54] step 4 (Strategy -> _parse_type_hint) attempt 1: REFACTORING
+[04:03:02] step 5 (Factory -> Tool.validate_arguments) attempt 1: REFACTORING
+[04:04:14] step 6 (Factory -> DockerExecutor.__init__) attempt 1: REFACTORING
+[04:05:12] step 7 (Command -> evaluate_import) attempt 1: REFACTORING
+[04:06:23] step 8 (Command -> agglomerate_stream_deltas) attempt 1: REFACTORING
+[04:06:23] full validation of the final code
+[04:07:33] done in 11.8 min: 7 steps kept. See ~/cis566-final/final-pipeline/runs/codex-baseline-repeat/summary.md

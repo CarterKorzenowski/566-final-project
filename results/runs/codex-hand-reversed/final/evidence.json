@@ -1,0 +1,18 @@
+{
+ "import_ok": true,
+ "tests_s": 36.6,
+ "traces_s": 12.7,
+ "recording_s": 0.9,
+ "targeted_s": 3.7,
+ "tests_passed_reference": 927,
+ "tests_passed": 934,
+ "test_regressions": 0,
+ "tests_only_pass": true,
+ "traces_total": 15,
+ "traces_identical": 15,
+ "recording_cases": 12741,
+ "recording_differences": 0,
+ "targeted_regressions": 0,
+ "behavior_preserved": true,
+ "feedback": ""
+}

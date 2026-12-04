@@ -1,0 +1,74 @@
+{
+ "model": "codex",
+ "order": [
+  "Chain of Responsibility",
+  "Strategy",
+  "Factory",
+  "Command"
+ ],
+ "plan": [
+  {
+   "pattern": "Chain of Responsibility",
+   "file": "src/smolagents/local_python_executor.py",
+   "qualname": "evaluate_ast",
+   "ccn": 58,
+   "reason": "It dispatches through an ordered sequence of AST node type checks, so handlers can claim supported nodes while preserving first-match behavior."
+  },
+  {
+   "pattern": "Chain of Responsibility",
+   "file": "src/smolagents/serialization.py",
+   "qualname": "SafeSerializer.to_json_safe",
+   "ccn": 43,
+   "reason": "It tries type-specific serialization cases in sequence, where the first matching type determines the conversion."
+  },
+  {
+   "pattern": "Strategy",
+   "file": "src/smolagents/models.py",
+   "qualname": "get_clean_message_list",
+   "ccn": 16,
+   "reason": "Its image and text transformations vary with conversion settings, making those selectable behaviors candidates for separate strategies."
+  },
+  {
+   "pattern": "Strategy",
+   "file": "src/smolagents/_function_type_hints_utils.py",
+   "qualname": "_parse_type_hint",
+   "ccn": 19,
+   "reason": "It selects a schema-conversion algorithm based on the type hint\u2019s origin, a family of interchangeable conversion behaviors."
+  },
+  {
+   "pattern": "Factory",
+   "file": "src/smolagents/serialization.py",
+   "qualname": "SafeSerializer.from_json_safe",
+   "ccn": 28,
+   "reason": "It selects the object to construct from the serialized type marker, so a marker-to-decoder factory can replace the conditional dispatch."
+  },
+  {
+   "pattern": "Factory",
+   "file": "src/smolagents/remote_executors.py",
+   "qualname": "DockerExecutor.__init__",
+   "ccn": 18,
+   "reason": "It conditionally finds, builds, and configures a Docker image and container, which could be delegated to factories for the selected setup path."
+  },
+  {
+   "pattern": "Command",
+   "file": "src/smolagents/local_python_executor.py",
+   "qualname": "evaluate_import",
+   "ccn": 16,
+   "reason": "It dispatches between import statement forms and executes a distinct operation for each, which can be represented by executable command handlers."
+  },
+  {
+   "pattern": "Command",
+   "file": "src/smolagents/models.py",
+   "qualname": "agglomerate_stream_deltas",
+   "ccn": 17,
+   "reason": "It applies distinct updates for token usage, content, and tool-call deltas, which could be encapsulated as executable commands."
+  }
+ ],
+ "problems": [],
+ "usage": {
+  "input_tokens": 43698,
+  "output_tokens": 1019,
+  "llm_seconds": 23.2
+ },
+ "patterns_without_target": []
+}

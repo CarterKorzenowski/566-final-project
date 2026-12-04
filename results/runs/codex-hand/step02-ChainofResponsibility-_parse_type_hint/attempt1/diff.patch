@@ -1,0 +1,115 @@
+diff --git a/src/smolagents/_function_type_hints_utils.py b/src/smolagents/_function_type_hints_utils.py
+index e8102ea..0d18ac5 100644
+--- a/src/smolagents/_function_type_hints_utils.py
++++ b/src/smolagents/_function_type_hints_utils.py
+@@ -323,11 +323,18 @@ def _convert_type_hints_to_json_schema(func: Callable, error_on_missing_type_hin
+     return schema
+ 
+ 
+-def _parse_type_hint(hint: type) -> dict:
+-    origin = get_origin(hint)
+-    args = get_args(hint)
++_NOT_HANDLED = object()
++
++
++class _TypeHintHandler:
++    def handle(self, hint: type, origin: Any, args: tuple) -> Any:
++        return _NOT_HANDLED
++
+ 
+-    if origin is None:
++class _PlainTypeHintHandler(_TypeHintHandler):
++    def handle(self, hint: type, origin: Any, args: tuple) -> Any:
++        if origin is not None:
++            return _NOT_HANDLED
+         try:
+             return _get_json_schema_type(hint)
+         except KeyError:
+@@ -336,17 +343,27 @@ def _parse_type_hint(hint: type) -> dict:
+                 hint,
+             )
+ 
+-    elif origin is Union or (hasattr(types, "UnionType") and origin is types.UnionType):
+-        return _parse_union_type(args)
+ 
+-    elif origin is list:
++class _UnionTypeHintHandler(_TypeHintHandler):
++    def handle(self, hint: type, origin: Any, args: tuple) -> Any:
++        if origin is Union or (hasattr(types, "UnionType") and origin is types.UnionType):
++            return _parse_union_type(args)
++        return _NOT_HANDLED
++
++
++class _ListTypeHintHandler(_TypeHintHandler):
++    def handle(self, hint: type, origin: Any, args: tuple) -> Any:
++        if origin is not list:
++            return _NOT_HANDLED
+         if not args:
+             return {"type": "array"}
+-        else:
+-            # Lists can only have a single type argument, so recurse into it
+-            return {"type": "array", "items": _parse_type_hint(args[0])}
++        return {"type": "array", "items": _parse_type_hint(args[0])}
+ 
+-    elif origin is tuple:
++
++class _TupleTypeHintHandler(_TypeHintHandler):
++    def handle(self, hint: type, origin: Any, args: tuple) -> Any:
++        if origin is not tuple:
++            return _NOT_HANDLED
+         if not args:
+             return {"type": "array"}
+         if len(args) == 1:
+@@ -365,22 +382,46 @@ def _parse_type_hint(hint: type) -> dict:
+             )
+         return {"type": "array", "prefixItems": [_parse_type_hint(t) for t in args]}
+ 
+-    elif origin is dict:
+-        # The JSON equivalent to a dict is 'object', which mandates that all keys are strings
+-        # However, we can specify the type of the dict values with "additionalProperties"
++
++class _DictTypeHintHandler(_TypeHintHandler):
++    def handle(self, hint: type, origin: Any, args: tuple) -> Any:
++        if origin is not dict:
++            return _NOT_HANDLED
+         out = {"type": "object"}
+         if len(args) == 2:
+             out["additionalProperties"] = _parse_type_hint(args[1])
+         return out
+ 
+-    elif origin is Literal:
++
++class _LiteralTypeHintHandler(_TypeHintHandler):
++    def handle(self, hint: type, origin: Any, args: tuple) -> Any:
++        if origin is not Literal:
++            return _NOT_HANDLED
+         literal_types = set(type(arg) for arg in args)
+         final_type = _parse_union_type(literal_types)
+-
+-        # None literal value is represented by 'nullable' field set by _parse_union_type
+         final_type.update({"enum": [arg for arg in args if arg is not None]})
+         return final_type
+ 
++
++_TYPE_HINT_HANDLERS = (
++    _PlainTypeHintHandler(),
++    _UnionTypeHintHandler(),
++    _ListTypeHintHandler(),
++    _TupleTypeHintHandler(),
++    _DictTypeHintHandler(),
++    _LiteralTypeHintHandler(),
++)
++
++
++def _parse_type_hint(hint: type) -> dict:
++    origin = get_origin(hint)
++    args = get_args(hint)
++
++    for handler in _TYPE_HINT_HANDLERS:
++        result = handler.handle(hint, origin, args)
++        if result is not _NOT_HANDLED:
++            return result
++
+     raise TypeHintParsingException("Couldn't parse this type hint, likely due to a custom class or object: ", hint)
+ 
+ 

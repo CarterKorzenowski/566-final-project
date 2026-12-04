@@ -1,0 +1,103 @@
+diff --git a/src/smolagents/_function_type_hints_utils.py b/src/smolagents/_function_type_hints_utils.py
+index e8102ea..cdacf4d 100644
+--- a/src/smolagents/_function_type_hints_utils.py
++++ b/src/smolagents/_function_type_hints_utils.py
+@@ -323,11 +323,13 @@ def _convert_type_hints_to_json_schema(func: Callable, error_on_missing_type_hin
+     return schema
+ 
+ 
+-def _parse_type_hint(hint: type) -> dict:
+-    origin = get_origin(hint)
+-    args = get_args(hint)
++class _TypeHintParsingStrategy:
++    def parse(self, hint: type, args: tuple) -> dict:
++        raise NotImplementedError
+ 
+-    if origin is None:
++
++class _DirectTypeHintParsingStrategy(_TypeHintParsingStrategy):
++    def parse(self, hint: type, args: tuple) -> dict:
+         try:
+             return _get_json_schema_type(hint)
+         except KeyError:
+@@ -336,17 +338,23 @@ def _parse_type_hint(hint: type) -> dict:
+                 hint,
+             )
+ 
+-    elif origin is Union or (hasattr(types, "UnionType") and origin is types.UnionType):
++
++class _UnionTypeHintParsingStrategy(_TypeHintParsingStrategy):
++    def parse(self, hint: type, args: tuple) -> dict:
+         return _parse_union_type(args)
+ 
+-    elif origin is list:
++
++class _ListTypeHintParsingStrategy(_TypeHintParsingStrategy):
++    def parse(self, hint: type, args: tuple) -> dict:
+         if not args:
+             return {"type": "array"}
+         else:
+             # Lists can only have a single type argument, so recurse into it
+             return {"type": "array", "items": _parse_type_hint(args[0])}
+ 
+-    elif origin is tuple:
++
++class _TupleTypeHintParsingStrategy(_TypeHintParsingStrategy):
++    def parse(self, hint: type, args: tuple) -> dict:
+         if not args:
+             return {"type": "array"}
+         if len(args) == 1:
+@@ -365,7 +373,9 @@ def _parse_type_hint(hint: type) -> dict:
+             )
+         return {"type": "array", "prefixItems": [_parse_type_hint(t) for t in args]}
+ 
+-    elif origin is dict:
++
++class _DictTypeHintParsingStrategy(_TypeHintParsingStrategy):
++    def parse(self, hint: type, args: tuple) -> dict:
+         # The JSON equivalent to a dict is 'object', which mandates that all keys are strings
+         # However, we can specify the type of the dict values with "additionalProperties"
+         out = {"type": "object"}
+@@ -373,7 +383,9 @@ def _parse_type_hint(hint: type) -> dict:
+             out["additionalProperties"] = _parse_type_hint(args[1])
+         return out
+ 
+-    elif origin is Literal:
++
++class _LiteralTypeHintParsingStrategy(_TypeHintParsingStrategy):
++    def parse(self, hint: type, args: tuple) -> dict:
+         literal_types = set(type(arg) for arg in args)
+         final_type = _parse_union_type(literal_types)
+ 
+@@ -381,7 +393,30 @@ def _parse_type_hint(hint: type) -> dict:
+         final_type.update({"enum": [arg for arg in args if arg is not None]})
+         return final_type
+ 
+-    raise TypeHintParsingException("Couldn't parse this type hint, likely due to a custom class or object: ", hint)
++
++_TYPE_HINT_PARSING_STRATEGIES = {
++    None: _DirectTypeHintParsingStrategy(),
++    Union: _UnionTypeHintParsingStrategy(),
++    list: _ListTypeHintParsingStrategy(),
++    tuple: _TupleTypeHintParsingStrategy(),
++    dict: _DictTypeHintParsingStrategy(),
++    Literal: _LiteralTypeHintParsingStrategy(),
++}
++
++
++def _parse_type_hint(hint: type) -> dict:
++    origin = get_origin(hint)
++    args = get_args(hint)
++
++    if hasattr(types, "UnionType") and origin is types.UnionType:
++        strategy = _TYPE_HINT_PARSING_STRATEGIES[Union]
++    else:
++        strategy = _TYPE_HINT_PARSING_STRATEGIES.get(origin)
++
++    if strategy is None:
++        raise TypeHintParsingException("Couldn't parse this type hint, likely due to a custom class or object: ", hint)
++
++    return strategy.parse(hint, args)
+ 
+ 
+ def _parse_union_type(args: tuple[Any, ...]) -> dict:

@@ -1,0 +1,3 @@
+Behavior is preserved, but the refactoring does not make the code simpler enough: the target's cyclomatic complexity went from 28 to 28 and its cognitive complexity from 23 to 23; the most complex new function has CCN 0. The target's CCN must drop, its cognitive complexity must not rise, and no new function may be as complex as the original target.
+
+Send a corrected answer in the same format (both sections, complete code), written against the ORIGINAL function shown in the first message.

@@ -1,0 +1,124 @@
+diff --git a/src/smolagents/remote_executors.py b/src/smolagents/remote_executors.py
+index 1704a14..28d1b59 100644
+--- a/src/smolagents/remote_executors.py
++++ b/src/smolagents/remote_executors.py
+@@ -548,6 +548,52 @@ def _create_kernel_http(crate_kernel_endpoint: str, logger, headers: Optional[di
+     return r.json()["id"]
+ 
+ 
++def _create_docker_client(docker):
++    try:
++        return docker.from_env()
++    except docker.errors.DockerException as e:
++        raise RuntimeError("Could not connect to Docker daemon: make sure Docker is running.") from e
++
++
++def _build_docker_image(client, docker, image_name, dockerfile_content, logger):
++    logger.log(f"Building Docker image {image_name}...", level=LogLevel.INFO)
++    dockerfile_obj = BytesIO(dockerfile_content.encode("utf-8"))
++    _, build_logs = client.images.build(fileobj=dockerfile_obj, tag=image_name)
++    for log_chunk in build_logs:
++        if log_message := log_chunk.get("stream", "").rstrip():
++            logger.log(log_message, level=LogLevel.DEBUG)
++
++
++def _use_or_build_docker_image(client, docker, image_name, dockerfile_content, logger, build_new_image):
++    if not build_new_image:
++        try:
++            client.images.get(image_name)
++            logger.log(f"Using existing Docker image: {image_name}", level=LogLevel.INFO)
++        except docker.errors.ImageNotFound:
++            logger.log(f"Image {image_name} not found, building...", level=LogLevel.INFO)
++            build_new_image = True
++
++    if build_new_image:
++        _build_docker_image(client, docker, image_name, dockerfile_content, logger)
++
++
++_DOCKER_IMAGE_CREATORS = {
++    True: lambda client, docker, image_name, content, logger: _build_docker_image(
++        client, docker, image_name, content, logger
++    ),
++    False: lambda client, docker, image_name, content, logger: _use_or_build_docker_image(
++        client, docker, image_name, content, logger, False
++    ),
++}
++
++
++def _create_docker_image(client, docker, image_name, content, logger, build_new_image):
++    creator = _DOCKER_IMAGE_CREATORS.get(build_new_image)
++    if creator is None:
++        return _use_or_build_docker_image(client, docker, image_name, content, logger, build_new_image)
++    return creator(client, docker, image_name, content, logger)
++
++
+ class DockerExecutor(RemotePythonExecutor):
+     """
+     Remote Python code executor using Jupyter Kernel Gateway in a Docker container.
+@@ -603,45 +649,28 @@ class DockerExecutor(RemotePythonExecutor):
+             """
+         )
+ 
+-        # Initialize Docker
+-        try:
+-            self.client = docker.from_env()
+-        except docker.errors.DockerException as e:
+-            raise RuntimeError("Could not connect to Docker daemon: make sure Docker is running.") from e
++        self.client = _create_docker_client(docker)
+ 
+-        # Build and start container
+         try:
+-            # Check if image exists, unless forced to rebuild
+-            if not build_new_image:
+-                try:
+-                    self.client.images.get(self.image_name)
+-                    self.logger.log(f"Using existing Docker image: {self.image_name}", level=LogLevel.INFO)
+-                except docker.errors.ImageNotFound:
+-                    self.logger.log(f"Image {self.image_name} not found, building...", level=LogLevel.INFO)
+-                    build_new_image = True
+-
+-            if build_new_image:
+-                self.logger.log(f"Building Docker image {self.image_name}...", level=LogLevel.INFO)
+-                dockerfile_obj = BytesIO(self.dockerfile_content.encode("utf-8"))
+-                _, build_logs = self.client.images.build(fileobj=dockerfile_obj, tag=self.image_name)
+-                for log_chunk in build_logs:
+-                    # Only log non-empty messages
+-                    if log_message := log_chunk.get("stream", "").rstrip():
+-                        self.logger.log(log_message, level=LogLevel.DEBUG)
++            _create_docker_image(
++                self.client,
++                docker,
++                self.image_name,
++                self.dockerfile_content,
++                self.logger,
++                build_new_image,
++            )
+ 
+             self.logger.log(f"Starting container on {host}:{port}...", level=LogLevel.INFO)
+-            # Create base container parameters
+             container_kwargs = {}
+             if container_run_kwargs:
+                 container_kwargs.update(container_run_kwargs)
+ 
+-            # Ensure required port mapping and background running
+             if not isinstance(container_kwargs.get("ports"), dict):
+                 container_kwargs["ports"] = {}
+             container_kwargs["ports"]["8888/tcp"] = (host, port)
+             container_kwargs["detach"] = True
+ 
+-            # Generate auth token and pass it to the kernel gateway via the standard KG_AUTH_TOKEN env var
+             token = secrets.token_urlsafe(16)
+             env = container_kwargs.get("environment") or {}
+             if isinstance(env, list):
+@@ -659,11 +688,8 @@ class DockerExecutor(RemotePythonExecutor):
+                 retries += 1
+ 
+             self.base_url = f"http://{host}:{port}"
+-
+-            # Wait for Jupyter to start
+             self._wait_for_server(token)
+ 
+-            # Create new kernel via HTTP
+             self.kernel_id = _create_kernel_http(f"{self.base_url}/api/kernels?token={token}", self.logger)
+             self.ws_url = f"ws://{host}:{port}/api/kernels/{self.kernel_id}/channels?token={token}"
+ 

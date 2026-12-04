@@ -1,0 +1,297 @@
+diff --git a/src/smolagents/local_python_executor.py b/src/smolagents/local_python_executor.py
+index 8e150cd..9ddc992 100644
+--- a/src/smolagents/local_python_executor.py
++++ b/src/smolagents/local_python_executor.py
+@@ -1413,6 +1413,164 @@ def evaluate_delete(
+             raise InterpreterError(f"Deletion of {type(target).__name__} targets is not supported")
+ 
+ 
++NOT_HANDLED = object()
++
++
++class _ASTHandler(ABC):
++    @abstractmethod
++    def handle(self, expression, common_params, state, authorized_imports):
++        pass
++
++
++class _TypeHandler(_ASTHandler):
++    def __init__(self, node_type, evaluator):
++        self.node_type = node_type
++        self.evaluator = evaluator
++
++    def handle(self, expression, common_params, state, authorized_imports):
++        if isinstance(expression, self.node_type):
++            return self.evaluator(expression, common_params, state, authorized_imports)
++        return NOT_HANDLED
++
++
++def _evaluate_constant(expression, common_params, state, authorized_imports):
++    return expression.value
++
++
++def _evaluate_tuple(expression, common_params, state, authorized_imports):
++    return tuple(evaluate_ast(elt, *common_params) for elt in expression.elts)
++
++
++def _evaluate_starred(expression, common_params, state, authorized_imports):
++    return evaluate_ast(expression.value, *common_params)
++
++
++def _evaluate_break(expression, common_params, state, authorized_imports):
++    raise BreakException()
++
++
++def _evaluate_continue(expression, common_params, state, authorized_imports):
++    raise ContinueException()
++
++
++def _evaluate_dict(expression, common_params, state, authorized_imports):
++    keys = (evaluate_ast(k, *common_params) for k in expression.keys)
++    values = (evaluate_ast(v, *common_params) for v in expression.values)
++    return dict(zip(keys, values))
++
++
++def _evaluate_expr(expression, common_params, state, authorized_imports):
++    return evaluate_ast(expression.value, *common_params)
++
++
++def _evaluate_formatted_value(expression, common_params, state, authorized_imports):
++    value = evaluate_ast(expression.value, *common_params)
++    if not expression.format_spec:
++        return value
++    format_spec = evaluate_ast(expression.format_spec, *common_params)
++    return format(value, format_spec)
++
++
++def _evaluate_index(expression, common_params, state, authorized_imports):
++    return evaluate_ast(expression.value, *common_params)
++
++
++def _evaluate_joined_str(expression, common_params, state, authorized_imports):
++    return "".join([str(evaluate_ast(v, *common_params)) for v in expression.values])
++
++
++def _evaluate_list(expression, common_params, state, authorized_imports):
++    return [evaluate_ast(elt, *common_params) for elt in expression.elts]
++
++
++def _evaluate_ifexp(expression, common_params, state, authorized_imports):
++    test_val = evaluate_ast(expression.test, *common_params)
++    if test_val:
++        return evaluate_ast(expression.body, *common_params)
++    else:
++        return evaluate_ast(expression.orelse, *common_params)
++
++
++def _evaluate_slice(expression, common_params, state, authorized_imports):
++    return slice(
++        evaluate_ast(expression.lower, *common_params) if expression.lower is not None else None,
++        evaluate_ast(expression.upper, *common_params) if expression.upper is not None else None,
++        evaluate_ast(expression.step, *common_params) if expression.step is not None else None,
++    )
++
++
++def _evaluate_import_node(expression, common_params, state, authorized_imports):
++    return evaluate_import(expression, state, authorized_imports)
++
++
++def _evaluate_set(expression, common_params, state, authorized_imports):
++    return set(evaluate_ast(elt, *common_params) for elt in expression.elts)
++
++
++def _evaluate_return(expression, common_params, state, authorized_imports):
++    raise ReturnException(evaluate_ast(expression.value, *common_params) if expression.value else None)
++
++
++def _evaluate_pass(expression, common_params, state, authorized_imports):
++    return None
++
++
++_AST_HANDLERS = (
++    _TypeHandler(ast.Assign, lambda e, p, s, a: evaluate_assign(e, *p)),
++    _TypeHandler(ast.AnnAssign, lambda e, p, s, a: evaluate_annassign(e, *p)),
++    _TypeHandler(ast.AugAssign, lambda e, p, s, a: evaluate_augassign(e, *p)),
++    _TypeHandler(ast.Call, lambda e, p, s, a: evaluate_call(e, *p)),
++    _TypeHandler(ast.Constant, _evaluate_constant),
++    _TypeHandler(ast.Tuple, _evaluate_tuple),
++    _TypeHandler(ast.GeneratorExp, lambda e, p, s, a: evaluate_generatorexp(e, *p)),
++    _TypeHandler(ast.ListComp, lambda e, p, s, a: evaluate_listcomp(e, *p)),
++    _TypeHandler(ast.DictComp, lambda e, p, s, a: evaluate_dictcomp(e, *p)),
++    _TypeHandler(ast.SetComp, lambda e, p, s, a: evaluate_setcomp(e, *p)),
++    _TypeHandler(ast.UnaryOp, lambda e, p, s, a: evaluate_unaryop(e, *p)),
++    _TypeHandler(ast.Starred, _evaluate_starred),
++    _TypeHandler(ast.BoolOp, lambda e, p, s, a: evaluate_boolop(e, *p)),
++    _TypeHandler(ast.Break, _evaluate_break),
++    _TypeHandler(ast.Continue, _evaluate_continue),
++    _TypeHandler(ast.BinOp, lambda e, p, s, a: evaluate_binop(e, *p)),
++    _TypeHandler(ast.Compare, lambda e, p, s, a: evaluate_condition(e, *p)),
++    _TypeHandler(ast.Lambda, lambda e, p, s, a: evaluate_lambda(e, *p)),
++    _TypeHandler(ast.FunctionDef, lambda e, p, s, a: evaluate_function_def(e, *p)),
++    _TypeHandler(ast.Dict, _evaluate_dict),
++    _TypeHandler(ast.Expr, _evaluate_expr),
++    _TypeHandler(ast.For, lambda e, p, s, a: evaluate_for(e, *p)),
++    _TypeHandler(ast.FormattedValue, _evaluate_formatted_value),
++    _TypeHandler(ast.If, lambda e, p, s, a: evaluate_if(e, *p)),
++    _TypeHandler(ast.Index, _evaluate_index) if hasattr(ast, "Index") else None,
++    _TypeHandler(ast.JoinedStr, _evaluate_joined_str),
++    _TypeHandler(ast.List, _evaluate_list),
++    _TypeHandler(ast.Name, lambda e, p, s, a: evaluate_name(e, *p)),
++    _TypeHandler(ast.Subscript, lambda e, p, s, a: evaluate_subscript(e, *p)),
++    _TypeHandler(ast.IfExp, _evaluate_ifexp),
++    _TypeHandler(ast.Attribute, lambda e, p, s, a: evaluate_attribute(e, *p)),
++    _TypeHandler(ast.Slice, _evaluate_slice),
++    _TypeHandler(ast.While, lambda e, p, s, a: evaluate_while(e, *p)),
++    _TypeHandler((ast.Import, ast.ImportFrom), _evaluate_import_node),
++    _TypeHandler(ast.ClassDef, lambda e, p, s, a: evaluate_class_def(e, *p)),
++    _TypeHandler(ast.Try, lambda e, p, s, a: evaluate_try(e, *p)),
++    _TypeHandler(ast.Raise, lambda e, p, s, a: evaluate_raise(e, *p)),
++    _TypeHandler(ast.Assert, lambda e, p, s, a: evaluate_assert(e, *p)),
++    _TypeHandler(ast.With, lambda e, p, s, a: evaluate_with(e, *p)),
++    _TypeHandler(ast.Set, _evaluate_set),
++    _TypeHandler(ast.Return, _evaluate_return),
++    _TypeHandler(ast.Pass, _evaluate_pass),
++    _TypeHandler(ast.Delete, lambda e, p, s, a: evaluate_delete(e, *p)),
++)
++
++
++def _dispatch_ast(expression, common_params, state, authorized_imports):
++    for handler in _AST_HANDLERS:
++        if handler is not None:
++            result = handler.handle(expression, common_params, state, authorized_imports)
++            if result is not NOT_HANDLED:
++                return result
++    raise InterpreterError(f"{expression.__class__.__name__} is not supported.")
++
++
+ @safer_eval
+ def evaluate_ast(
+     expression: ast.AST,
+@@ -1447,126 +1605,7 @@ def evaluate_ast(
+         )
+     state["_operations_count"]["counter"] += 1
+     common_params = (state, static_tools, custom_tools, authorized_imports)
+-    if isinstance(expression, ast.Assign):
+-        # Assignment -> we evaluate the assignment which should update the state
+-        # We return the variable assigned as it may be used to determine the final result.
+-        return evaluate_assign(expression, *common_params)
+-    elif isinstance(expression, ast.AnnAssign):
+-        return evaluate_annassign(expression, *common_params)
+-    elif isinstance(expression, ast.AugAssign):
+-        return evaluate_augassign(expression, *common_params)
+-    elif isinstance(expression, ast.Call):
+-        # Function call -> we return the value of the function call
+-        return evaluate_call(expression, *common_params)
+-    elif isinstance(expression, ast.Constant):
+-        # Constant -> just return the value
+-        return expression.value
+-    elif isinstance(expression, ast.Tuple):
+-        return tuple((evaluate_ast(elt, *common_params) for elt in expression.elts))
+-    elif isinstance(expression, ast.GeneratorExp):
+-        return evaluate_generatorexp(expression, *common_params)
+-    elif isinstance(expression, ast.ListComp):
+-        return evaluate_listcomp(expression, *common_params)
+-    elif isinstance(expression, ast.DictComp):
+-        return evaluate_dictcomp(expression, *common_params)
+-    elif isinstance(expression, ast.SetComp):
+-        return evaluate_setcomp(expression, *common_params)
+-    elif isinstance(expression, ast.UnaryOp):
+-        return evaluate_unaryop(expression, *common_params)
+-    elif isinstance(expression, ast.Starred):
+-        return evaluate_ast(expression.value, *common_params)
+-    elif isinstance(expression, ast.BoolOp):
+-        # Boolean operation -> evaluate the operation
+-        return evaluate_boolop(expression, *common_params)
+-    elif isinstance(expression, ast.Break):
+-        raise BreakException()
+-    elif isinstance(expression, ast.Continue):
+-        raise ContinueException()
+-    elif isinstance(expression, ast.BinOp):
+-        # Binary operation -> execute operation
+-        return evaluate_binop(expression, *common_params)
+-    elif isinstance(expression, ast.Compare):
+-        # Comparison -> evaluate the comparison
+-        return evaluate_condition(expression, *common_params)
+-    elif isinstance(expression, ast.Lambda):
+-        return evaluate_lambda(expression, *common_params)
+-    elif isinstance(expression, ast.FunctionDef):
+-        return evaluate_function_def(expression, *common_params)
+-    elif isinstance(expression, ast.Dict):
+-        # Dict -> evaluate all keys and values
+-        keys = (evaluate_ast(k, *common_params) for k in expression.keys)
+-        values = (evaluate_ast(v, *common_params) for v in expression.values)
+-        return dict(zip(keys, values))
+-    elif isinstance(expression, ast.Expr):
+-        # Expression -> evaluate the content
+-        return evaluate_ast(expression.value, *common_params)
+-    elif isinstance(expression, ast.For):
+-        # For loop -> execute the loop
+-        return evaluate_for(expression, *common_params)
+-    elif isinstance(expression, ast.FormattedValue):
+-        # Formatted value (part of f-string) -> evaluate the content and format it
+-        value = evaluate_ast(expression.value, *common_params)
+-        # Early return if no format spec
+-        if not expression.format_spec:
+-            return value
+-        # Apply format specification
+-        format_spec = evaluate_ast(expression.format_spec, *common_params)
+-        return format(value, format_spec)
+-    elif isinstance(expression, ast.If):
+-        # If -> execute the right branch
+-        return evaluate_if(expression, *common_params)
+-    elif hasattr(ast, "Index") and isinstance(expression, ast.Index):
+-        return evaluate_ast(expression.value, *common_params)
+-    elif isinstance(expression, ast.JoinedStr):
+-        return "".join([str(evaluate_ast(v, *common_params)) for v in expression.values])
+-    elif isinstance(expression, ast.List):
+-        # List -> evaluate all elements
+-        return [evaluate_ast(elt, *common_params) for elt in expression.elts]
+-    elif isinstance(expression, ast.Name):
+-        # Name -> pick up the value in the state
+-        return evaluate_name(expression, *common_params)
+-    elif isinstance(expression, ast.Subscript):
+-        # Subscript -> return the value of the indexing
+-        return evaluate_subscript(expression, *common_params)
+-    elif isinstance(expression, ast.IfExp):
+-        test_val = evaluate_ast(expression.test, *common_params)
+-        if test_val:
+-            return evaluate_ast(expression.body, *common_params)
+-        else:
+-            return evaluate_ast(expression.orelse, *common_params)
+-    elif isinstance(expression, ast.Attribute):
+-        return evaluate_attribute(expression, *common_params)
+-    elif isinstance(expression, ast.Slice):
+-        return slice(
+-            evaluate_ast(expression.lower, *common_params) if expression.lower is not None else None,
+-            evaluate_ast(expression.upper, *common_params) if expression.upper is not None else None,
+-            evaluate_ast(expression.step, *common_params) if expression.step is not None else None,
+-        )
+-    elif isinstance(expression, ast.While):
+-        return evaluate_while(expression, *common_params)
+-    elif isinstance(expression, (ast.Import, ast.ImportFrom)):
+-        return evaluate_import(expression, state, authorized_imports)
+-    elif isinstance(expression, ast.ClassDef):
+-        return evaluate_class_def(expression, *common_params)
+-    elif isinstance(expression, ast.Try):
+-        return evaluate_try(expression, *common_params)
+-    elif isinstance(expression, ast.Raise):
+-        return evaluate_raise(expression, *common_params)
+-    elif isinstance(expression, ast.Assert):
+-        return evaluate_assert(expression, *common_params)
+-    elif isinstance(expression, ast.With):
+-        return evaluate_with(expression, *common_params)
+-    elif isinstance(expression, ast.Set):
+-        return set((evaluate_ast(elt, *common_params) for elt in expression.elts))
+-    elif isinstance(expression, ast.Return):
+-        raise ReturnException(evaluate_ast(expression.value, *common_params) if expression.value else None)
+-    elif isinstance(expression, ast.Pass):
+-        return None
+-    elif isinstance(expression, ast.Delete):
+-        return evaluate_delete(expression, *common_params)
+-    else:
+-        # For now we refuse anything else. Let's add things as we need them.
+-        raise InterpreterError(f"{expression.__class__.__name__} is not supported.")
++    return _dispatch_ast(expression, common_params, state, authorized_imports)
+ 
+ 
+ class FinalAnswerException(BaseException):

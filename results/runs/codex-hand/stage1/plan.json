@@ -1,0 +1,74 @@
+{
+ "model": "codex",
+ "order": [
+  "Chain of Responsibility",
+  "Strategy",
+  "Factory",
+  "Command"
+ ],
+ "plan": [
+  {
+   "pattern": "Chain of Responsibility",
+   "file": "src/smolagents/serialization.py",
+   "qualname": "SafeSerializer.from_json_safe",
+   "ccn": 28,
+   "reason": "It tries a sequence of tagged-type handlers and returns from the first matching type, so separating those handlers could remove much of its branching."
+  },
+  {
+   "pattern": "Chain of Responsibility",
+   "file": "src/smolagents/_function_type_hints_utils.py",
+   "qualname": "_parse_type_hint",
+   "ccn": 19,
+   "reason": "It checks type-hint origins in sequence and applies the first matching parser, making the branches natural independent handlers."
+  },
+  {
+   "pattern": "Strategy",
+   "file": "src/smolagents/models.py",
+   "qualname": "get_clean_message_list",
+   "ccn": 16,
+   "reason": "Image encoding and message flattening behavior switches on the conversion settings, which can be handled by strategies selected from those options."
+  },
+  {
+   "pattern": "Strategy",
+   "file": "src/smolagents/agents.py",
+   "qualname": "MultiStepAgent.run",
+   "ccn": 16,
+   "reason": "It selects streaming or non-streaming execution from the stream setting, so those execution paths can be represented as interchangeable strategies."
+  },
+  {
+   "pattern": "Factory",
+   "file": "src/smolagents/tools.py",
+   "qualname": "tool",
+   "ccn": 16,
+   "reason": "It constructs and configures a dynamic Tool subclass from a function's schema, making the class creation a factory responsibility."
+  },
+  {
+   "pattern": "Factory",
+   "file": "src/smolagents/remote_executors.py",
+   "qualname": "DockerExecutor.__init__",
+   "ccn": 18,
+   "reason": "It selects whether to reuse or build an image and configures container startup based on constructor options, which could be delegated to creation helpers."
+  },
+  {
+   "pattern": "Command",
+   "file": "src/smolagents/local_python_executor.py",
+   "qualname": "evaluate_import",
+   "ccn": 16,
+   "reason": "It dispatches on AST import node type and executes distinct import actions that could be encapsulated as commands."
+  },
+  {
+   "pattern": "Command",
+   "file": "src/smolagents/local_python_executor.py",
+   "qualname": "evaluate_class_def",
+   "ccn": 24,
+   "reason": "It dispatches class-body statements by AST node type and performs separate operations that could be encapsulated as commands."
+  }
+ ],
+ "problems": [],
+ "usage": {
+  "input_tokens": 21791,
+  "output_tokens": 514,
+  "llm_seconds": 12.1
+ },
+ "patterns_without_target": []
+}

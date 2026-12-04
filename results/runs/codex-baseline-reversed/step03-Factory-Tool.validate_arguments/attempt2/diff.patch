@@ -1,0 +1,104 @@
+diff --git a/src/smolagents/tools.py b/src/smolagents/tools.py
+index 931acfe..94e6e57 100644
+--- a/src/smolagents/tools.py
++++ b/src/smolagents/tools.py
+@@ -103,6 +103,31 @@ class BaseTool(ABC):
+         pass
+ 
+ 
++def _create_input_types_from_string(input_type):
++    return [input_type]
++
++
++def _create_input_types_from_list(input_name, input_type):
++    if not all(isinstance(item, str) for item in input_type):
++        raise TypeError(
++            f"Input '{input_name}': when type is a list, all elements must be strings, got {input_type}"
++        )
++    return input_type
++
++
++def _get_input_types(input_name, input_type):
++    creators = {
++        str: lambda value: _create_input_types_from_string(value),
++        list: lambda value: _create_input_types_from_list(input_name, value),
++    }
++    creator = creators.get(type(input_type))
++    if creator is None:
++        raise TypeError(
++            f"Input '{input_name}': type must be a string or list of strings, got {type(input_type).__name__}"
++        )
++    return creator(input_type)
++
++
+ class Tool(BaseTool):
+     """
+     A base class for the functions used by the agent. Subclass this and implement the `forward` method as well as the
+@@ -148,7 +173,6 @@ class Tool(BaseTool):
+             "inputs": dict,
+             "output_type": str,
+         }
+-        # Validate class attributes
+         for attr, expected_type in required_attributes.items():
+             attr_value = getattr(self, attr, None)
+             if attr_value is None:
+@@ -158,44 +182,27 @@ class Tool(BaseTool):
+                     f"Attribute {attr} should have type {expected_type.__name__}, got {type(attr_value)} instead."
+                 )
+ 
+-        # Validate optional output_schema attribute
+         output_schema = getattr(self, "output_schema", None)
+         if output_schema is not None and not isinstance(output_schema, dict):
+             raise TypeError(f"Attribute output_schema should have type dict, got {type(output_schema)} instead.")
+ 
+-        # - Validate name
+         if not is_valid_name(self.name):
+             raise Exception(
+                 f"Invalid Tool name '{self.name}': must be a valid Python identifier and not a reserved keyword"
+             )
+-        # Validate inputs
++
+         for input_name, input_content in self.inputs.items():
+             assert isinstance(input_content, dict), f"Input '{input_name}' should be a dictionary."
+             assert "type" in input_content and "description" in input_content, (
+                 f"Input '{input_name}' should have keys 'type' and 'description', has only {list(input_content.keys())}."
+             )
+-            # Get input_types as a list, whether from a string or list
+-            if isinstance(input_content["type"], str):
+-                input_types = [input_content["type"]]
+-            elif isinstance(input_content["type"], list):
+-                input_types = input_content["type"]
+-                # Check if all elements are strings
+-                if not all(isinstance(t, str) for t in input_types):
+-                    raise TypeError(
+-                        f"Input '{input_name}': when type is a list, all elements must be strings, got {input_content['type']}"
+-                    )
+-            else:
+-                raise TypeError(
+-                    f"Input '{input_name}': type must be a string or list of strings, got {type(input_content['type']).__name__}"
+-                )
+-            # Check all types are authorized
+-            invalid_types = [t for t in input_types if t not in AUTHORIZED_TYPES]
++            input_types = _get_input_types(input_name, input_content["type"])
++            invalid_types = [item for item in input_types if item not in AUTHORIZED_TYPES]
+             if invalid_types:
+                 raise ValueError(f"Input '{input_name}': types {invalid_types} must be one of {AUTHORIZED_TYPES}")
+-        # Validate output type
++
+         assert getattr(self, "output_type", None) in AUTHORIZED_TYPES
+ 
+-        # Validate forward function signature, except for Tools that use a "generic" signature (PipelineTool, SpaceToolWrapper, LangChainToolWrapper)
+         if not (
+             hasattr(self, "skip_forward_signature_validation")
+             and getattr(self, "skip_forward_signature_validation") is True
+@@ -209,9 +216,7 @@ class Tool(BaseTool):
+                     f"It should take 'self' as its first argument, then its next arguments should match the keys of tool attribute 'inputs'."
+                 )
+ 
+-            json_schema = _convert_type_hints_to_json_schema(self.forward, error_on_missing_type_hints=False)[
+-                "properties"
+-            ]  # This function will not raise an error on missing docstrings, contrary to get_json_schema
++            json_schema = _convert_type_hints_to_json_schema(self.forward, error_on_missing_type_hints=False)["properties"]
+             for key, value in self.inputs.items():
+                 assert key in json_schema, (
+                     f"Input '{key}' should be present in function signature, found only {json_schema.keys()}"

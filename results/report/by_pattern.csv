@@ -1,0 +1,21 @@
+Model,Start,Pattern,Steps tried,Steps kept,Kept on 1st attempt,Attempts,REFACTORING,NO STRUCTURAL GAIN,NOT A REFACTORING,INVALID
+codex,baseline,Chain of Responsibility,9,9,9,9,9,0,0,0
+codex,baseline,Command,9,9,8,11,9,1,0,1
+codex,baseline,Factory,9,8,6,13,8,2,2,1
+codex,baseline,Strategy,9,6,6,15,6,2,5,2
+codex,hand,Chain of Responsibility,6,3,3,12,3,0,9,0
+codex,hand,Command,4,4,4,4,4,0,0,0
+codex,hand,Factory,6,6,6,6,6,0,0,0
+codex,hand,Strategy,7,5,3,14,5,0,3,6
+codex,run/codex-baseline,Chain of Responsibility,2,2,2,2,2,0,0,0
+codex,run/codex-baseline,Command,2,2,2,2,2,0,0,0
+codex,run/codex-baseline,Factory,2,2,2,2,2,0,0,0
+codex,run/codex-baseline,Strategy,2,2,1,4,2,0,1,1
+ollama-qwen2.5-coder:7b,baseline,Chain of Responsibility,4,0,0,12,0,0,5,7
+ollama-qwen2.5-coder:7b,baseline,Command,4,0,0,12,0,6,6,0
+ollama-qwen2.5-coder:7b,baseline,Factory,4,1,1,10,1,0,0,9
+ollama-qwen2.5-coder:7b,baseline,Strategy,4,0,0,12,0,0,3,9
+ollama-qwen2.5-coder:7b,hand,Chain of Responsibility,1,0,0,3,0,0,3,0
+ollama-qwen2.5-coder:7b,hand,Command,1,0,0,3,0,0,0,3
+ollama-qwen2.5-coder:7b,hand,Factory,1,0,0,3,0,2,1,0
+ollama-qwen2.5-coder:7b,hand,Strategy,1,0,0,3,0,0,0,3

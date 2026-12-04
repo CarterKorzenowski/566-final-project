@@ -1,0 +1,29 @@
+{
+ "run": "codex-hand-reversed",
+ "model": "codex",
+ "start": "hand",
+ "order": "reversed",
+ "order_list": [
+  "Command",
+  "Factory",
+  "Strategy",
+  "Chain of Responsibility"
+ ],
+ "args": {
+  "repo": "~/cis566-final/smolagents",
+  "start": "hand",
+  "model": "codex",
+  "name": "codex-hand-reversed",
+  "out": "~/cis566-final/final-pipeline/runs",
+  "plan": "runs/codex-hand/stage1/plan.json",
+  "order": "reversed",
+  "max_repairs": 2,
+  "targets_per_pattern": 2,
+  "hotspots": 15,
+  "temperature": 0.2,
+  "num_ctx": 32768,
+  "seed": 566,
+  "stage1_only": false,
+  "final_harness_runs": 5
+ }
+}

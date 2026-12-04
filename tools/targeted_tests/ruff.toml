@@ -1,0 +1,9 @@
+# Same rules as smolagents (pyproject.toml)
+line-length = 119
+
+[lint]
+select = ["E", "F", "I", "W"]
+ignore = ["F403", "E501"]
+
+[lint.isort]
+lines-after-imports = 2

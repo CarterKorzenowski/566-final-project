@@ -1,0 +1,75 @@
+{
+ "model": "codex",
+ "order": [
+  "Chain of Responsibility",
+  "Strategy",
+  "Factory",
+  "Command"
+ ],
+ "plan": [
+  {
+   "pattern": "Chain of Responsibility",
+   "file": "src/smolagents/local_python_executor.py",
+   "qualname": "evaluate_ast",
+   "ccn": 58,
+   "reason": "It tries successive AST node type cases, with the matching evaluator handling the node, so dispatching through handlers fits its main branch structure."
+  },
+  {
+   "pattern": "Chain of Responsibility",
+   "file": "src/smolagents/serialization.py",
+   "qualname": "SafeSerializer.to_json_safe",
+   "ccn": 43,
+   "reason": "It checks successive object types and uses the first matching serialization path, so type-specific handlers could remove most of its branches."
+  },
+  {
+   "pattern": "Strategy",
+   "file": "src/smolagents/agents.py",
+   "qualname": "CodeAgent._step_stream",
+   "ccn": 21,
+   "reason": "It switches between streaming and non-streaming model output, making the output mode a natural choice between interchangeable strategies."
+  },
+  {
+   "pattern": "Strategy",
+   "file": "src/smolagents/_function_type_hints_utils.py",
+   "qualname": "_parse_type_hint",
+   "ccn": 19,
+   "reason": "It selects schema conversion behavior by type-hint origin, so origin-specific strategies could replace the repeated conditional dispatch."
+  },
+  {
+   "pattern": "Factory",
+   "file": "src/smolagents/tools.py",
+   "qualname": "Tool.validate_arguments",
+   "ccn": 25,
+   "reason": "It selects the accepted input type representation from configuration values and derives normalized input types, which could be delegated to type-specific constructors."
+  },
+  {
+   "pattern": "Factory",
+   "file": "src/smolagents/remote_executors.py",
+   "qualname": "DockerExecutor.__init__",
+   "ccn": 18,
+   "reason": "It conditionally configures image creation and container startup from constructor settings, making setup selection a candidate for a configuration factory."
+  },
+  {
+   "pattern": "Command",
+   "file": "src/smolagents/local_python_executor.py",
+   "qualname": "evaluate_import",
+   "ccn": 16,
+   "reason": "It dispatches on import node type and executes distinct import operations, which could be represented as commands with execution methods."
+  },
+  {
+   "pattern": "Command",
+   "file": "src/smolagents/models.py",
+   "qualname": "agglomerate_stream_deltas",
+   "ccn": 17,
+   "reason": "It handles token usage, content, and tool-call delta actions in separate blocks, which could be encapsulated as commands that update the accumulated message."
+  }
+ ],
+ "problems": [],
+ "usage": {
+  "input_tokens": 21821,
+  "output_tokens": 524,
+  "llm_seconds": 17.6
+ },
+ "patterns_without_target": [],
+ "reused_from": "runs/codex-baseline/stage1/plan.json"
+}

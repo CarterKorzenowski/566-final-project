@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "~/cis566-final/smolagents/src/smolagents/agents.py", line 1724, in _step_stream
+    chat_message, output_text = yield from strategy.generate(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "~/cis566-final/final-pipeline/tools/behavior_harness.py", line 689, in <module>
+    main()
+  File "~/cis566-final/final-pipeline/tools/behavior_harness.py", line 676, in main
+    trace, ops = fn()
+                 ^^^^
+  File "~/cis566-final/final-pipeline/tools/behavior_harness.py", line 645, in <lambda>
+    ALL = {**{k: (lambda b=b: run_agent_scenario(b)) for k, b in AGENT_SCENARIOS.items()},
+                              ^^^^^^^^^^^^^^^^^^^^^
+  File "~/cis566-final/final-pipeline/tools/behavior_harness.py", line 350, in run_agent_scenario
+    output = agent.run(task)
+             ^^^^^^^^^^^^^^^
+  File "~/cis566-final/smolagents/src/smolagents/agents.py", line 499, in run
+    steps = list(self._run_stream(task=self.task, max_steps=max_steps, images=images))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/cis566-final/smolagents/src/smolagents/agents.py", line 596, in _run_stream
+    raise e
+  File "~/cis566-final/smolagents/src/smolagents/agents.py", line 578, in _run_stream
+    for output in self._step_stream(action_step):
+  File "~/cis566-final/smolagents/src/smolagents/agents.py", line 1742, in _step_stream
+    raise AgentGenerationError(f"Error in generating model output:\n{e}", self.logger) from e
+smolagents.utils.AgentGenerationError: Error in generating model output:
+cannot unpack non-iterable NoneType object

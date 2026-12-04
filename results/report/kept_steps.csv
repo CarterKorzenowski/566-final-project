@@ -1,0 +1,60 @@
+Run,Pattern,Function,Attempt,CCN before,CCN after,Cognitive before,Cognitive after,Lines before,Lines after,New functions,Max CCN of new code
+codex-baseline,Chain of Responsibility,evaluate_ast,1,58,4,54,4,115,18,19,4
+codex-baseline,Chain of Responsibility,SafeSerializer.to_json_safe,1,43,3,38,3,60,7,15,9
+codex-baseline,Strategy,_parse_type_hint,1,19,4,16,4,47,8,8,5
+codex-baseline,Factory,Tool.validate_arguments,1,25,21,32,25,70,59,3,5
+codex-baseline,Factory,DockerExecutor.__init__,1,18,7,19,6,83,71,3,7
+codex-baseline,Command,evaluate_import,1,16,3,46,3,34,5,2,11
+codex-baseline,Command,agglomerate_stream_deltas,1,17,6,49,4,54,41,3,11
+codex-baseline-rep2,Chain of Responsibility,evaluate_ast,1,58,4,54,4,115,18,9,57
+codex-baseline-rep2,Chain of Responsibility,SafeSerializer.to_json_safe,1,43,3,38,3,60,9,15,9
+codex-baseline-rep2,Strategy,get_clean_message_list,1,16,13,45,28,52,41,12,4
+codex-baseline-rep2,Strategy,_parse_type_hint,1,19,5,16,3,47,15,8,5
+codex-baseline-rep2,Factory,DockerExecutor.__init__,1,18,5,19,4,83,42,1,14
+codex-baseline-rep2,Command,evaluate_import,1,16,3,46,3,34,5,2,11
+codex-baseline-rep2,Command,agglomerate_stream_deltas,1,17,6,49,4,54,32,4,11
+codex-baseline-repeat,Chain of Responsibility,evaluate_ast,1,58,2,54,1,115,14,4,18
+codex-baseline-repeat,Chain of Responsibility,SafeSerializer.to_json_safe,1,43,3,38,3,60,7,12,9
+codex-baseline-repeat,Strategy,_parse_type_hint,1,19,4,16,4,47,10,7,5
+codex-baseline-repeat,Factory,Tool.validate_arguments,1,25,21,32,25,70,59,3,3
+codex-baseline-repeat,Factory,DockerExecutor.__init__,1,18,12,19,9,83,74,4,4
+codex-baseline-repeat,Command,evaluate_import,1,16,3,46,3,34,5,2,11
+codex-baseline-repeat,Command,agglomerate_stream_deltas,1,17,6,49,4,54,41,3,11
+codex-baseline-reversed,Command,evaluate_import,1,16,3,46,3,34,4,3,11
+codex-baseline-reversed,Command,agglomerate_stream_deltas,1,17,6,49,4,54,32,3,11
+codex-baseline-reversed,Factory,Tool.validate_arguments,2,25,21,32,25,70,57,3,3
+codex-baseline-reversed,Factory,DockerExecutor.__init__,1,18,4,19,3,83,40,1,15
+codex-baseline-reversed,Strategy,_parse_type_hint,1,19,6,16,6,47,15,7,5
+codex-baseline-reversed,Chain of Responsibility,evaluate_ast,1,58,2,54,1,115,13,46,4
+codex-baseline-reversed,Chain of Responsibility,SafeSerializer.to_json_safe,1,43,3,38,3,60,9,15,9
+codex-baseline-round2,Chain of Responsibility,evaluate_call,1,34,26,43,34,87,63,5,6
+codex-baseline-round2,Chain of Responsibility,get_clean_message_list,1,16,11,45,26,52,28,3,7
+codex-baseline-round2,Strategy,CodeAgent._step_stream,3,21,20,28,26,108,94,3,2
+codex-baseline-round2,Strategy,evaluate_augassign,1,15,2,24,8,50,23,4,12
+codex-baseline-round2,Factory,tool,1,16,3,16,4,74,11,1,14
+codex-baseline-round2,Factory,instance_to_source,1,30,24,26,21,63,48,0,0
+codex-baseline-round2,Command,evaluate_class_def,1,24,11,35,11,64,37,5,8
+codex-baseline-round2,Command,evaluate_condition,1,15,6,18,8,39,21,11,1
+codex-hand,Chain of Responsibility,_parse_type_hint,1,19,3,16,3,47,8,7,6
+codex-hand,Strategy,get_clean_message_list,3,16,8,45,13,52,32,14,4
+codex-hand,Factory,tool,1,16,3,16,4,74,11,2,14
+codex-hand,Factory,DockerExecutor.__init__,1,18,6,19,5,83,58,3,7
+codex-hand,Command,evaluate_import,1,16,3,46,3,34,4,2,11
+codex-hand,Command,evaluate_class_def,1,24,11,35,11,64,35,5,8
+codex-hand-rep2,Chain of Responsibility,evaluate_call,1,34,23,43,31,87,60,7,6
+codex-hand-rep2,Strategy,_parse_type_hint,1,19,6,16,6,47,15,7,5
+codex-hand-rep2,Strategy,get_clean_message_list,2,16,10,45,16,52,37,12,4
+codex-hand-rep2,Factory,tool,1,16,3,16,4,74,10,2,14
+codex-hand-rep2,Factory,DockerExecutor.__init__,1,18,7,19,6,83,61,2,7
+codex-hand-reversed,Command,evaluate_import,1,16,2,46,1,34,5,3,11
+codex-hand-reversed,Command,evaluate_class_def,1,24,7,35,8,64,27,11,7
+codex-hand-reversed,Factory,tool,1,16,3,16,4,74,13,2,14
+codex-hand-reversed,Factory,DockerExecutor.__init__,1,18,13,19,10,83,70,4,3
+codex-hand-reversed,Strategy,get_clean_message_list,1,16,14,45,33,52,45,12,4
+codex-hand-reversed,Chain of Responsibility,_parse_type_hint,1,19,3,16,3,47,8,7,6
+codex-hand-runfix,Strategy,MultiStepAgent.run,1,16,8,26,7,68,40,3,9
+codex-on-qwen7b-plan,Chain of Responsibility,evaluate_ast,1,58,2,54,1,115,14,21,4
+codex-on-qwen7b-plan,Strategy,instance_to_source,1,30,22,26,14,63,45,2,5
+codex-on-qwen7b-plan,Factory,DockerExecutor.__init__,2,18,16,19,19,83,83,0,0
+codex-on-qwen7b-plan,Command,CodeAgent._step_stream,3,21,1,28,0,108,6,4,10
+qwen7b-codexplan-baseline,Factory,DockerExecutor.__init__,1,18,3,19,2,83,41,1,15

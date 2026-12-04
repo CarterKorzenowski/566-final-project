@@ -1,0 +1,14 @@
+[04:20:43] reference checks on 'hand' (cached after the first time)
+[04:20:53] stage 1: 6 targets (Chain of Responsibility -> SafeSerializer.from_json_safe, Chain of Responsibility -> evaluate_call, Strategy -> _parse_type_hint, Strategy -> get_clean_message_list, Factory -> tool, Factory -> DockerExecutor.__init__)
+[04:21:58] step 1 (Chain of Responsibility -> SafeSerializer.from_json_safe) attempt 1: NOT A REFACTORING
+[04:23:01] step 1 (Chain of Responsibility -> SafeSerializer.from_json_safe) attempt 2: NOT A REFACTORING
+[04:24:07] step 1 (Chain of Responsibility -> SafeSerializer.from_json_safe) attempt 3: NOT A REFACTORING
+[04:24:07] step 1: not accepted; reset to the last kept commit
+[04:25:24] step 2 (Chain of Responsibility -> evaluate_call) attempt 1: REFACTORING
+[04:26:33] step 3 (Strategy -> _parse_type_hint) attempt 1: REFACTORING
+[04:27:43] step 4 (Strategy -> get_clean_message_list) attempt 1: NOT A REFACTORING
+[04:28:53] step 4 (Strategy -> get_clean_message_list) attempt 2: REFACTORING
+[04:30:02] step 5 (Factory -> tool) attempt 1: REFACTORING
+[04:31:11] step 6 (Factory -> DockerExecutor.__init__) attempt 1: REFACTORING
+[04:31:11] full validation of the final code
+[04:32:20] done in 11.6 min: 5 steps kept. See ~/cis566-final/final-pipeline/runs/codex-hand-rep2/summary.md

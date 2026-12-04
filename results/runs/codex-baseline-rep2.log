@@ -1,0 +1,15 @@
+[04:07:33] reference checks on 'baseline' (cached after the first time)
+[04:07:57] stage 1: 8 targets (Chain of Responsibility -> evaluate_ast, Chain of Responsibility -> SafeSerializer.to_json_safe, Strategy -> get_clean_message_list, Strategy -> _parse_type_hint, Factory -> SafeSerializer.from_json_safe, Factory -> DockerExecutor.__init__, Command -> evaluate_import, Command -> agglomerate_stream_deltas)
+[04:09:35] step 1 (Chain of Responsibility -> evaluate_ast) attempt 1: REFACTORING
+[04:10:56] step 2 (Chain of Responsibility -> SafeSerializer.to_json_safe) attempt 1: REFACTORING
+[04:12:06] step 3 (Strategy -> get_clean_message_list) attempt 1: REFACTORING
+[04:13:13] step 4 (Strategy -> _parse_type_hint) attempt 1: REFACTORING
+[04:14:16] step 5 (Factory -> SafeSerializer.from_json_safe) attempt 1: NOT A REFACTORING
+[04:15:17] step 5 (Factory -> SafeSerializer.from_json_safe) attempt 2: NO STRUCTURAL GAIN
+[04:16:21] step 5 (Factory -> SafeSerializer.from_json_safe) attempt 3: NOT A REFACTORING
+[04:16:21] step 5: not accepted; reset to the last kept commit
+[04:17:31] step 6 (Factory -> DockerExecutor.__init__) attempt 1: REFACTORING
+[04:18:30] step 7 (Command -> evaluate_import) attempt 1: REFACTORING
+[04:19:33] step 8 (Command -> agglomerate_stream_deltas) attempt 1: REFACTORING
+[04:19:33] full validation of the final code
+[04:20:43] done in 13.2 min: 7 steps kept. See ~/cis566-final/final-pipeline/runs/codex-baseline-rep2/summary.md

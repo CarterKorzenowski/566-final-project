@@ -1,0 +1,166 @@
+diff --git a/src/smolagents/remote_executors.py b/src/smolagents/remote_executors.py
+index 1704a14..1bdf1b8 100644
+--- a/src/smolagents/remote_executors.py
++++ b/src/smolagents/remote_executors.py
+@@ -548,6 +548,64 @@ def _create_kernel_http(crate_kernel_endpoint: str, logger, headers: Optional[di
+     return r.json()["id"]
+ 
+ 
++def _create_docker_executor_setup(executor, docker, host, port, image_name, build_new_image, container_run_kwargs):
++    try:
++        executor.client = docker.from_env()
++    except docker.errors.DockerException as e:
++        raise RuntimeError("Could not connect to Docker daemon: make sure Docker is running.") from e
++
++    if not build_new_image:
++        try:
++            executor.client.images.get(image_name)
++            executor.logger.log(f"Using existing Docker image: {image_name}", level=LogLevel.INFO)
++        except docker.errors.ImageNotFound:
++            executor.logger.log(f"Image {image_name} not found, building...", level=LogLevel.INFO)
++            build_new_image = True
++
++    if build_new_image:
++        executor.logger.log(f"Building Docker image {image_name}...", level=LogLevel.INFO)
++        dockerfile_obj = BytesIO(executor.dockerfile_content.encode("utf-8"))
++        _, build_logs = executor.client.images.build(fileobj=dockerfile_obj, tag=image_name)
++        for log_chunk in build_logs:
++            if log_message := log_chunk.get("stream", "").rstrip():
++                executor.logger.log(log_message, level=LogLevel.DEBUG)
++
++    executor.logger.log(f"Starting container on {host}:{port}...", level=LogLevel.INFO)
++    container_kwargs = {}
++    if container_run_kwargs:
++        container_kwargs.update(container_run_kwargs)
++
++    if not isinstance(container_kwargs.get("ports"), dict):
++        container_kwargs["ports"] = {}
++    container_kwargs["ports"]["8888/tcp"] = (host, port)
++    container_kwargs["detach"] = True
++
++    token = secrets.token_urlsafe(16)
++    env = container_kwargs.get("environment") or {}
++    if isinstance(env, list):
++        env = dict(kv.split("=", 1) for kv in env if "=" in kv)
++    env["KG_AUTH_TOKEN"] = token
++    container_kwargs["environment"] = env
++
++    executor.container = executor.client.containers.run(image_name, **container_kwargs)
++
++    retries = 0
++    while executor.container.status != "running" and retries < 5:
++        executor.logger.log(f"Container status: {executor.container.status}, waiting...", level=LogLevel.INFO)
++        time.sleep(1)
++        executor.container.reload()
++        retries += 1
++
++    executor.base_url = f"http://{host}:{port}"
++    executor._wait_for_server(token)
++    executor.kernel_id = _create_kernel_http(f"{executor.base_url}/api/kernels?token={token}", executor.logger)
++    executor.ws_url = f"ws://{host}:{port}/api/kernels/{executor.kernel_id}/channels?token={token}"
++    executor.installed_packages = executor.install_packages(executor._additional_imports)
++    executor.logger.log(
++        f"Container {executor.container.short_id} is running with kernel {executor.kernel_id}", level=LogLevel.INFO
++    )
++
++
+ class DockerExecutor(RemotePythonExecutor):
+     """
+     Remote Python code executor using Jupyter Kernel Gateway in a Docker container.
+@@ -582,16 +640,17 @@ class DockerExecutor(RemotePythonExecutor):
+         dockerfile_content: str | None = None,
+     ):
+         super().__init__(additional_imports, logger, allow_pickle)
++        self._additional_imports = additional_imports
+         try:
+             import docker
+         except ModuleNotFoundError:
+             raise ModuleNotFoundError(
+                 "Please install 'docker' extra to use DockerExecutor: `pip install 'smolagents[docker]'`"
+             )
++
+         self.host = host
+         self.port = port
+         self.image_name = image_name
+-
+         self.dockerfile_content = dockerfile_content or dedent(
+             """\
+             FROM python:3.12-bullseye
+@@ -603,75 +662,10 @@ class DockerExecutor(RemotePythonExecutor):
+             """
+         )
+ 
+-        # Initialize Docker
+-        try:
+-            self.client = docker.from_env()
+-        except docker.errors.DockerException as e:
+-            raise RuntimeError("Could not connect to Docker daemon: make sure Docker is running.") from e
+-
+-        # Build and start container
+         try:
+-            # Check if image exists, unless forced to rebuild
+-            if not build_new_image:
+-                try:
+-                    self.client.images.get(self.image_name)
+-                    self.logger.log(f"Using existing Docker image: {self.image_name}", level=LogLevel.INFO)
+-                except docker.errors.ImageNotFound:
+-                    self.logger.log(f"Image {self.image_name} not found, building...", level=LogLevel.INFO)
+-                    build_new_image = True
+-
+-            if build_new_image:
+-                self.logger.log(f"Building Docker image {self.image_name}...", level=LogLevel.INFO)
+-                dockerfile_obj = BytesIO(self.dockerfile_content.encode("utf-8"))
+-                _, build_logs = self.client.images.build(fileobj=dockerfile_obj, tag=self.image_name)
+-                for log_chunk in build_logs:
+-                    # Only log non-empty messages
+-                    if log_message := log_chunk.get("stream", "").rstrip():
+-                        self.logger.log(log_message, level=LogLevel.DEBUG)
+-
+-            self.logger.log(f"Starting container on {host}:{port}...", level=LogLevel.INFO)
+-            # Create base container parameters
+-            container_kwargs = {}
+-            if container_run_kwargs:
+-                container_kwargs.update(container_run_kwargs)
+-
+-            # Ensure required port mapping and background running
+-            if not isinstance(container_kwargs.get("ports"), dict):
+-                container_kwargs["ports"] = {}
+-            container_kwargs["ports"]["8888/tcp"] = (host, port)
+-            container_kwargs["detach"] = True
+-
+-            # Generate auth token and pass it to the kernel gateway via the standard KG_AUTH_TOKEN env var
+-            token = secrets.token_urlsafe(16)
+-            env = container_kwargs.get("environment") or {}
+-            if isinstance(env, list):
+-                env = dict(kv.split("=", 1) for kv in env if "=" in kv)
+-            env["KG_AUTH_TOKEN"] = token
+-            container_kwargs["environment"] = env
+-
+-            self.container = self.client.containers.run(self.image_name, **container_kwargs)
+-
+-            retries = 0
+-            while self.container.status != "running" and retries < 5:
+-                self.logger.log(f"Container status: {self.container.status}, waiting...", level=LogLevel.INFO)
+-                time.sleep(1)
+-                self.container.reload()
+-                retries += 1
+-
+-            self.base_url = f"http://{host}:{port}"
+-
+-            # Wait for Jupyter to start
+-            self._wait_for_server(token)
+-
+-            # Create new kernel via HTTP
+-            self.kernel_id = _create_kernel_http(f"{self.base_url}/api/kernels?token={token}", self.logger)
+-            self.ws_url = f"ws://{host}:{port}/api/kernels/{self.kernel_id}/channels?token={token}"
+-
+-            self.installed_packages = self.install_packages(additional_imports)
+-            self.logger.log(
+-                f"Container {self.container.short_id} is running with kernel {self.kernel_id}", level=LogLevel.INFO
++            _create_docker_executor_setup(
++                self, docker, host, port, image_name, build_new_image, container_run_kwargs
+             )
+-
+         except Exception as e:
+             self.cleanup()
+             raise RuntimeError(f"Failed to initialize Jupyter kernel: {e}") from e

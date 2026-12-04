@@ -1,0 +1,100 @@
+................................................                         [100%]
+=============================== warnings summary ===============================
+test_flagged_risks.py::test_r1_generate_stream_is_lazy[OpenAIModel]
+test_flagged_risks.py::test_r1_generate_stream_is_lazy[AzureOpenAIModel]
+test_flagged_risks.py::test_r1_generate_stream_is_lazy[LiteLLMModel]
+test_flagged_risks.py::test_r1_generate_stream_is_lazy[LiteLLMRouterModel]
+test_flagged_risks.py::test_r1_generate_stream_is_lazy[InferenceClientModel]
+  test_flagged_risks.py:94: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.r1
+
+test_flagged_risks.py::test_r1_generate_stream_is_lazy[LiteLLMRouterModel]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Items 'exception_received', 'status_code', 'timestamp', 'cooldown_time' on TypedDict class 'CooldownCacheValue' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+test_flagged_risks.py::test_r1_generate_stream_is_lazy[LiteLLMRouterModel]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'litellm_params' on TypedDict class '_SuccessKwargs' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+test_flagged_risks.py::test_r1_generate_stream_is_lazy[LiteLLMRouterModel]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'index' on TypedDict class 'ChatCompletionThinkingBlock' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+test_flagged_risks.py::test_r1_generate_stream_is_lazy[LiteLLMRouterModel]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'index' on TypedDict class 'ChatCompletionRedactedThinkingBlock' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+test_flagged_risks.py::test_r1_generate_stream_is_lazy[LiteLLMRouterModel]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'summary' on TypedDict class 'ChatCompletionReasoningItem' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+test_flagged_risks.py::test_r1_call_targets_and_translation[OpenAIModel]
+test_flagged_risks.py::test_r1_call_targets_and_translation[AzureOpenAIModel]
+test_flagged_risks.py::test_r1_call_targets_and_translation[LiteLLMModel]
+test_flagged_risks.py::test_r1_call_targets_and_translation[LiteLLMRouterModel]
+test_flagged_risks.py::test_r1_call_targets_and_translation[InferenceClientModel]
+  test_flagged_risks.py:110: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.r1
+
+test_flagged_risks.py::test_r1_stream_usage_and_finish[OpenAIModel]
+test_flagged_risks.py::test_r1_stream_usage_and_finish[AzureOpenAIModel]
+test_flagged_risks.py::test_r1_stream_usage_and_finish[LiteLLMModel]
+test_flagged_risks.py::test_r1_stream_usage_and_finish[LiteLLMRouterModel]
+test_flagged_risks.py::test_r1_stream_usage_and_finish[InferenceClientModel]
+  test_flagged_risks.py:128: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.r1
+
+test_flagged_risks.py::test_r1_stream_event_without_usage_attribute[OpenAIModel]
+test_flagged_risks.py::test_r1_stream_event_without_usage_attribute[AzureOpenAIModel]
+test_flagged_risks.py::test_r1_stream_event_without_usage_attribute[LiteLLMModel]
+test_flagged_risks.py::test_r1_stream_event_without_usage_attribute[LiteLLMRouterModel]
+test_flagged_risks.py::test_r1_stream_event_without_usage_attribute[InferenceClientModel]
+  test_flagged_risks.py:152: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.r1
+
+test_flagged_risks.py::test_r1_litellm_no_choices_error
+  test_flagged_risks.py:170: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.r1
+
+test_flagged_risks.py::test_r2_subclass_of_supported_node
+  test_flagged_risks.py:186: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.r2
+
+test_flagged_risks.py::test_r2_unsupported_node_counts_operation
+  test_flagged_risks.py:200: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.r2
+
+test_flagged_risks.py::test_r2_max_operations_message
+  test_flagged_risks.py:214: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.r2
+
+test_flagged_risks.py::test_r3_save_and_from_folder_round_trip
+  test_flagged_risks.py:259: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.r3
+
+test_flagged_risks.py::test_r3_persistence_logger_name
+  test_flagged_risks.py:330: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.r3
+
+test_flagged_risks.py: 18 warnings
+  test_flagged_risks.py:423: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.r4
+
+test_flagged_risks.py::test_r4_shipped_encoder_is_self_contained
+  test_flagged_risks.py:441: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.r4
+
+test_flagged_risks.py::test_r5_unhashable_executor_type
+  test_flagged_risks.py:482: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.r5
+
+test_flagged_risks.py::test_r5_local_executor_kwargs_precedence
+  test_flagged_risks.py:494: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.r5
+
+test_flagged_risks.py::test_top_level_namespace_unchanged
+  test_flagged_risks.py:525: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.public
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+48 passed, 16 deselected, 53 warnings in 2.73s

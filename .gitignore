@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# new runs and their report (the results of the final phase are in results/)
+/runs/
+/report/
+.DS_Store

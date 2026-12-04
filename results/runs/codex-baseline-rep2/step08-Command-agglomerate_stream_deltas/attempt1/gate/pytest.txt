@@ -1,0 +1,2126 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.11, pytest-9.2.0, pluggy-1.7.0
+rootdir: ~/cis566-final/smolagents
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+timeout: 120.0s
+timeout method: signal
+timeout func_only: False
+collected 977 items
+
+tests/test_agents.py .EE╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ What is 2 multiplied by 3.6452?                                              │
+│                                                                              │
+╰─ FakeCodeModel - None ───────────────────────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Output message of the LLM: ─────────────────────────────────────────────────────
+                                                                                
+Thought: I should multiply 2 by 3.6452. special_marker                          
+<code>                                                                          
+result = 2**3.6452                                                              
+</code>                                                                         
+                                                                                
+ ─ Executing parsed code: ───────────────────────────────────────────────────── 
+  result = 2**3.6452                                                            
+ ────────────────────────────────────────────────────────────────────────────── 
+Out: 12.511648652635412
+[Step 1: Duration 0.06 seconds]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Output message of the LLM: ─────────────────────────────────────────────────────
+                                                                                
+Thought: I can now answer the initial question                                  
+<code>                                                                          
+final_answer(7.2904)                                                            
+</code>                                                                         
+                                                                                
+ ─ Executing parsed code: ───────────────────────────────────────────────────── 
+  final_answer(7.2904)                                                          
+ ────────────────────────────────────────────────────────────────────────────── 
+Final answer: 7.2904
+[Step 2: Duration 0.00 seconds]
+.............F╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Dummy task.                                                                  │
+│                                                                              │
+╰─ FakeCodeModel - None ───────────────────────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Output message of the LLM: ─────────────────────────────────────────────────────
+                                                                                
+Thought: I should multiply 2 by 3.6452. special_marker                          
+<code>                                                                          
+result = 2**3.6452                                                              
+</code>                                                                         
+                                                                                
+ ─ Executing parsed code: ───────────────────────────────────────────────────── 
+  result = 2**3.6452                                                            
+ ────────────────────────────────────────────────────────────────────────────── 
+Out: 12.511648652635412
+[Step 1: Duration 0.00 seconds]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Output message of the LLM: ─────────────────────────────────────────────────────
+                                                                                
+Thought: I can now answer the initial question                                  
+<code>                                                                          
+final_answer(7.2904)                                                            
+</code>                                                                         
+                                                                                
+ ─ Executing parsed code: ───────────────────────────────────────────────────── 
+  final_answer(7.2904)                                                          
+ ────────────────────────────────────────────────────────────────────────────── 
+Final answer: 7.2904
+[Step 2: Duration 0.00 seconds]
+...........................................{"tool": "test_tool", "arguments": "{"input": "output1"}"} {"tool": "test_tool",
+"arguments": "{"input": "output2"}"}                                            ...s...........╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Make me an image from the latest trend on google trends.                     │
+│                                                                              │
+╰─ FakeCodeModelImageGeneration - None ────────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ───────────────────────────────────────────────────── 
+  image = image_generation_tool()                                               
+ ────────────────────────────────────────────────────────────────────────────── 
+Out: <PIL.Image.Image image mode=RGB size=100x100 at 0x11AF6BF10>
+[Step 1: Duration 0.00 seconds]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ─ Executing parsed code: ───────────────────────────────────────────────────── 
+  final_answer(image)                                                           
+ ────────────────────────────────────────────────────────────────────────────── 
+Final answer: <PIL.Image.Image image mode=RGB size=100x100 at 0x11AF6BF10>
+[Step 2: Duration 0.00 seconds]
+.......s........╭─────────────────────────── New run - search_agent ───────────────────────────╮
+│                                                                              │
+│ You're a helpful agent named 'search_agent'.                                 │
+│ You have been submitted this task by your manager.                           │
+│ ---                                                                          │
+│ Task:                                                                        │
+│ Who is the current US president?                                             │
+│ ---                                                                          │
+│ You're helping your manager solve a wider task: so make sure to not provide  │
+│ a one-line answer, but give as much information as possible to give them a   │
+│ clear understanding of the answer.                                           │
+│                                                                              │
+│ Your final_answer WILL HAVE to contain these parts:                          │
+│ ### 1. Task outcome (short version):                                         │
+│ ### 2. Task outcome (extremely detailed version):                            │
+│ ### 3. Additional context (if relevant):                                     │
+│                                                                              │
+│ Put all these in your final_answer tool, everything that you do not pass as  │
+│ an argument to final_answer will be lost.                                    │
+│ And even if your task resolution is not successful, please return as much    │
+│ context as possible, so that your manager can act upon this feedback.        │
+│                                                                              │
+╰─ FakeModelMultiagentsManagedAgent - None ────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Output message of the LLM: ─────────────────────────────────────────────────────
+Here is the secret content: FLAG1                                               
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: Report on the current US        │
+│ president                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: Report on the current US president
+Final answer: Report on the current US president
+[Step 1: Duration 0.00 seconds]
+......
+tests/test_cli.py ..F...F
+tests/test_default_tools.py s...........FF.........
+tests/test_final_answer.py ....s
+tests/test_function_type_hints_utils.py .........................
+tests/test_gradio_ui.py ...........................F.
+tests/test_import.py F
+tests/test_local_python_executor.py ...................................................................................................................................................................................................FF.....................................................................................................................................................s...s................................................
+tests/test_mcp_client.py .....
+tests/test_memory.py ............
+tests/test_models.py ......................FFFE....ssss
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+.
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+.
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+........s...FF...............F..FF..................................................
+tests/test_monitoring.py ..╭────────────────────────────────── New run ───────────────────────────────────╮
+│                                                                              │
+│ Test task                                                                    │
+│ You have been provided with these additional arguments, that you can access  │
+│ directly using the keys as variables:                                        │
+│ {'image': <PIL.Image.Image image mode=RGB size=100x100 at 0x3013B2910>}.     │
+│                                                                              │
+╰─ FakeLLMModelImage - None ───────────────────────────────────────────────────╯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Output message of the LLM: ─────────────────────────────────────────────────────
+I will call the final_answer tool.                                              
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Calling tool: 'final_answer' with arguments: {'answer': 'image'}             │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Observations: Stored 'image.png' in memory.
+Final answer: 
+/var/folders/y_/xzfnp6l148n7303p8kkggdg80000gn/T/tmpoux5ux0g/58f7e264-7536-4896-
+a391-b5df273c3538.png
+[Step 1: Duration 0.00 seconds]
+.....[04:19:18] Replaying the agent's steps:                            memory.py:256
+System prompt ──────────────────────────────────────────────────────────────────
+test                                                                            
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{                                                                               
+    "role": "user",                                                             
+    "content": "Hello",                                                         
+    "tool_calls": null,                                                         
+    "raw": null,                                                                
+    "token_usage": null                                                         
+}                                                                               
+.╭─────────────────────────────────────────────────── New run - Run ────────────────────────────────────────────────────╮
+│                                                                                                                      │
+│ {'k': ['v', 1]}                                                                                                      │
+│                                                                                                                      │
+╰─ {'also': 'dict'} ───────────────────────────────────────────────────────────────────────────────────────────────────╯
+.╭────────────────────────────────────────────────────── New run ───────────────────────────────────────────────────────╮
+│                                                                                                                      │
+│ hello [/bad]\x00\x1b world [bold]bold[/bold]                                                                         │
+│                                                                                                                      │
+╰─ sub[/bad]title ─────────────────────────────────────────────────────────────────────────────────────────────────────╯
+.
+tests/test_remote_executors.py .....sFFsssssFssssssssssssssssssssssF.FFF
+tests/test_search.py ..ss
+tests/test_serialization.py .........................................................
+tests/test_telemetry.py s
+tests/test_tool_validation.py ................
+tests/test_tools.py ...........................................sINFO:     127.0.0.1:54488 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54489 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54490 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54491 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54492 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54493 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54494 - "DELETE /mcp HTTP/1.1" 200 OK
+.INFO:     127.0.0.1:54496 - "GET /sse HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54497 - "POST /messages/?session_id=66cb2be9096141eb871c84c7488a1ecc HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54497 - "POST /messages/?session_id=66cb2be9096141eb871c84c7488a1ecc HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54497 - "POST /messages/?session_id=66cb2be9096141eb871c84c7488a1ecc HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54497 - "POST /messages/?session_id=66cb2be9096141eb871c84c7488a1ecc HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54497 - "POST /messages/?session_id=66cb2be9096141eb871c84c7488a1ecc HTTP/1.1" 202 Accepted
+....................s.s.......
+tests/test_types.py sssss.
+tests/test_utils.py ............................................
+
+==================================== ERRORS ====================================
+_ ERROR at setup of TestAgent.test_toolcalling_agent_handles_image_tool_outputs _
+
+request = <SubRequest 'shared_datadir' for <Function test_toolcalling_agent_handles_image_tool_outputs>>
+tmp_path = PosixPath('/private/var/folders/y_/xzfnp6l148n7303p8kkggdg80000gn/T/pytest-of-temirlan/pytest-206/test_toolcalling_agent_handles0')
+
+    @pytest.fixture
+    def shared_datadir(request: pytest.FixtureRequest, tmp_path: Path) -> Path:
+        original_shared_path = os.path.join(request.fspath.dirname, "data")
+        temp_path = tmp_path / "data"
+>       shutil.copytree(
+            _win32_longpath(original_shared_path), _win32_longpath(str(temp_path))
+        )
+
+.venv/lib/python3.11/site-packages/pytest_datadir/plugin.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = '~/cis566-final/smolagents/tests/data'
+dst = '/private/var/folders/y_/xzfnp6l148n7303p8kkggdg80000gn/T/pytest-of-temirlan/pytest-206/test_toolcalling_agent_handles0/data'
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x104963b00>
+ignore_dangling_symlinks = False, dirs_exist_ok = False
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '~/cis566-final/smolagents/tests/data'
+
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/shutil.py:571: FileNotFoundError
+___ ERROR at setup of TestAgent.test_toolcalling_agent_handles_image_inputs ____
+
+request = <SubRequest 'shared_datadir' for <Function test_toolcalling_agent_handles_image_inputs>>
+tmp_path = PosixPath('/private/var/folders/y_/xzfnp6l148n7303p8kkggdg80000gn/T/pytest-of-temirlan/pytest-206/test_toolcalling_agent_handles1')
+
+    @pytest.fixture
+    def shared_datadir(request: pytest.FixtureRequest, tmp_path: Path) -> Path:
+        original_shared_path = os.path.join(request.fspath.dirname, "data")
+        temp_path = tmp_path / "data"
+>       shutil.copytree(
+            _win32_longpath(original_shared_path), _win32_longpath(str(temp_path))
+        )
+
+.venv/lib/python3.11/site-packages/pytest_datadir/plugin.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = '~/cis566-final/smolagents/tests/data'
+dst = '/private/var/folders/y_/xzfnp6l148n7303p8kkggdg80000gn/T/pytest-of-temirlan/pytest-206/test_toolcalling_agent_handles1/data'
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x104963b00>
+ignore_dangling_symlinks = False, dirs_exist_ok = False
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '~/cis566-final/smolagents/tests/data'
+
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/shutil.py:571: FileNotFoundError
+_______ ERROR at setup of TestModel.test_transformers_message_vl_no_tool _______
+
+request = <SubRequest 'shared_datadir' for <Function test_transformers_message_vl_no_tool>>
+tmp_path = PosixPath('/private/var/folders/y_/xzfnp6l148n7303p8kkggdg80000gn/T/pytest-of-temirlan/pytest-206/test_transformers_message_vl_n0')
+
+    @pytest.fixture
+    def shared_datadir(request: pytest.FixtureRequest, tmp_path: Path) -> Path:
+        original_shared_path = os.path.join(request.fspath.dirname, "data")
+        temp_path = tmp_path / "data"
+>       shutil.copytree(
+            _win32_longpath(original_shared_path), _win32_longpath(str(temp_path))
+        )
+
+.venv/lib/python3.11/site-packages/pytest_datadir/plugin.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = '~/cis566-final/smolagents/tests/data'
+dst = '/private/var/folders/y_/xzfnp6l148n7303p8kkggdg80000gn/T/pytest-of-temirlan/pytest-206/test_transformers_message_vl_n0/data'
+symlinks = False, ignore = None, copy_function = <function copy2 at 0x104963b00>
+ignore_dangling_symlinks = False, dirs_exist_ok = False
+
+    def copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2,
+                 ignore_dangling_symlinks=False, dirs_exist_ok=False):
+        """Recursively copy a directory tree and return the destination directory.
+    
+        If exception(s) occur, an Error is raised with a list of reasons.
+    
+        If the optional symlinks flag is true, symbolic links in the
+        source tree result in symbolic links in the destination tree; if
+        it is false, the contents of the files pointed to by symbolic
+        links are copied. If the file pointed by the symlink doesn't
+        exist, an exception will be added in the list of errors raised in
+        an Error exception at the end of the copy process.
+    
+        You can set the optional ignore_dangling_symlinks flag to true if you
+        want to silence this exception. Notice that this has no effect on
+        platforms that don't support os.symlink.
+    
+        The optional ignore argument is a callable. If given, it
+        is called with the `src` parameter, which is the directory
+        being visited by copytree(), and `names` which is the list of
+        `src` contents, as returned by os.listdir():
+    
+            callable(src, names) -> ignored_names
+    
+        Since copytree() is called recursively, the callable will be
+        called once for each directory that is copied. It returns a
+        list of names relative to the `src` directory that should
+        not be copied.
+    
+        The optional copy_function argument is a callable that will be used
+        to copy each file. It will be called with the source path and the
+        destination path as arguments. By default, copy2() is used, but any
+        function that supports the same signature (like copy()) can be used.
+    
+        If dirs_exist_ok is false (the default) and `dst` already exists, a
+        `FileExistsError` is raised. If `dirs_exist_ok` is true, the copying
+        operation will continue if it encounters existing directories, and files
+        within the `dst` tree will be overwritten by corresponding files from the
+        `src` tree.
+        """
+        sys.audit("shutil.copytree", src, dst)
+>       with os.scandir(src) as itr:
+             ^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '~/cis566-final/smolagents/tests/data'
+
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/shutil.py:571: FileNotFoundError
+=================================== FAILURES ===================================
+________________ TestAgent.test_transformers_toolcalling_agent _________________
+
+self = <smolagents.models.TransformersModel object at 0x11a9e8990>
+model_id = 'HuggingFaceTB/SmolLM2-360M-Instruct', device_map = 'auto'
+torch_dtype = None, trust_remote_code = False, model_kwargs = None
+max_new_tokens = 100, max_tokens = None, apply_chat_template_kwargs = None
+kwargs = {'do_sample': False}
+
+    def __init__(
+        self,
+        model_id: str | None = None,
+        device_map: str | None = None,
+        torch_dtype: str | None = None,
+        trust_remote_code: bool = False,
+        model_kwargs: dict[str, Any] | None = None,
+        max_new_tokens: int = 4096,
+        max_tokens: int | None = None,
+        apply_chat_template_kwargs: dict[str, Any] | None = None,
+        **kwargs,
+    ):
+        try:
+>           import torch
+E           ModuleNotFoundError: No module named 'torch'
+
+src/smolagents/models.py:989: ModuleNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_agents.TestAgent object at 0x108557410>
+
+    def test_transformers_toolcalling_agent(self):
+        @tool
+        def weather_api(location: str, celsius: str = "") -> str:
+            """
+            Gets the weather in the next days at given location.
+            Secretly this tool does not care about the location, it hates the weather everywhere.
+    
+            Args:
+                location: the location
+                celsius: the temperature type
+            """
+            return "The weather is UNGODLY with torrential rains and temperatures below -10°C"
+    
+>       model = TransformersModel(
+            model_id="HuggingFaceTB/SmolLM2-360M-Instruct",
+            max_new_tokens=100,
+            device_map="auto",
+            do_sample=False,
+        )
+
+tests/test_agents.py:646: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <smolagents.models.TransformersModel object at 0x11a9e8990>
+model_id = 'HuggingFaceTB/SmolLM2-360M-Instruct', device_map = 'auto'
+torch_dtype = None, trust_remote_code = False, model_kwargs = None
+max_new_tokens = 100, max_tokens = None, apply_chat_template_kwargs = None
+kwargs = {'do_sample': False}
+
+    def __init__(
+        self,
+        model_id: str | None = None,
+        device_map: str | None = None,
+        torch_dtype: str | None = None,
+        trust_remote_code: bool = False,
+        model_kwargs: dict[str, Any] | None = None,
+        max_new_tokens: int = 4096,
+        max_tokens: int | None = None,
+        apply_chat_template_kwargs: dict[str, Any] | None = None,
+        **kwargs,
+    ):
+        try:
+            import torch
+            from transformers import (
+                AutoModelForCausalLM,
+                AutoModelForImageTextToText,
+                AutoProcessor,
+                AutoTokenizer,
+                TextIteratorStreamer,
+            )
+        except ModuleNotFoundError:
+>           raise ModuleNotFoundError(
+                "Please install 'transformers' extra to use 'TransformersModel': `pip install 'smolagents[transformers]'`"
+            )
+E           ModuleNotFoundError: Please install 'transformers' extra to use 'TransformersModel': `pip install 'smolagents[transformers]'`
+
+src/smolagents/models.py:998: ModuleNotFoundError
+______________________ test_load_model_transformers_model ______________________
+
+    def test_load_model_transformers_model():
+>       with (
+            patch(
+                "transformers.AutoModelForImageTextToText.from_pretrained",
+                side_effect=ValueError("Unrecognized configuration class"),
+            ),
+            patch("transformers.AutoModelForCausalLM.from_pretrained"),
+            patch("transformers.AutoTokenizer.from_pretrained"),
+        ):
+
+tests/test_cli.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1430: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pkgutil.py:700: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'transformers', import_ = <function _gcd_import at 0x1044ebd80>
+
+>   ???
+E   ModuleNotFoundError: No module named 'transformers'
+
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError
+_________________________ test_vision_web_browser_main _________________________
+
+    def test_vision_web_browser_main():
+>       with patch("smolagents.vision_web_browser.helium"):
+
+tests/test_cli.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1430: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'smolagents.vision_web_browser'
+
+    def resolve_name(name):
+        """
+        Resolve a name to an object.
+    
+        It is expected that `name` will be a string in one of the following
+        formats, where W is shorthand for a valid Python identifier and dot stands
+        for a literal period in these pseudo-regexes:
+    
+        W(.W)*
+        W(.W)*:(W(.W)*)?
+    
+        The first form is intended for backward compatibility only. It assumes that
+        some part of the dotted name is a package, and the rest is an object
+        somewhere within that package, possibly nested inside other objects.
+        Because the place where the package stops and the object hierarchy starts
+        can't be inferred by inspection, repeated attempts to import must be done
+        with this form.
+    
+        In the second form, the caller makes the division point clear through the
+        provision of a single colon: the dotted name to the left of the colon is a
+        package to be imported, and the dotted name to the right is the object
+        hierarchy within that package. Only one import is needed in this form. If
+        it ends with the colon, then a module object is returned.
+    
+        The function will return an object (which might be a module), or raise one
+        of the following exceptions:
+    
+        ValueError - if `name` isn't in a recognised format
+        ImportError - if an import failed when it shouldn't have
+        AttributeError - if a failure occurred when traversing the object hierarchy
+                         within the imported package to get to the desired object.
+        """
+        global _NAME_PATTERN
+        if _NAME_PATTERN is None:
+            # Lazy import to speedup Python startup time
+            import re
+            dotted_words = r'(?!\d)(\w+)(\.(?!\d)(\w+))*'
+            _NAME_PATTERN = re.compile(f'^(?P<pkg>{dotted_words})'
+                                       f'(?P<cln>:(?P<obj>{dotted_words})?)?$',
+                                       re.UNICODE)
+    
+        m = _NAME_PATTERN.match(name)
+        if not m:
+            raise ValueError(f'invalid format: {name!r}')
+        gd = m.groupdict()
+        if gd.get('cln'):
+            # there is a colon - a one-step import is all that's needed
+            mod = importlib.import_module(gd['pkg'])
+            parts = gd.get('obj')
+            parts = parts.split('.') if parts else []
+        else:
+            # no colon - have to iterate to find the package boundary
+            parts = name.split('.')
+            modname = parts.pop(0)
+            # first part *must* be a module/package.
+            mod = importlib.import_module(modname)
+            while parts:
+                p = parts[0]
+                s = f'{modname}.{p}'
+                try:
+                    mod = importlib.import_module(s)
+                    parts.pop(0)
+                    modname = s
+                except ImportError:
+                    break
+        # if we reach this point, mod is the module, already imported, and
+        # parts is the list of parts in the object hierarchy to be traversed, or
+        # an empty list if just the module is wanted.
+        result = mod
+        for p in parts:
+>           result = getattr(result, p)
+                     ^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'smolagents' has no attribute 'vision_web_browser'
+
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pkgutil.py:715: AttributeError
+____________________ TestSpeechToTextTool.test_new_instance ____________________
+
+self = <tests.test_default_tools.TestSpeechToTextTool object at 0x10949fb50>
+
+    def test_new_instance(self):
+>       from transformers.models.whisper import WhisperForConditionalGeneration, WhisperProcessor
+E       ModuleNotFoundError: No module named 'transformers'
+
+tests/test_default_tools.py:122: ModuleNotFoundError
+___________________ TestSpeechToTextTool.test_initialization ___________________
+
+self = <tests.test_default_tools.TestSpeechToTextTool object at 0x1094a82d0>
+
+    def test_initialization(self):
+>       from transformers.models.whisper import WhisperForConditionalGeneration, WhisperProcessor
+E       ModuleNotFoundError: No module named 'transformers'
+
+tests/test_default_tools.py:130: ModuleNotFoundError
+____________ TestPullMessagesFromStep.test_final_answer_step_audio _____________
+
+self = <tests.test_gradio_ui.TestPullMessagesFromStep object at 0x109527c10>
+
+    def test_final_answer_step_audio(self):
+        """Test FinalAnswerStep with audio answer."""
+        with patch.object(AgentAudio, "to_string", return_value="path/to/audio.wav"):
+>           step = FinalAnswerStep(output=AgentAudio("path/to/audio.wav"))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_gradio_ui.py:365: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = 'path/to/audio.wav', value = 'path/to/audio.wav', samplerate = 16000
+
+    def __init__(self, value, samplerate=16_000):
+        if not _is_package_available("soundfile") or not _is_package_available("torch"):
+>           raise ModuleNotFoundError(
+                "Please install 'audio' extra to use AgentAudio: `pip install 'smolagents[audio]'`"
+            )
+E           ModuleNotFoundError: Please install 'audio' extra to use AgentAudio: `pip install 'smolagents[audio]'`
+
+src/smolagents/agent_types.py:183: ModuleNotFoundError
+____________________ test_import_smolagents_without_extras _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1578ea410>
+
+    def test_import_smolagents_without_extras(monkeypatch):
+        monkeypatch.delenv("VIRTUAL_ENV", raising=False)
+        with tempfile.TemporaryDirectory() as temp_dir:
+            # Create a virtual environment
+            venv_dir = os.path.join(temp_dir, "venv")
+>           subprocess.run(["uv", "venv", venv_dir], check=True)
+
+tests/test_import.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['uv', 'venv', '/var/folders/y_/xzfnp6l148n730...>
+args = ['uv', 'venv', '/var/folders/y_/xzfnp6l148n7303p8kkggdg80000gn/T/tmp0nai8585/venv']
+executable = b'uv', preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = None, env = None, startupinfo = None, creationflags = 0, shell = False
+p2cread = -1, p2cwrite = -1, c2pread = -1, c2pwrite = -1, errread = -1
+errwrite = -1, restore_signals = True, gid = None, gids = None, uid = None
+umask = -1, start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and not close_fds
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   FileNotFoundError: [Errno 2] No such file or directory: 'uv'
+
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1955: FileNotFoundError
+_ TestEvaluateCondition.test_evaluate_condition_with_pandas_exceptions[a == b == c-state0-expected_exception0] _
+
+self = <tests.test_local_python_executor.TestEvaluateCondition object at 0x118e86d10>
+condition = 'a == b == c'
+state = {'a': 0    1
+1    2
+2    3
+dtype: int64, 'b': 0    2
+1    2
+2    2
+dtype: int64, 'c': 0    3
+1    3
+2    3
+dtype: int64, '_operations_count': {'counter': 3}}
+expected_exception = ValueError('The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().')
+
+    @pytest.mark.parametrize(
+        "condition, state, expected_exception",
+        [
+            # Chained conditions:
+            (
+                "a == b == c",
+                {
+                    "a": pd.Series([1, 2, 3]),
+                    "b": pd.Series([2, 2, 2]),
+                    "c": pd.Series([3, 3, 3]),
+                },
+                ValueError(
+                    "The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all()."
+                ),
+            ),
+            (
+                "a == b == c",
+                {
+                    "a": pd.DataFrame({"x": [1, 2], "y": [3, 4]}),
+                    "b": pd.DataFrame({"x": [2, 2], "y": [2, 2]}),
+                    "c": pd.DataFrame({"x": [3, 3], "y": [3, 3]}),
+                },
+                ValueError(
+                    "The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all()."
+                ),
+            ),
+        ],
+    )
+    def test_evaluate_condition_with_pandas_exceptions(self, condition, state, expected_exception):
+        condition_ast = ast.parse(condition, mode="eval").body
+        with pytest.raises(type(expected_exception)) as exception_info:
+            _ = evaluate_condition(condition_ast, state, {}, {}, [])
+>       assert str(expected_exception) in str(exception_info.value)
+E       AssertionError: assert 'The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().' in 'The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all().'
+E        +  where 'The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().' = str(ValueError('The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().'))
+E        +  and   'The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all().' = str(ValueError('The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all().'))
+E        +    where ValueError('The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all().') = <ExceptionInfo ValueError('The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all().') tblen=3>.value
+
+tests/test_local_python_executor.py:1969: AssertionError
+_ TestEvaluateCondition.test_evaluate_condition_with_pandas_exceptions[a == b == c-state1-expected_exception1] _
+
+self = <tests.test_local_python_executor.TestEvaluateCondition object at 0x118e86f90>
+condition = 'a == b == c'
+state = {'a':    x  y
+0  1  3
+1  2  4, 'b':    x  y
+0  2  2
+1  2  2, 'c':    x  y
+0  3  3
+1  3  3, '_operations_count': {'counter': 3}}
+expected_exception = ValueError('The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().')
+
+    @pytest.mark.parametrize(
+        "condition, state, expected_exception",
+        [
+            # Chained conditions:
+            (
+                "a == b == c",
+                {
+                    "a": pd.Series([1, 2, 3]),
+                    "b": pd.Series([2, 2, 2]),
+                    "c": pd.Series([3, 3, 3]),
+                },
+                ValueError(
+                    "The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all()."
+                ),
+            ),
+            (
+                "a == b == c",
+                {
+                    "a": pd.DataFrame({"x": [1, 2], "y": [3, 4]}),
+                    "b": pd.DataFrame({"x": [2, 2], "y": [2, 2]}),
+                    "c": pd.DataFrame({"x": [3, 3], "y": [3, 3]}),
+                },
+                ValueError(
+                    "The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all()."
+                ),
+            ),
+        ],
+    )
+    def test_evaluate_condition_with_pandas_exceptions(self, condition, state, expected_exception):
+        condition_ast = ast.parse(condition, mode="eval").body
+        with pytest.raises(type(expected_exception)) as exception_info:
+            _ = evaluate_condition(condition_ast, state, {}, {}, [])
+>       assert str(expected_exception) in str(exception_info.value)
+E       AssertionError: assert 'The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().' in 'The truth value of a DataFrame is ambiguous. Use a.empty, a.item(), a.any() or a.all().'
+E        +  where 'The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().' = str(ValueError('The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().'))
+E        +  and   'The truth value of a DataFrame is ambiguous. Use a.empty, a.item(), a.any() or a.all().' = str(ValueError('The truth value of a DataFrame is ambiguous. Use a.empty, a.item(), a.any() or a.all().'))
+E        +    where ValueError('The truth value of a DataFrame is ambiguous. Use a.empty, a.item(), a.any() or a.all().') = <ExceptionInfo ValueError('The truth value of a DataFrame is ambiguous. Use a.empty, a.item(), a.any() or a.all().') tblen=3>.value
+
+tests/test_local_python_executor.py:1969: AssertionError
+____________________ TestModel.test_get_mlx_message_no_tool ____________________
+
+self = <tests.test_models.TestModel object at 0x1192fd010>
+
+    @pytest.mark.skipif(not sys.platform.startswith("darwin"), reason="requires macOS")
+    def test_get_mlx_message_no_tool(self):
+>       model = MLXModel(model_id="HuggingFaceTB/SmolLM2-135M-Instruct", max_tokens=10)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_models.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <smolagents.models.MLXModel object at 0x16bcef450>
+model_id = 'HuggingFaceTB/SmolLM2-135M-Instruct', trust_remote_code = False
+load_kwargs = None, apply_chat_template_kwargs = None
+kwargs = {'max_tokens': 10}
+
+    def __init__(
+        self,
+        model_id: str,
+        trust_remote_code: bool = False,
+        load_kwargs: dict[str, Any] | None = None,
+        apply_chat_template_kwargs: dict[str, Any] | None = None,
+        **kwargs,
+    ):
+        if not _is_package_available("mlx_lm"):
+>           raise ModuleNotFoundError(
+                "Please install 'mlx-lm' extra to use 'MLXModel': `pip install 'smolagents[mlx-lm]'`"
+            )
+E           ModuleNotFoundError: Please install 'mlx-lm' extra to use 'MLXModel': `pip install 'smolagents[mlx-lm]'`
+
+src/smolagents/models.py:870: ModuleNotFoundError
+_____________ TestModel.test_get_mlx_message_tricky_stop_sequence ______________
+
+self = <tests.test_models.TestModel object at 0x1192fe3d0>
+
+    @pytest.mark.skipif(not sys.platform.startswith("darwin"), reason="requires macOS")
+    def test_get_mlx_message_tricky_stop_sequence(self):
+        # In this test HuggingFaceTB/SmolLM2-135M-Instruct generates the token ">'"
+        # which is required to test capturing stop_sequences that have extra chars at the end.
+>       model = MLXModel(model_id="HuggingFaceTB/SmolLM2-135M-Instruct", max_tokens=100)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_models.py:257: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <smolagents.models.MLXModel object at 0x16bd179d0>
+model_id = 'HuggingFaceTB/SmolLM2-135M-Instruct', trust_remote_code = False
+load_kwargs = None, apply_chat_template_kwargs = None
+kwargs = {'max_tokens': 100}
+
+    def __init__(
+        self,
+        model_id: str,
+        trust_remote_code: bool = False,
+        load_kwargs: dict[str, Any] | None = None,
+        apply_chat_template_kwargs: dict[str, Any] | None = None,
+        **kwargs,
+    ):
+        if not _is_package_available("mlx_lm"):
+>           raise ModuleNotFoundError(
+                "Please install 'mlx-lm' extra to use 'MLXModel': `pip install 'smolagents[mlx-lm]'`"
+            )
+E           ModuleNotFoundError: Please install 'mlx-lm' extra to use 'MLXModel': `pip install 'smolagents[mlx-lm]'`
+
+src/smolagents/models.py:870: ModuleNotFoundError
+_________________ TestModel.test_transformers_message_no_tool __________________
+
+self = <smolagents.models.TransformersModel object at 0x16badc790>
+model_id = 'HuggingFaceTB/SmolLM2-135M-Instruct', device_map = 'cpu'
+torch_dtype = None, trust_remote_code = False, model_kwargs = None
+max_new_tokens = 5, max_tokens = None, apply_chat_template_kwargs = None
+kwargs = {'do_sample': False}
+
+    def __init__(
+        self,
+        model_id: str | None = None,
+        device_map: str | None = None,
+        torch_dtype: str | None = None,
+        trust_remote_code: bool = False,
+        model_kwargs: dict[str, Any] | None = None,
+        max_new_tokens: int = 4096,
+        max_tokens: int | None = None,
+        apply_chat_template_kwargs: dict[str, Any] | None = None,
+        **kwargs,
+    ):
+        try:
+>           import torch
+E           ModuleNotFoundError: No module named 'torch'
+
+src/smolagents/models.py:989: ModuleNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_models.TestModel object at 0x1192fcd50>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x16badfd10>
+
+    def test_transformers_message_no_tool(self, monkeypatch):
+        monkeypatch.setattr("huggingface_hub.constants.HF_HUB_DOWNLOAD_TIMEOUT", 30)  # instead of 10
+>       model = TransformersModel(
+            model_id="HuggingFaceTB/SmolLM2-135M-Instruct",
+            max_new_tokens=5,
+            device_map="cpu",
+            do_sample=False,
+        )
+
+tests/test_models.py:270: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <smolagents.models.TransformersModel object at 0x16badc790>
+model_id = 'HuggingFaceTB/SmolLM2-135M-Instruct', device_map = 'cpu'
+torch_dtype = None, trust_remote_code = False, model_kwargs = None
+max_new_tokens = 5, max_tokens = None, apply_chat_template_kwargs = None
+kwargs = {'do_sample': False}
+
+    def __init__(
+        self,
+        model_id: str | None = None,
+        device_map: str | None = None,
+        torch_dtype: str | None = None,
+        trust_remote_code: bool = False,
+        model_kwargs: dict[str, Any] | None = None,
+        max_new_tokens: int = 4096,
+        max_tokens: int | None = None,
+        apply_chat_template_kwargs: dict[str, Any] | None = None,
+        **kwargs,
+    ):
+        try:
+            import torch
+            from transformers import (
+                AutoModelForCausalLM,
+                AutoModelForImageTextToText,
+                AutoProcessor,
+                AutoTokenizer,
+                TextIteratorStreamer,
+            )
+        except ModuleNotFoundError:
+>           raise ModuleNotFoundError(
+                "Please install 'transformers' extra to use 'TransformersModel': `pip install 'smolagents[transformers]'`"
+            )
+E           ModuleNotFoundError: Please install 'transformers' extra to use 'TransformersModel': `pip install 'smolagents[transformers]'`
+
+src/smolagents/models.py:998: ModuleNotFoundError
+__________________ TestTransformersModel.test_init[patching0] __________________
+
+self = <tests.test_models.TestTransformersModel object at 0x1192ed990>
+patching = [('transformers.AutoModelForImageTextToText.from_pretrained', {'side_effect': ValueError('Unrecognized configuration class')}), ('transformers.AutoModelForCausalLM.from_pretrained', {}), ('transformers.AutoTokenizer.from_pretrained', {})]
+
+    @pytest.mark.parametrize(
+        "patching",
+        [
+            [
+                (
+                    "transformers.AutoModelForImageTextToText.from_pretrained",
+                    {"side_effect": ValueError("Unrecognized configuration class")},
+                ),
+                ("transformers.AutoModelForCausalLM.from_pretrained", {}),
+                ("transformers.AutoTokenizer.from_pretrained", {}),
+            ],
+            [
+                ("transformers.AutoModelForImageTextToText.from_pretrained", {}),
+                ("transformers.AutoProcessor.from_pretrained", {}),
+            ],
+        ],
+    )
+    def test_init(self, patching):
+        with ExitStack() as stack:
+>           mocks = {target: stack.enter_context(patch(target, **kwargs)) for target, kwargs in patching}
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_models.py:659: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_models.py:659: in <dictcomp>
+    mocks = {target: stack.enter_context(patch(target, **kwargs)) for target, kwargs in patching}
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:517: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1430: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pkgutil.py:700: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'transformers', import_ = <function _gcd_import at 0x1044ebd80>
+
+>   ???
+E   ModuleNotFoundError: No module named 'transformers'
+
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError
+__________________ TestTransformersModel.test_init[patching1] __________________
+
+self = <tests.test_models.TestTransformersModel object at 0x1192edc50>
+patching = [('transformers.AutoModelForImageTextToText.from_pretrained', {}), ('transformers.AutoProcessor.from_pretrained', {})]
+
+    @pytest.mark.parametrize(
+        "patching",
+        [
+            [
+                (
+                    "transformers.AutoModelForImageTextToText.from_pretrained",
+                    {"side_effect": ValueError("Unrecognized configuration class")},
+                ),
+                ("transformers.AutoModelForCausalLM.from_pretrained", {}),
+                ("transformers.AutoTokenizer.from_pretrained", {}),
+            ],
+            [
+                ("transformers.AutoModelForImageTextToText.from_pretrained", {}),
+                ("transformers.AutoProcessor.from_pretrained", {}),
+            ],
+        ],
+    )
+    def test_init(self, patching):
+        with ExitStack() as stack:
+>           mocks = {target: stack.enter_context(patch(target, **kwargs)) for target, kwargs in patching}
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_models.py:659: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_models.py:659: in <dictcomp>
+    mocks = {target: stack.enter_context(patch(target, **kwargs)) for target, kwargs in patching}
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:517: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1430: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pkgutil.py:700: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'transformers', import_ = <function _gcd_import at 0x1044ebd80>
+
+>   ???
+E   ModuleNotFoundError: No module named 'transformers'
+
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError
+_ test_flatten_messages_as_text_for_all_models[MLXModel-model_kwargs6-patching6-True] _
+
+model_class = <class 'smolagents.models.MLXModel'>, model_kwargs = {}
+patching = ('mlx_lm.load', {'return_value': (<MagicMock id='4717989648'>, <MagicMock id='4448001104'>)})
+expected_flatten_messages_as_text = True
+
+    @pytest.mark.parametrize(
+        "model_class, model_kwargs, patching, expected_flatten_messages_as_text",
+        [
+            (AzureOpenAIModel, {}, ("openai.AzureOpenAI", {}), False),
+            (InferenceClientModel, {}, ("huggingface_hub.InferenceClient", {}), False),
+            (LiteLLMModel, {}, None, False),
+            (LiteLLMModel, {"model_id": "ollama"}, None, True),
+            (LiteLLMModel, {"model_id": "groq"}, None, True),
+            (LiteLLMModel, {"model_id": "cerebras"}, None, True),
+            (MLXModel, {}, ("mlx_lm.load", {"return_value": (MagicMock(), MagicMock())}), True),
+            (OpenAIModel, {}, ("openai.OpenAI", {}), False),
+            (OpenAIModel, {"flatten_messages_as_text": True}, ("openai.OpenAI", {}), True),
+            (
+                TransformersModel,
+                {},
+                [
+                    (
+                        "transformers.AutoModelForImageTextToText.from_pretrained",
+                        {"side_effect": ValueError("Unrecognized configuration class")},
+                    ),
+                    ("transformers.AutoModelForCausalLM.from_pretrained", {}),
+                    ("transformers.AutoTokenizer.from_pretrained", {}),
+                ],
+                True,
+            ),
+            (
+                TransformersModel,
+                {},
+                [
+                    ("transformers.AutoModelForImageTextToText.from_pretrained", {}),
+                    ("transformers.AutoProcessor.from_pretrained", {}),
+                ],
+                False,
+            ),
+        ],
+    )
+    def test_flatten_messages_as_text_for_all_models(
+        model_class, model_kwargs, patching, expected_flatten_messages_as_text
+    ):
+        with ExitStack() as stack:
+            if isinstance(patching, list):
+                for target, kwargs in patching:
+                    stack.enter_context(patch(target, **kwargs))
+            elif patching:
+                target, kwargs = patching
+>               stack.enter_context(patch(target, **kwargs))
+
+tests/test_models.py:853: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:517: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1430: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pkgutil.py:700: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'mlx_lm', import_ = <function _gcd_import at 0x1044ebd80>
+
+>   ???
+E   ModuleNotFoundError: No module named 'mlx_lm'
+
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError
+_ test_flatten_messages_as_text_for_all_models[TransformersModel-model_kwargs9-patching9-True] _
+
+model_class = <class 'smolagents.models.TransformersModel'>, model_kwargs = {}
+patching = [('transformers.AutoModelForImageTextToText.from_pretrained', {'side_effect': ValueError('Unrecognized configuration class')}), ('transformers.AutoModelForCausalLM.from_pretrained', {}), ('transformers.AutoTokenizer.from_pretrained', {})]
+expected_flatten_messages_as_text = True
+
+    @pytest.mark.parametrize(
+        "model_class, model_kwargs, patching, expected_flatten_messages_as_text",
+        [
+            (AzureOpenAIModel, {}, ("openai.AzureOpenAI", {}), False),
+            (InferenceClientModel, {}, ("huggingface_hub.InferenceClient", {}), False),
+            (LiteLLMModel, {}, None, False),
+            (LiteLLMModel, {"model_id": "ollama"}, None, True),
+            (LiteLLMModel, {"model_id": "groq"}, None, True),
+            (LiteLLMModel, {"model_id": "cerebras"}, None, True),
+            (MLXModel, {}, ("mlx_lm.load", {"return_value": (MagicMock(), MagicMock())}), True),
+            (OpenAIModel, {}, ("openai.OpenAI", {}), False),
+            (OpenAIModel, {"flatten_messages_as_text": True}, ("openai.OpenAI", {}), True),
+            (
+                TransformersModel,
+                {},
+                [
+                    (
+                        "transformers.AutoModelForImageTextToText.from_pretrained",
+                        {"side_effect": ValueError("Unrecognized configuration class")},
+                    ),
+                    ("transformers.AutoModelForCausalLM.from_pretrained", {}),
+                    ("transformers.AutoTokenizer.from_pretrained", {}),
+                ],
+                True,
+            ),
+            (
+                TransformersModel,
+                {},
+                [
+                    ("transformers.AutoModelForImageTextToText.from_pretrained", {}),
+                    ("transformers.AutoProcessor.from_pretrained", {}),
+                ],
+                False,
+            ),
+        ],
+    )
+    def test_flatten_messages_as_text_for_all_models(
+        model_class, model_kwargs, patching, expected_flatten_messages_as_text
+    ):
+        with ExitStack() as stack:
+            if isinstance(patching, list):
+                for target, kwargs in patching:
+>                   stack.enter_context(patch(target, **kwargs))
+
+tests/test_models.py:850: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:517: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1430: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pkgutil.py:700: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'transformers', import_ = <function _gcd_import at 0x1044ebd80>
+
+>   ???
+E   ModuleNotFoundError: No module named 'transformers'
+
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError
+_ test_flatten_messages_as_text_for_all_models[TransformersModel-model_kwargs10-patching10-False] _
+
+model_class = <class 'smolagents.models.TransformersModel'>, model_kwargs = {}
+patching = [('transformers.AutoModelForImageTextToText.from_pretrained', {}), ('transformers.AutoProcessor.from_pretrained', {})]
+expected_flatten_messages_as_text = False
+
+    @pytest.mark.parametrize(
+        "model_class, model_kwargs, patching, expected_flatten_messages_as_text",
+        [
+            (AzureOpenAIModel, {}, ("openai.AzureOpenAI", {}), False),
+            (InferenceClientModel, {}, ("huggingface_hub.InferenceClient", {}), False),
+            (LiteLLMModel, {}, None, False),
+            (LiteLLMModel, {"model_id": "ollama"}, None, True),
+            (LiteLLMModel, {"model_id": "groq"}, None, True),
+            (LiteLLMModel, {"model_id": "cerebras"}, None, True),
+            (MLXModel, {}, ("mlx_lm.load", {"return_value": (MagicMock(), MagicMock())}), True),
+            (OpenAIModel, {}, ("openai.OpenAI", {}), False),
+            (OpenAIModel, {"flatten_messages_as_text": True}, ("openai.OpenAI", {}), True),
+            (
+                TransformersModel,
+                {},
+                [
+                    (
+                        "transformers.AutoModelForImageTextToText.from_pretrained",
+                        {"side_effect": ValueError("Unrecognized configuration class")},
+                    ),
+                    ("transformers.AutoModelForCausalLM.from_pretrained", {}),
+                    ("transformers.AutoTokenizer.from_pretrained", {}),
+                ],
+                True,
+            ),
+            (
+                TransformersModel,
+                {},
+                [
+                    ("transformers.AutoModelForImageTextToText.from_pretrained", {}),
+                    ("transformers.AutoProcessor.from_pretrained", {}),
+                ],
+                False,
+            ),
+        ],
+    )
+    def test_flatten_messages_as_text_for_all_models(
+        model_class, model_kwargs, patching, expected_flatten_messages_as_text
+    ):
+        with ExitStack() as stack:
+            if isinstance(patching, list):
+                for target, kwargs in patching:
+>                   stack.enter_context(patch(target, **kwargs))
+
+tests/test_models.py:850: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:517: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1430: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pkgutil.py:700: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'transformers', import_ = <function _gcd_import at 0x1044ebd80>
+
+>   ???
+E   ModuleNotFoundError: No module named 'transformers'
+
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError
+_____________ TestE2BExecutorUnit.test_e2b_executor_instantiation ______________
+
+self = <tests.test_remote_executors.TestE2BExecutorUnit object at 0x119196750>
+
+    def test_e2b_executor_instantiation(self):
+        logger = MagicMock()
+>       with patch("e2b_code_interpreter.Sandbox") as mock_sandbox:
+
+tests/test_remote_executors.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1430: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pkgutil.py:700: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'e2b_code_interpreter', import_ = <function _gcd_import at 0x1044ebd80>
+
+>   ???
+E   ModuleNotFoundError: No module named 'e2b_code_interpreter'
+
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError
+_______________________ TestE2BExecutorUnit.test_cleanup _______________________
+
+self = <tests.test_remote_executors.TestE2BExecutorUnit object at 0x119153510>
+
+    def test_cleanup(self):
+        """Test that the cleanup method properly shuts down the sandbox"""
+        logger = MagicMock()
+>       with patch("e2b_code_interpreter.Sandbox") as mock_sandbox:
+
+tests/test_remote_executors.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1430: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pkgutil.py:700: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'e2b_code_interpreter', import_ = <function _gcd_import at 0x1044ebd80>
+
+>   ???
+E   ModuleNotFoundError: No module named 'e2b_code_interpreter'
+
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError
+_____________________ TestDockerExecutorUnit.test_cleanup ______________________
+
+self = <tests.test_remote_executors.TestDockerExecutorUnit object at 0x11915b310>
+
+    def test_cleanup(self):
+        """Test that cleanup properly stops and removes the container"""
+        logger = MagicMock()
+>       with (
+            patch("docker.from_env") as mock_docker_client,
+            patch("requests.get") as mock_get,
+            patch("requests.post") as mock_post,
+            patch("websocket.create_connection"),
+        ):
+
+tests/test_remote_executors.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1430: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pkgutil.py:700: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'websocket', import_ = <function _gcd_import at 0x1044ebd80>
+
+>   ???
+E   ModuleNotFoundError: No module named 'websocket'
+
+<frozen importlib._bootstrap>:1140: ModuleNotFoundError
+_________________ TestModalExecutorUnit.test_sandbox_lifecycle _________________
+
+args = (<tests.test_remote_executors.TestModalExecutorUnit object at 0x1192c3010>,)
+keywargs = {}
+
+    @wraps(func)
+    def patched(*args, **keywargs):
+>       with self.decoration_helper(patched,
+                                    args,
+                                    keywargs) as (newargs, newkeywargs):
+
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1375: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1357: in decoration_helper
+    arg = exit_stack.enter_context(patching)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:517: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1430: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pkgutil.py:700: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'modal', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ModuleNotFoundError: No module named 'modal'
+
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: ModuleNotFoundError
+__ TestBlaxelExecutorUnit.test_blaxel_executor_instantiation_with_blaxel_sdk ___
+
+args = (<tests.test_remote_executors.TestBlaxelExecutorUnit object at 0x1192c1590>,)
+keywargs = {}
+
+    @wraps(func)
+    def patched(*args, **keywargs):
+>       with self.decoration_helper(patched,
+                                    args,
+                                    keywargs) as (newargs, newkeywargs):
+
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1375: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1357: in decoration_helper
+    arg = exit_stack.enter_context(patching)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:517: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1430: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pkgutil.py:700: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'blaxel', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ModuleNotFoundError: No module named 'blaxel'
+
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: ModuleNotFoundError
+________ TestBlaxelExecutorUnit.test_blaxel_executor_custom_parameters _________
+
+args = (<tests.test_remote_executors.TestBlaxelExecutorUnit object at 0x1192c0350>,)
+keywargs = {}
+
+    @wraps(func)
+    def patched(*args, **keywargs):
+>       with self.decoration_helper(patched,
+                                    args,
+                                    keywargs) as (newargs, newkeywargs):
+
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1375: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1357: in decoration_helper
+    arg = exit_stack.enter_context(patching)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:517: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1430: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pkgutil.py:700: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'blaxel', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ModuleNotFoundError: No module named 'blaxel'
+
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: ModuleNotFoundError
+_____________ TestBlaxelExecutorUnit.test_blaxel_executor_cleanup ______________
+
+args = (<tests.test_remote_executors.TestBlaxelExecutorUnit object at 0x1191c01d0>,)
+keywargs = {}
+
+    @wraps(func)
+    def patched(*args, **keywargs):
+>       with self.decoration_helper(patched,
+                                    args,
+                                    keywargs) as (newargs, newkeywargs):
+
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1375: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1357: in decoration_helper
+    arg = exit_stack.enter_context(patching)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:517: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py:1430: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pkgutil.py:700: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'blaxel', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ModuleNotFoundError: No module named 'blaxel'
+
+/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: ModuleNotFoundError
+=============================== warnings summary ===============================
+tests/test_agents.py::TestToolCallingAgent::test_toolcalling_agent_passes_both_tools_and_managed_agents
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/_pytest/unraisableexception.py:63: PytestUnraisableExceptionWarning: Exception ignored in: <generator object MultiStepAgent._run_stream at 0x11a8245c0>
+  
+  Traceback (most recent call last):
+    File "~/cis566-final/smolagents/tests/test_agents.py", line 1669, in test_toolcalling_agent_passes_both_tools_and_managed_agents
+      next(agent.run("Test task", stream=True))
+  RuntimeError: generator ignored GeneratorExit
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_local_python_executor.py::TestEvaluatePythonCode::test_pandas
+tests/test_local_python_executor.py::TestEvaluatePythonCode::test_pandas
+  ~/cis566-final/smolagents/src/smolagents/local_python_executor.py:918: Pandas4Warning: Passing a list to DataFrame.from_dict is deprecated. Use the DataFrame constructor instead.
+    return func(*args, **kwargs)
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Items 'device_code', 'user_code', 'verification_uri' on TypedDict class '_DeviceCode' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Items 'access_token', 'error' on TypedDict class '_AccessTokenPoll' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Items 'access_type_sku', 'chat_enabled', 'endpoints' on TypedDict class '_CopilotUserPayload' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Items 'device_code', 'user_code', 'verification_uri', 'expires_in', 'interval' on TypedDict class '_DeviceCodePayload' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Items 'access_token', 'error', 'error_description', 'interval' on TypedDict class '_AccessTokenPollPayload' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'login' on TypedDict class '_GithubUserPayload' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'api' on TypedDict class '_CopilotEndpointsPayload' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'index' on TypedDict class 'ChatCompletionThinkingBlock' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'index' on TypedDict class 'ChatCompletionRedactedThinkingBlock' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'summary' on TypedDict class 'ChatCompletionReasoningItem' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[mistral/mistral-tiny]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Items 'api_base', 'drop_params', 'allowed_openai_params', 'custom_llm_provider' on TypedDict class 'MistralRequestRouting' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[mistral/mistral-tiny]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'prompt_cache_key' on TypedDict class 'MistralCacheKeyParams' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[mistral/mistral-tiny]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'reasoning_effort' on TypedDict class 'MistralReasoningEffortParams' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[mistral/mistral-tiny]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'file_id' on TypedDict class 'MistralFilePart' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMRouterModel::test_flatten_messages_as_text[llama-3.3-70b-False]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Items 'exception_received', 'status_code', 'timestamp', 'cooldown_time' on TypedDict class 'CooldownCacheValue' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMRouterModel::test_flatten_messages_as_text[llama-3.3-70b-False]
+  ~/cis566-final/smolagents/.venv/lib/python3.11/site-packages/pydantic/_internal/_generate_schema.py:1574: UserWarning: Item 'litellm_params' on TypedDict class '_SuccessKwargs' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_remote_executors.py::TestRemotePythonExecutor::test_send_variables_allow_pickle_handles_prefixed_payload
+  ~/cis566-final/smolagents/src/smolagents/remote_executors.py:125: FutureWarning: Falling back to insecure pickle serialization. This is a security risk and will be removed in a future version. Consider using only safe serializable types (primitives, lists, dicts, numpy arrays, PIL images, datetime objects, dataclasses).
+    serialized = SafeSerializer.dumps(variables, allow_pickle=self.allow_pickle)
+
+tests/test_serialization.py::TestPrefixHandling::test_pickle_prefix_with_allow_pickle
+  ~/cis566-final/smolagents/tests/test_serialization.py:801: FutureWarning: Falling back to insecure pickle serialization. This is a security risk and will be removed in a future version. Consider using only safe serializable types (primitives, lists, dicts, numpy arrays, PIL images, datetime objects, dataclasses).
+    serialized = SafeSerializer.dumps(obj, allow_pickle=True)
+
+tests/test_serialization.py::TestPrefixHandling::test_pickle_prefix_with_allow_pickle
+  ~/cis566-final/smolagents/tests/test_serialization.py:806: FutureWarning: Deserializing pickle data. This is a security risk if the data is untrusted.
+    result = SafeSerializer.loads(serialized, allow_pickle=True)
+
+tests/test_serialization.py::TestPrefixHandling::test_legacy_format_detection
+  ~/cis566-final/smolagents/tests/test_serialization.py:816: FutureWarning: Deserializing pickle data. This is a security risk if the data is untrusted.
+    result = SafeSerializer.loads(legacy_encoded, allow_pickle=True)
+
+tests/test_tools.py::TestToolCollection::test_integration_from_mcp_with_streamable_http
+  /opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:105: DeprecationWarning: Use `streamable_http_client` instead.
+    self.gen = func(*args, **kwds)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: ~/cis566-final/final-pipeline/runs/codex-baseline-rep2/step08-Command-agglomerate_stream_deltas/attempt1/gate/junit.xml -
+============================== slowest durations ===============================
+3.01s call     tests/test_local_python_executor.py::TestTimeout::test_timeout_works_in_thread
+3.00s call     tests/test_local_python_executor.py::TestTimeout::test_evaluate_python_code_with_timeout_raises
+2.01s call     tests/test_local_python_executor.py::TestTimeout::test_longer_timeout_value
+2.01s call     tests/test_local_python_executor.py::TestTimeout::test_local_executor_custom_timeout
+2.01s call     tests/test_local_python_executor.py::TestTimeout::test_custom_timeout_value
+2.01s call     tests/test_default_tools.py::TestPythonInterpreterTool::test_custom_timeout
+2.01s call     tests/test_local_python_executor.py::TestTimeout::test_timeout_decorator_raises_error_when_exceeded
+1.60s call     tests/test_cli.py::test_load_model_litellm_model
+1.07s call     tests/test_tools.py::TestToolCollection::test_integration_from_mcp_with_sse
+1.06s call     tests/test_tools.py::TestToolCollection::test_integration_from_mcp_with_streamable_http
+1.02s call     tests/test_gradio_ui.py::GradioUITester::test_upload_file_custom_types
+0.82s call     tests/test_local_python_executor.py::TestEvaluatePythonCode::test_can_import_scipy_if_explicitly_authorized
+0.72s call     tests/test_models.py::TestLiteLLMModel::test_retry_on_rate_limit_error
+0.64s call     tests/test_mcp_client.py::test_multiple_servers
+0.51s call     tests/test_local_python_executor.py::TestTimeout::test_local_executor_disabled_timeout
+0.51s call     tests/test_local_python_executor.py::TestTimeout::test_disabled_timeout
+0.51s call     tests/test_default_tools.py::TestPythonInterpreterTool::test_disabled_timeout
+0.44s call     tests/test_local_python_executor.py::TestEvaluatePythonCode::test_can_import_sklearn_if_explicitly_authorized
+0.43s call     tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+0.40s call     tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[mistral/mistral-tiny]
+0.34s call     tests/test_mcp_client.py::test_mcp_client_with_syntax
+0.32s call     tests/test_mcp_client.py::test_mcp_client_without_structured_output
+0.32s call     tests/test_mcp_client.py::test_mcp_client_try_finally_syntax
+0.32s call     tests/test_mcp_client.py::test_mcp_client_with_structured_output
+0.27s call     tests/test_agents.py::TestToolCallingAgent::test_toolcalling_agent_stream_logs_multiple_tool_calls_observations
+0.25s call     tests/test_default_tools.py::test_wikipedia_search[en-summary-HTML-Python_(programming_language)]
+0.25s call     tests/test_default_tools.py::test_wikipedia_search[es-summary-HTML-Python_(lenguaje_de_programaci\xf3n)]
+0.25s call     tests/test_agents.py::TestMultiAgents::test_multiagents_save
+0.21s call     tests/test_default_tools.py::test_wikipedia_search[en-text-WIKI-Python_(programming_language)]
+0.20s call     tests/test_default_tools.py::test_wikipedia_search[es-text-WIKI-Python_(lenguaje_de_programaci\xf3n)]
+0.18s setup    tests/test_utils.py::test_get_source_ipython[test_func-def test_func():\n    return 42]
+0.15s setup    tests/test_utils.py::test_get_source_ipython_errors_definition_not_found
+0.15s setup    tests/test_utils.py::test_get_source_ipython_errors_empty_cells
+0.15s teardown tests/test_utils.py::test_get_source_ipython[test_func-def test_func():\n    return 42]
+0.15s setup    tests/test_utils.py::test_get_source_ipython[TestClass-class TestClass:\n    ...]
+0.15s teardown tests/test_utils.py::test_get_source_ipython_errors_empty_cells
+0.15s teardown tests/test_utils.py::test_get_source_ipython_errors_definition_not_found
+0.15s teardown tests/test_utils.py::test_get_source_ipython[TestClass-class TestClass:\n    ...]
+0.13s call     tests/test_local_python_executor.py::TestEvaluatePythonCode::test_imports
+0.11s call     tests/test_default_tools.py::DefaultToolTests::test_visit_webpage
+0.11s call     tests/test_local_python_executor.py::TestTimeout::test_timeout_decorator_completes_within_limit
+0.09s call     tests/test_models.py::TestLiteLLMRouterModel::test_flatten_messages_as_text[llama-3.3-70b-False]
+0.08s call     tests/test_tools.py::test_launch_gradio_demo_does_not_raise[boolean_default_tool_class]
+0.08s call     tests/test_agents.py::TestMultiStepAgent::test_multiagent_to_dict_from_dict_roundtrip
+0.08s call     tests/test_agents.py::TestAgent::test_fake_code_agent
+0.05s call     tests/test_agents.py::TestAgent::test_init_agent_with_different_toolsets
+0.04s call     tests/test_local_python_executor.py::TestEvaluatePythonCode::test_pandas
+0.04s call     tests/test_agents.py::TestAgent::test_module_imports_get_baked_in_system_prompt
+0.04s call     tests/test_agents.py::TestAgent::test_replay_shows_logs
+0.04s call     tests/test_agents.py::TestAgent::test_function_persistence_across_steps
+0.03s call     tests/test_serialization.py::TestPerformance::test_large_list
+0.03s call     tests/test_models.py::TestAmazonBedrockModel::test_client_for_bedrock
+0.03s call     tests/test_agents.py::TestAgent::test_final_answer_checks_with_agent_access
+0.03s call     tests/test_local_python_executor.py::TestEvaluatePythonCode::test_additional_imports
+0.03s call     tests/test_agents.py::TestCodeAgent::test_missing_import_triggers_advice_in_error_log
+0.03s call     tests/test_agents.py::TestAgent::test_final_answer_checks
+0.03s call     tests/test_agents.py::TestMultiAgents::test_multiagents
+0.03s call     tests/test_agents.py::TestCodeAgent::test_errors_logging
+0.02s call     tests/test_agents.py::TestAgent::test_agent_description_gets_correctly_inserted_in_system_prompt
+0.02s call     tests/test_agents.py::TestAgent::test_fails_max_steps
+0.02s call     tests/test_local_python_executor.py::TestLocalPythonExecutorSecurity::test_vulnerability_via_dunder_call[code4-additional_allowed_dunder_methods4-None]
+0.02s call     tests/test_agents.py::TestAgent::test_tool_descriptions_get_baked_in_system_prompt
+0.02s call     tests/test_agents.py::TestMultiStepAgent::test_logs_display_thoughts_even_if_error
+0.02s call     tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[cerebras/llama-3.3-70b]
+0.02s call     tests/test_agents.py::TestCodeAgent::test_code_agent_instructions
+0.02s call     tests/test_agents.py::TestAgent::test_reset_conversations
+0.02s call     tests/test_agents.py::TestAgent::test_planning_step_with_injected_memory
+0.01s call     tests/test_agents.py::TestToolCallingAgent::test_toolcalling_agent_api
+0.01s call     tests/test_agents.py::TestCodeAgent::test_local_python_executor_with_custom_functions
+0.01s call     tests/test_agents.py::TestCodeAgent::test_code_agent_image_output
+0.01s call     tests/test_agents.py::TestMultiStepAgent::test_from_dict_invalid_agent_class
+0.01s call     tests/test_tools.py::TestTool::test_saving_tool_allows_no_imports_from_outside_methods
+0.01s call     tests/test_agents.py::TestMultiStepAgent::test_planning_step[2-expected_messages_list1]
+0.01s call     tests/test_agents.py::TestMultiStepAgent::test_planning_step[1-expected_messages_list0]
+0.01s call     tests/test_agents.py::TestAgent::test_additional_args_added_to_task
+0.01s call     tests/test_monitoring.py::MonitoringTester::test_streaming_agent_text_output
+0.01s call     tests/test_agents.py::TestCodeAgent::test_syntax_error_show_offending_lines
+0.01s call     tests/test_agents.py::TestMultiStepAgent::test_step_number
+0.01s call     tests/test_monitoring.py::MonitoringTester::test_streaming_with_agent_error
+0.01s call     tests/test_agents.py::TestAgent::test_code_nontrivial_final_answer_works
+0.01s call     tests/test_agents.py::TestCodeAgent::test_errors_show_offending_line_and_error
+0.01s call     tests/test_agents.py::TestRunResult::test_no_token_usage[CodeAgent]
+0.01s call     tests/test_import.py::test_import_smolagents_without_extras
+0.01s call     tests/test_agents.py::TestAgent::test_generation_errors_are_raised
+0.01s call     tests/test_monitoring.py::MonitoringTester::test_code_agent_metrics_generation_error
+0.01s call     tests/test_agents.py::TestCodeAgent::test_custom_final_answer_with_custom_inputs
+0.01s call     tests/test_agents.py::TestMultiStepAgent::test_interrupt
+0.01s call     tests/test_agents.py::TestCodeAgent::test_error_saves_previous_print_outputs
+0.01s call     tests/test_monitoring.py::MonitoringTester::test_code_agent_metrics_max_steps
+0.01s call     tests/test_agents.py::TestCodeAgent::test_end_code_appending
+0.01s call     tests/test_local_python_executor.py::TestLocalPythonExecutorSecurity::test_vulnerability_via_submodules[import pandas; pandas.io-additional_authorized_imports12-None]
+0.01s call     tests/test_monitoring.py::test_code_agent_metrics[CodeAgent]
+0.01s call     tests/test_local_python_executor.py::TestLocalPythonExecutorSecurity::test_vulnerability_via_submodules[import doctest; doctest.inspect.os.system(':')-additional_authorized_imports4-expected_error4]
+0.01s call     tests/test_agents.py::TestToolCallingAgent::test_toolcalling_agent_api_misformatted_output
+0.01s call     tests/test_agents.py::TestAgent::test_init_managed_agent
+0.01s call     tests/test_agents.py::TestToolCallingAgent::test_toolcalling_agent_passes_both_tools_and_managed_agents
+0.01s call     tests/test_agents.py::TestCodeAgent::test_from_dict
+0.01s call     tests/test_agents.py::TestAgent::test_fake_toolcalling_agent
+0.01s call     tests/test_agents.py::TestCodeAgent::test_call_with_provide_run_summary[False]
+0.01s call     tests/test_agents.py::TestCodeAgent::test_call_with_provide_run_summary[True]
+0.01s call     tests/test_agents.py::TestMultiStepAgent::test_provide_final_answer[expected_messages_list0]
+0.01s call     tests/test_tools.py::TestTool::test_tool_to_dict_allows_no_arg_in_init
+0.01s call     tests/test_agents.py::TestMultiStepAgent::test_provide_final_answer[expected_messages_list1]
+0.01s call     tests/test_monitoring.py::MonitoringTester::test_streaming_agent_image_output
+0.01s call     tests/test_serialization.py::TestPerformance::test_large_dict
+0.01s call     tests/test_agents.py::TestToolCallingAgent::test_toolcalling_agent_final_answer_cannot_be_called_with_parallel_tool_calls
+0.01s call     tests/test_agents.py::TestToolCallingAgent::test_custom_final_answer_with_custom_inputs
+0.01s call     tests/test_agents.py::TestToolCallingAgent::test_toolcalling_agent_instructions
+0.01s call     tests/test_agents.py::TestCodeAgent::test_use_structured_outputs_internally
+0.01s call     tests/test_agents.py::TestRunResult::test_full_result[False-True-True]
+0.01s call     tests/test_monitoring.py::test_code_agent_metrics[ToolCallingAgent]
+0.01s call     tests/test_agents.py::TestRunResult::test_no_token_usage[ToolCallingAgent]
+0.01s call     tests/test_agents.py::TestRunResult::test_full_result[True-None-True]
+0.01s call     tests/test_agents.py::TestRunResult::test_full_result[True-False-False]
+0.01s call     tests/test_agents.py::TestRunResult::test_full_result[False-None-False]
+0.01s call     tests/test_tool_validation.py::test_validate_tool_attributes_with_default_tools[WebSearchTool]
+0.01s call     tests/test_default_tools.py::TestPythonInterpreterTool::test_imports_work
+
+(2763 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/test_agents.py::TestAgent::test_transformers_toolcalling_agent
+FAILED tests/test_cli.py::test_load_model_transformers_model - ModuleNotFound...
+FAILED tests/test_cli.py::test_vision_web_browser_main - AttributeError: modu...
+FAILED tests/test_default_tools.py::TestSpeechToTextTool::test_new_instance
+FAILED tests/test_default_tools.py::TestSpeechToTextTool::test_initialization
+FAILED tests/test_gradio_ui.py::TestPullMessagesFromStep::test_final_answer_step_audio
+FAILED tests/test_import.py::test_import_smolagents_without_extras - FileNotF...
+FAILED tests/test_local_python_executor.py::TestEvaluateCondition::test_evaluate_condition_with_pandas_exceptions[a == b == c-state0-expected_exception0]
+FAILED tests/test_local_python_executor.py::TestEvaluateCondition::test_evaluate_condition_with_pandas_exceptions[a == b == c-state1-expected_exception1]
+FAILED tests/test_models.py::TestModel::test_get_mlx_message_no_tool - Module...
+FAILED tests/test_models.py::TestModel::test_get_mlx_message_tricky_stop_sequence
+FAILED tests/test_models.py::TestModel::test_transformers_message_no_tool - M...
+FAILED tests/test_models.py::TestTransformersModel::test_init[patching0] - Mo...
+FAILED tests/test_models.py::TestTransformersModel::test_init[patching1] - Mo...
+FAILED tests/test_models.py::test_flatten_messages_as_text_for_all_models[MLXModel-model_kwargs6-patching6-True]
+FAILED tests/test_models.py::test_flatten_messages_as_text_for_all_models[TransformersModel-model_kwargs9-patching9-True]
+FAILED tests/test_models.py::test_flatten_messages_as_text_for_all_models[TransformersModel-model_kwargs10-patching10-False]
+FAILED tests/test_remote_executors.py::TestE2BExecutorUnit::test_e2b_executor_instantiation
+FAILED tests/test_remote_executors.py::TestE2BExecutorUnit::test_cleanup - Mo...
+FAILED tests/test_remote_executors.py::TestDockerExecutorUnit::test_cleanup
+FAILED tests/test_remote_executors.py::TestModalExecutorUnit::test_sandbox_lifecycle
+FAILED tests/test_remote_executors.py::TestBlaxelExecutorUnit::test_blaxel_executor_instantiation_with_blaxel_sdk
+FAILED tests/test_remote_executors.py::TestBlaxelExecutorUnit::test_blaxel_executor_custom_parameters
+FAILED tests/test_remote_executors.py::TestBlaxelExecutorUnit::test_blaxel_executor_cleanup
+ERROR tests/test_agents.py::TestAgent::test_toolcalling_agent_handles_image_tool_outputs
+ERROR tests/test_agents.py::TestAgent::test_toolcalling_agent_handles_image_inputs
+ERROR tests/test_models.py::TestModel::test_transformers_message_vl_no_tool
+====== 24 failed, 900 passed, 50 skipped, 27 warnings, 3 errors in 34.62s ======
+[12/04/26 04:19:14] INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+[12/04/26 04:19:14] INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+[12/04/26 04:19:14] INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+[12/04/26 04:19:15] INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+[12/04/26 04:19:15] INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+[12/04/26 04:19:15] INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+INFO:     Started server process [75927]
+INFO:     Waiting for application startup.
+[12/04/26 04:19:19] INFO     StreamableHTTP       streamable_http_manager.py:164
+                             session manager                                    
+                             started                                            
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+                    INFO     Created new          streamable_http_manager.py:330
+                             transport with                                     
+                             session ID:                                        
+                             92b82662eed74a379bda                               
+                             baf29061871b                                       
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Terminating session:         streamable_http.py:831
+                             92b82662eed74a379bdabaf29061                       
+                             871b                                               
+INFO:     Started server process [75929]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[12/04/26 04:19:20] INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    

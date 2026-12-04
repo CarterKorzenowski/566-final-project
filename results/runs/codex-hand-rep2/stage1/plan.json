@@ -1,0 +1,62 @@
+{
+ "model": "codex",
+ "order": [
+  "Chain of Responsibility",
+  "Strategy",
+  "Factory",
+  "Command"
+ ],
+ "plan": [
+  {
+   "pattern": "Chain of Responsibility",
+   "file": "src/smolagents/serialization.py",
+   "qualname": "SafeSerializer.from_json_safe",
+   "ccn": 28,
+   "reason": "It tries a sequence of tagged type handlers and returns from the first matching type, so extracting those handlers could remove most of the dispatch branches."
+  },
+  {
+   "pattern": "Chain of Responsibility",
+   "file": "src/smolagents/local_python_executor.py",
+   "qualname": "evaluate_call",
+   "ccn": 34,
+   "reason": "It resolves callable expressions through ordered AST-shape and name lookup cases, where the first match determines how the call is evaluated."
+  },
+  {
+   "pattern": "Strategy",
+   "file": "src/smolagents/_function_type_hints_utils.py",
+   "qualname": "_parse_type_hint",
+   "ccn": 19,
+   "reason": "It selects among distinct schema-conversion algorithms based on the type hint origin, making each origin\u2019s conversion a natural strategy."
+  },
+  {
+   "pattern": "Strategy",
+   "file": "src/smolagents/models.py",
+   "qualname": "get_clean_message_list",
+   "ccn": 16,
+   "reason": "Its image and text handling switches on conversion flags, so strategies for those modes could isolate the repeated mode-dependent behavior."
+  },
+  {
+   "pattern": "Factory",
+   "file": "src/smolagents/tools.py",
+   "qualname": "tool",
+   "ccn": 16,
+   "reason": "It constructs and configures a dynamic Tool subclass from a function\u2019s schema, which is a class creation and configuration decision."
+  },
+  {
+   "pattern": "Factory",
+   "file": "src/smolagents/remote_executors.py",
+   "qualname": "DockerExecutor.__init__",
+   "ccn": 18,
+   "reason": "It conditionally builds or reuses an image and configures container startup, which could be moved into focused creation helpers."
+  }
+ ],
+ "problems": [],
+ "usage": {
+  "input_tokens": 21789,
+  "output_tokens": 394,
+  "llm_seconds": 9.9
+ },
+ "patterns_without_target": [
+  "Command"
+ ]
+}

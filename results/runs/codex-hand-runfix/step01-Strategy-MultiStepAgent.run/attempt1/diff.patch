@@ -1,0 +1,160 @@
+diff --git a/src/smolagents/agents.py b/src/smolagents/agents.py
+index fbbb26b..e6f6c50 100644
+--- a/src/smolagents/agents.py
++++ b/src/smolagents/agents.py
+@@ -266,6 +266,84 @@ StreamEvent: TypeAlias = Union[
+ ]
+ 
+ 
++class _RunStrategy(ABC):
++    @abstractmethod
++    def execute(
++        self,
++        agent: "MultiStepAgent",
++        task: str,
++        max_steps: int,
++        images: list["PIL.Image.Image"] | None,
++        return_full_result: bool | None,
++    ) -> Any | RunResult:
++        pass
++
++
++class _StreamingRunStrategy(_RunStrategy):
++    def execute(
++        self,
++        agent: "MultiStepAgent",
++        task: str,
++        max_steps: int,
++        images: list["PIL.Image.Image"] | None,
++        return_full_result: bool | None,
++    ) -> Any | RunResult:
++        # The steps are returned as they are executed through a generator to iterate on.
++        return agent._run_stream(task=task, max_steps=max_steps, images=images)
++
++
++class _NonStreamingRunStrategy(_RunStrategy):
++    def execute(
++        self,
++        agent: "MultiStepAgent",
++        task: str,
++        max_steps: int,
++        images: list["PIL.Image.Image"] | None,
++        return_full_result: bool | None,
++    ) -> Any | RunResult:
++        run_start_time = time.time()
++        steps = list(agent._run_stream(task=task, max_steps=max_steps, images=images))
++
++        # Outputs are returned only at the end. We only look at the last step.
++        assert isinstance(steps[-1], FinalAnswerStep)
++        output = steps[-1].output
++
++        return_full_result = return_full_result if return_full_result is not None else agent.return_full_result
++        if return_full_result:
++            total_input_tokens = 0
++            total_output_tokens = 0
++            correct_token_usage = True
++            for step in agent.memory.steps:
++                if isinstance(step, (ActionStep, PlanningStep)):
++                    if step.token_usage is None:
++                        correct_token_usage = False
++                        break
++                    else:
++                        total_input_tokens += step.token_usage.input_tokens
++                        total_output_tokens += step.token_usage.output_tokens
++            if correct_token_usage:
++                token_usage = TokenUsage(input_tokens=total_input_tokens, output_tokens=total_output_tokens)
++            else:
++                token_usage = None
++
++            if agent.memory.steps and isinstance(getattr(agent.memory.steps[-1], "error", None), AgentMaxStepsError):
++                state = "max_steps_error"
++            else:
++                state = "success"
++
++            step_dicts = agent.memory.get_full_steps()
++
++            return RunResult(
++                output=output,
++                token_usage=token_usage,
++                steps=step_dicts,
++                timing=Timing(start_time=run_start_time, end_time=time.time()),
++                state=state,
++            )
++
++        return output
++
++
+ class MultiStepAgent(ABC):
+     """
+     Agent class that solves the given task step by step, using the ReAct framework:
+@@ -472,8 +550,8 @@ class MultiStepAgent(ABC):
+         if additional_args:
+             self.state.update(additional_args)
+             self.task += f"""
+-You have been provided with these additional arguments, that you can access directly using the keys as variables:
+-{str(additional_args)}."""
++    You have been provided with these additional arguments, that you can access directly using the keys as variables:
++    {str(additional_args)}."""
+ 
+         self.memory.system_prompt = SystemPromptStep(system_prompt=self.system_prompt)
+         if reset:
+@@ -492,51 +570,14 @@ You have been provided with these additional arguments, that you can access dire
+             self.python_executor.send_variables(variables=self.state)
+             self.python_executor.send_tools({**self.tools, **self.managed_agents})
+ 
+-        if stream:
+-            # The steps are returned as they are executed through a generator to iterate on.
+-            return self._run_stream(task=self.task, max_steps=max_steps, images=images)
+-
+-        run_start_time = time.time()
+-        steps = list(self._run_stream(task=self.task, max_steps=max_steps, images=images))
+-
+-        # Outputs are returned only at the end. We only look at the last step.
+-        assert isinstance(steps[-1], FinalAnswerStep)
+-        output = steps[-1].output
+-
+-        return_full_result = return_full_result if return_full_result is not None else self.return_full_result
+-        if return_full_result:
+-            total_input_tokens = 0
+-            total_output_tokens = 0
+-            correct_token_usage = True
+-            for step in self.memory.steps:
+-                if isinstance(step, (ActionStep, PlanningStep)):
+-                    if step.token_usage is None:
+-                        correct_token_usage = False
+-                        break
+-                    else:
+-                        total_input_tokens += step.token_usage.input_tokens
+-                        total_output_tokens += step.token_usage.output_tokens
+-            if correct_token_usage:
+-                token_usage = TokenUsage(input_tokens=total_input_tokens, output_tokens=total_output_tokens)
+-            else:
+-                token_usage = None
+-
+-            if self.memory.steps and isinstance(getattr(self.memory.steps[-1], "error", None), AgentMaxStepsError):
+-                state = "max_steps_error"
+-            else:
+-                state = "success"
+-
+-            step_dicts = self.memory.get_full_steps()
+-
+-            return RunResult(
+-                output=output,
+-                token_usage=token_usage,
+-                steps=step_dicts,
+-                timing=Timing(start_time=run_start_time, end_time=time.time()),
+-                state=state,
+-            )
+-
+-        return output
++        strategy = _StreamingRunStrategy() if stream else _NonStreamingRunStrategy()
++        return strategy.execute(
++            self,
++            task=self.task,
++            max_steps=max_steps,
++            images=images,
++            return_full_result=return_full_result,
++        )
+ 
+     def _run_stream(
+         self, task: str, max_steps: int, images: list["PIL.Image.Image"] | None = None

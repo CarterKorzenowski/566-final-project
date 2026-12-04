@@ -1,0 +1,113 @@
+diff --git a/src/smolagents/local_python_executor.py b/src/smolagents/local_python_executor.py
+index c38d2ab..d68682b 100644
+--- a/src/smolagents/local_python_executor.py
++++ b/src/smolagents/local_python_executor.py
+@@ -1057,6 +1057,76 @@ def evaluate_name(
+     raise InterpreterError(f"The variable `{name.id}` is not defined.")
+ 
+ 
++class _ComparisonCommand(ABC):
++    @abstractmethod
++    def execute(self, left: Any, right: Any) -> bool | object:
++        pass
++
++
++class _EqCommand(_ComparisonCommand):
++    def execute(self, left: Any, right: Any) -> bool | object:
++        return left == right
++
++
++class _NotEqCommand(_ComparisonCommand):
++    def execute(self, left: Any, right: Any) -> bool | object:
++        return left != right
++
++
++class _LtCommand(_ComparisonCommand):
++    def execute(self, left: Any, right: Any) -> bool | object:
++        return left < right
++
++
++class _LtECommand(_ComparisonCommand):
++    def execute(self, left: Any, right: Any) -> bool | object:
++        return left <= right
++
++
++class _GtCommand(_ComparisonCommand):
++    def execute(self, left: Any, right: Any) -> bool | object:
++        return left > right
++
++
++class _GtECommand(_ComparisonCommand):
++    def execute(self, left: Any, right: Any) -> bool | object:
++        return left >= right
++
++
++class _IsCommand(_ComparisonCommand):
++    def execute(self, left: Any, right: Any) -> bool | object:
++        return left is right
++
++
++class _IsNotCommand(_ComparisonCommand):
++    def execute(self, left: Any, right: Any) -> bool | object:
++        return left is not right
++
++
++class _InCommand(_ComparisonCommand):
++    def execute(self, left: Any, right: Any) -> bool | object:
++        return left in right
++
++
++class _NotInCommand(_ComparisonCommand):
++    def execute(self, left: Any, right: Any) -> bool | object:
++        return left not in right
++
++
++_COMPARISON_COMMANDS: dict[type, _ComparisonCommand] = {
++    ast.Eq: _EqCommand(),
++    ast.NotEq: _NotEqCommand(),
++    ast.Lt: _LtCommand(),
++    ast.LtE: _LtECommand(),
++    ast.Gt: _GtCommand(),
++    ast.GtE: _GtECommand(),
++    ast.Is: _IsCommand(),
++    ast.IsNot: _IsNotCommand(),
++    ast.In: _InCommand(),
++    ast.NotIn: _NotInCommand(),
++}
++
++
+ def evaluate_condition(
+     condition: ast.Compare,
+     state: dict[str, Any],
+@@ -1069,28 +1139,10 @@ def evaluate_condition(
+     for i, (op, comparator) in enumerate(zip(condition.ops, condition.comparators)):
+         op = type(op)
+         right = evaluate_ast(comparator, state, static_tools, custom_tools, authorized_imports)
+-        if op == ast.Eq:
+-            current_result = left == right
+-        elif op == ast.NotEq:
+-            current_result = left != right
+-        elif op == ast.Lt:
+-            current_result = left < right
+-        elif op == ast.LtE:
+-            current_result = left <= right
+-        elif op == ast.Gt:
+-            current_result = left > right
+-        elif op == ast.GtE:
+-            current_result = left >= right
+-        elif op == ast.Is:
+-            current_result = left is right
+-        elif op == ast.IsNot:
+-            current_result = left is not right
+-        elif op == ast.In:
+-            current_result = left in right
+-        elif op == ast.NotIn:
+-            current_result = left not in right
+-        else:
++        command = _COMPARISON_COMMANDS.get(op)
++        if command is None:
+             raise InterpreterError(f"Unsupported comparison operator: {op}")
++        current_result = command.execute(left, right)
+ 
+         if current_result is False:
+             return False

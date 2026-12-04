@@ -1,0 +1,176 @@
+diff --git a/src/smolagents/serialization.py b/src/smolagents/serialization.py
+index 6e4e054..5b52900 100644
+--- a/src/smolagents/serialization.py
++++ b/src/smolagents/serialization.py
+@@ -43,6 +43,98 @@ class SerializationError(Exception):
+     pass
+ 
+ 
++_JSON_SAFE_NOT_HANDLED = object()
++
++
++class _JsonSafeHandler:
++    def __init__(self, type_name: str, handler: Any):
++        self.type_name = type_name
++        self.handler = handler
++
++    def handle(self, obj: dict[str, Any]) -> Any:
++        if obj.get("__type__") != self.type_name:
++            return _JSON_SAFE_NOT_HANDLED
++        return self.handler(obj)
++
++
++def _decode_json_safe_image(obj: dict[str, Any]) -> Any:
++    try:
++        import PIL.Image
++
++        img_bytes = base64.b64decode(obj["data"])
++        return PIL.Image.open(BytesIO(img_bytes))
++    except ImportError:
++        return {"__type__": "PIL.Image", "data": obj["data"]}
++
++
++def _decode_json_safe_ndarray(obj: dict[str, Any]) -> Any:
++    try:
++        import numpy as np
++
++        return np.array(obj["data"], dtype=obj["dtype"])
++    except ImportError:
++        return obj["data"]
++
++
++def _decode_json_safe_dataclass(obj: dict[str, Any]) -> Any:
++    return {
++        "__dataclass__": obj["class_name"],
++        "__module__": obj["module"],
++        **{k: SafeSerializer.from_json_safe(v) for k, v in obj["data"].items()},
++    }
++
++
++_JSON_SAFE_TYPE_HANDLERS = (
++    _JsonSafeHandler("bytes", lambda obj: base64.b64decode(obj["data"])),
++    _JsonSafeHandler("PIL.Image", _decode_json_safe_image),
++    _JsonSafeHandler("set", lambda obj: set(SafeSerializer.from_json_safe(item) for item in obj["data"])),
++    _JsonSafeHandler("tuple", lambda obj: tuple(SafeSerializer.from_json_safe(item) for item in obj["data"])),
++    _JsonSafeHandler("complex", lambda obj: complex(obj["real"], obj["imag"])),
++    _JsonSafeHandler(
++        "frozenset",
++        lambda obj: frozenset(SafeSerializer.from_json_safe(item) for item in obj["data"]),
++    ),
++    _JsonSafeHandler(
++        "dict_with_complex_keys",
++        lambda obj: {
++            SafeSerializer.from_json_safe(k): SafeSerializer.from_json_safe(v)
++            for k, v in obj["data"]
++        },
++    ),
++    _JsonSafeHandler(
++        "datetime",
++        lambda obj: __import__("datetime").datetime.fromisoformat(obj["data"]),
++    ),
++    _JsonSafeHandler(
++        "date",
++        lambda obj: __import__("datetime").date.fromisoformat(obj["data"]),
++    ),
++    _JsonSafeHandler(
++        "time",
++        lambda obj: __import__("datetime").time.fromisoformat(obj["data"]),
++    ),
++    _JsonSafeHandler(
++        "timedelta",
++        lambda obj: __import__("datetime").timedelta(seconds=obj["total_seconds"]),
++    ),
++    _JsonSafeHandler(
++        "Decimal",
++        lambda obj: __import__("decimal").Decimal(obj["data"]),
++    ),
++    _JsonSafeHandler("Path", lambda obj: __import__("pathlib").Path(obj["data"])),
++    _JsonSafeHandler("ndarray", _decode_json_safe_ndarray),
++    _JsonSafeHandler("dataclass", _decode_json_safe_dataclass),
++)
++
++
++def _decode_json_safe_tag(obj: dict[str, Any]) -> Any:
++    for handler in _JSON_SAFE_TYPE_HANDLERS:
++        result = handler.handle(obj)
++        if result is not _JSON_SAFE_NOT_HANDLED:
++            return result
++    return _JSON_SAFE_NOT_HANDLED
++
++
+ class SafeSerializer:
+     """JSON-based serializer with type markers for safe serialization.
+ 
+@@ -103,68 +195,11 @@ class SafeSerializer:
+         """
+         if isinstance(obj, dict):
+             if "__type__" in obj:
+-                obj_type = obj["__type__"]
+-                if obj_type == "bytes":
+-                    return base64.b64decode(obj["data"])
+-                elif obj_type == "PIL.Image":
+-                    try:
+-                        import PIL.Image
+-
+-                        img_bytes = base64.b64decode(obj["data"])
+-                        return PIL.Image.open(BytesIO(img_bytes))
+-                    except ImportError:
+-                        return {"__type__": "PIL.Image", "data": obj["data"]}
+-                elif obj_type == "set":
+-                    return set(SafeSerializer.from_json_safe(item) for item in obj["data"])
+-                elif obj_type == "tuple":
+-                    return tuple(SafeSerializer.from_json_safe(item) for item in obj["data"])
+-                elif obj_type == "complex":
+-                    return complex(obj["real"], obj["imag"])
+-                elif obj_type == "frozenset":
+-                    return frozenset(SafeSerializer.from_json_safe(item) for item in obj["data"])
+-                elif obj_type == "dict_with_complex_keys":
+-                    return {SafeSerializer.from_json_safe(k): SafeSerializer.from_json_safe(v) for k, v in obj["data"]}
+-                elif obj_type == "datetime":
+-                    from datetime import datetime
+-
+-                    return datetime.fromisoformat(obj["data"])
+-                elif obj_type == "date":
+-                    from datetime import date
+-
+-                    return date.fromisoformat(obj["data"])
+-                elif obj_type == "time":
+-                    from datetime import time
+-
+-                    return time.fromisoformat(obj["data"])
+-                elif obj_type == "timedelta":
+-                    from datetime import timedelta
+-
+-                    return timedelta(seconds=obj["total_seconds"])
+-                elif obj_type == "Decimal":
+-                    from decimal import Decimal
+-
+-                    return Decimal(obj["data"])
+-                elif obj_type == "Path":
+-                    from pathlib import Path
+-
+-                    return Path(obj["data"])
+-                elif obj_type == "ndarray":
+-                    try:
+-                        import numpy as np
+-
+-                        return np.array(obj["data"], dtype=obj["dtype"])
+-                    except ImportError:
+-                        return obj["data"]  # Return as list if numpy not available
+-                elif obj_type == "dataclass":
+-                    # For dataclasses, we return a dict representation
+-                    # since we can't reconstruct the actual class without access to it
+-                    return {
+-                        "__dataclass__": obj["class_name"],
+-                        "__module__": obj["module"],
+-                        **{k: SafeSerializer.from_json_safe(v) for k, v in obj["data"].items()},
+-                    }
++                result = _decode_json_safe_tag(obj)
++                if result is not _JSON_SAFE_NOT_HANDLED:
++                    return result
+             return {k: SafeSerializer.from_json_safe(v) for k, v in obj.items()}
+-        elif isinstance(obj, list):
++        if isinstance(obj, list):
+             return [SafeSerializer.from_json_safe(item) for item in obj]
+         return obj
+ 

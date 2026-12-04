@@ -1,0 +1,63 @@
+diff --git a/src/smolagents/local_python_executor.py b/src/smolagents/local_python_executor.py
+index 78611de..5e0e02d 100644
+--- a/src/smolagents/local_python_executor.py
++++ b/src/smolagents/local_python_executor.py
+@@ -1306,8 +1306,8 @@ def get_safe_module(raw_module, authorized_imports, visited=None):
+     return safe_module
+ 
+ 
+-def evaluate_import(expression, state, authorized_imports):
+-    if isinstance(expression, ast.Import):
++class _ImportCommand:
++    def execute(self, expression, state, authorized_imports):
+         for alias in expression.names:
+             if check_import_authorized(alias.name, authorized_imports):
+                 raw_module = import_module(alias.name)
+@@ -1317,19 +1317,22 @@ def evaluate_import(expression, state, authorized_imports):
+                     f"Import of {alias.name} is not allowed. Authorized imports are: {str(authorized_imports)}"
+                 )
+         return None
+-    elif isinstance(expression, ast.ImportFrom):
++
++
++class _ImportFromCommand:
++    def execute(self, expression, state, authorized_imports):
+         if check_import_authorized(expression.module, authorized_imports):
+             raw_module = __import__(expression.module, fromlist=[alias.name for alias in expression.names])
+             module = get_safe_module(raw_module, authorized_imports)
+-            if expression.names[0].name == "*":  # Handle "from module import *"
+-                if hasattr(module, "__all__"):  # If module has __all__, import only those names
++            if expression.names[0].name == "*":
++                if hasattr(module, "__all__"):
+                     for name in module.__all__:
+                         state[name] = getattr(module, name)
+-                else:  # If no __all__, import all public names (those not starting with '_')
++                else:
+                     for name in dir(module):
+                         if not name.startswith("_"):
+                             state[name] = getattr(module, name)
+-            else:  # regular from imports
++            else:
+                 for alias in expression.names:
+                     if hasattr(module, alias.name):
+                         state[alias.asname or alias.name] = getattr(module, alias.name)
+@@ -1342,6 +1345,19 @@ def evaluate_import(expression, state, authorized_imports):
+         return None
+ 
+ 
++_EVALUATE_IMPORT_COMMANDS = {
++    ast.Import: _ImportCommand(),
++    ast.ImportFrom: _ImportFromCommand(),
++}
++
++
++def evaluate_import(expression, state, authorized_imports):
++    for action_type, command in _EVALUATE_IMPORT_COMMANDS.items():
++        if isinstance(expression, action_type):
++            return command.execute(expression, state, authorized_imports)
++    return None
++
++
+ def evaluate_generatorexp(
+     genexp: ast.GeneratorExp,
+     state: dict[str, Any],

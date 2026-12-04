@@ -1,0 +1,139 @@
+diff --git a/src/smolagents/agents.py b/src/smolagents/agents.py
+index a8f6e52..a001b46 100644
+--- a/src/smolagents/agents.py
++++ b/src/smolagents/agents.py
+@@ -1502,6 +1502,84 @@ class ToolCallingAgent(MultiStepAgent):
+             raise AgentToolExecutionError(error_msg, self.logger) from e
+ 
+ 
++class _CodeOutputStrategy(ABC):
++    @abstractmethod
++    def generate(
++        self,
++        agent: "CodeAgent",
++        input_messages: list,
++        stop_sequences: list[str],
++        additional_args: dict[str, Any],
++        memory_step: ActionStep,
++    ) -> tuple[ChatMessage, str]:
++        raise NotImplementedError
++
++
++class _StreamingCodeOutputStrategy(_CodeOutputStrategy):
++    def generate(
++        self,
++        agent: "CodeAgent",
++        input_messages: list,
++        stop_sequences: list[str],
++        additional_args: dict[str, Any],
++        memory_step: ActionStep,
++    ) -> tuple[ChatMessage, str]:
++        output_stream = agent.model.generate_stream(
++            input_messages,
++            stop_sequences=stop_sequences,
++            **additional_args,
++        )
++        chat_message_stream_deltas: list[ChatMessageStreamDelta] = []
++        with Live("", console=agent.logger.console, vertical_overflow="visible") as live:
++            for event in output_stream:
++                chat_message_stream_deltas.append(event)
++                live.update(
++                    Markdown(agglomerate_stream_deltas(chat_message_stream_deltas).render_as_markdown())
++                )
++                yield event
++        chat_message = agglomerate_stream_deltas(chat_message_stream_deltas)
++        memory_step.model_output_message = chat_message
++        return chat_message, chat_message.content
++
++
++class _NonStreamingCodeOutputStrategy(_CodeOutputStrategy):
++    def generate(
++        self,
++        agent: "CodeAgent",
++        input_messages: list,
++        stop_sequences: list[str],
++        additional_args: dict[str, Any],
++        memory_step: ActionStep,
++    ) -> tuple[ChatMessage, str]:
++        chat_message: ChatMessage = agent.model.generate(
++            input_messages,
++            stop_sequences=stop_sequences,
++            **additional_args,
++        )
++        memory_step.model_output_message = chat_message
++        output_text = chat_message.content
++        agent.logger.log_markdown(
++            content=output_text or "",
++            title="Output message of the LLM:",
++            level=LogLevel.DEBUG,
++        )
++        return chat_message, output_text
++
++
++def _consume_code_output_strategy(
++    strategy: _CodeOutputStrategy,
++    agent: "CodeAgent",
++    input_messages: list,
++    stop_sequences: list[str],
++    additional_args: dict[str, Any],
++    memory_step: ActionStep,
++) -> Generator[ChatMessageStreamDelta, None, tuple[ChatMessage, str]]:
++    result = yield from strategy.generate(
++        agent, input_messages, stop_sequences, additional_args, memory_step
++    )
++    return result
++
++
+ class CodeAgent(MultiStepAgent):
+     """
+     In this agent, the tool calls will be formulated by the LLM in code format, then parsed and executed.
+@@ -1656,36 +1734,21 @@ class CodeAgent(MultiStepAgent):
+             additional_args: dict[str, Any] = {}
+             if self._use_structured_outputs_internally:
+                 additional_args["response_format"] = CODEAGENT_RESPONSE_FORMAT
++            strategy: _CodeOutputStrategy = (
++                _StreamingCodeOutputStrategy() if self.stream_outputs else _NonStreamingCodeOutputStrategy()
++            )
++            generation = _consume_code_output_strategy(
++                strategy, self, input_messages, stop_sequences, additional_args, memory_step
++            )
+             if self.stream_outputs:
+-                output_stream = self.model.generate_stream(
+-                    input_messages,
+-                    stop_sequences=stop_sequences,
+-                    **additional_args,
+-                )
+-                chat_message_stream_deltas: list[ChatMessageStreamDelta] = []
+-                with Live("", console=self.logger.console, vertical_overflow="visible") as live:
+-                    for event in output_stream:
+-                        chat_message_stream_deltas.append(event)
+-                        live.update(
+-                            Markdown(agglomerate_stream_deltas(chat_message_stream_deltas).render_as_markdown())
+-                        )
+-                        yield event
+-                chat_message = agglomerate_stream_deltas(chat_message_stream_deltas)
+-                memory_step.model_output_message = chat_message
+-                output_text = chat_message.content
++                while True:
++                    try:
++                        yield next(generation)
++                    except StopIteration as result:
++                        chat_message, output_text = result.value
++                        break
+             else:
+-                chat_message: ChatMessage = self.model.generate(
+-                    input_messages,
+-                    stop_sequences=stop_sequences,
+-                    **additional_args,
+-                )
+-                memory_step.model_output_message = chat_message
+-                output_text = chat_message.content
+-                self.logger.log_markdown(
+-                    content=output_text or "",
+-                    title="Output message of the LLM:",
+-                    level=LogLevel.DEBUG,
+-                )
++                chat_message, output_text = next(generation)
+ 
+             if not self._use_structured_outputs_internally:
+                 # This adds the end code sequence (i.e. the closing code block tag) to the history.

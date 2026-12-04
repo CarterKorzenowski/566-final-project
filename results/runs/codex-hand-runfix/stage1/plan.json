@@ -1,0 +1,26 @@
+{
+ "model": "codex",
+ "order": [
+  "Chain of Responsibility",
+  "Strategy",
+  "Factory",
+  "Command"
+ ],
+ "plan": [
+  {
+   "pattern": "Strategy",
+   "file": "src/smolagents/agents.py",
+   "qualname": "MultiStepAgent.run",
+   "ccn": 16,
+   "reason": "It selects streaming or non-streaming execution from the stream setting, so those execution paths can be represented as interchangeable strategies."
+  }
+ ],
+ "problems": [],
+ "usage": {
+  "input_tokens": 21791,
+  "output_tokens": 514,
+  "llm_seconds": 12.1
+ },
+ "patterns_without_target": [],
+ "reused_from": "runs/_plans/codex-hand-multistep-run.json"
+}

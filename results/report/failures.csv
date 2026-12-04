@@ -1,0 +1,6 @@
+Failure type,Attempts
+not a refactoring,38
+invalid: undefined names,25
+no structural gain,13
+invalid: syntax error,13
+invalid: signature changed,4

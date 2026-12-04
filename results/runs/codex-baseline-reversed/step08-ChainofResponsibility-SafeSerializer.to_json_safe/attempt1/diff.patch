@@ -1,0 +1,265 @@
+diff --git a/src/smolagents/serialization.py b/src/smolagents/serialization.py
+index 86cab99..c4ac199 100644
+--- a/src/smolagents/serialization.py
++++ b/src/smolagents/serialization.py
+@@ -42,63 +42,41 @@ class SerializationError(Exception):
+     pass
+ 
+ 
+-class SafeSerializer:
+-    """JSON-based serializer with type markers for safe serialization.
++class _NotHandled:
++    pass
+ 
+-    Supports:
+-    - Basic: str, int, float, bool, None, list, dict
+-    - Extended: tuple, set, frozenset, bytes, complex, datetime/date/time/timedelta
+-    - Optional: numpy.ndarray, PIL.Image, dataclasses, Decimal, Path
+ 
+-    The serializer uses a prefix system to distinguish between formats:
+-    - "safe:" prefix for JSON-serialized data
+-    - "pickle:" prefix for pickle-serialized data (when allowed)
+-    """
++_NOT_HANDLED = _NotHandled()
+ 
+-    SAFE_PREFIX = "safe:"
+ 
+-    # Cache for optional type classes (avoids repeated import attempts)
+-    _optional_types_cache: dict = {}
++class _SerializationHandler:
++    def handle(self, obj: Any, obj_type: type, type_module: str, type_name: str) -> Any:
++        return _NOT_HANDLED
+ 
+-    @classmethod
+-    def _get_optional_type(cls, module: str, attr: str):
+-        """Get optional type class with caching to avoid repeated imports."""
+-        key = f"{module}.{attr}"
+-        if key not in cls._optional_types_cache:
+-            try:
+-                mod = __import__(module, fromlist=[attr])
+-                cls._optional_types_cache[key] = getattr(mod, attr)
+-            except (ImportError, AttributeError):
+-                cls._optional_types_cache[key] = None
+-        return cls._optional_types_cache[key]
+ 
+-    @staticmethod
+-    def to_json_safe(obj: Any) -> Any:
+-        """Convert Python objects to JSON-serializable format with type markers.
+-
+-        Args:
+-            obj: Object to convert.
+-
+-        Returns:
+-            JSON-serializable representation.
+-
+-        Raises:
+-            SerializationError: If the object cannot be safely serialized.
+-        """
+-        # Fast path: use exact type check for primitives (most common case)
+-        obj_type = type(obj)
++class _PrimitiveHandler(_SerializationHandler):
++    def handle(self, obj: Any, obj_type: type, type_module: str, type_name: str) -> Any:
+         if obj_type is str or obj_type is int or obj_type is float or obj_type is bool or obj is None:
+             return obj
++        return _NOT_HANDLED
++
+ 
+-        # Fast path: list (very common for return values)
++class _ListHandler(_SerializationHandler):
++    def handle(self, obj: Any, obj_type: type, type_module: str, type_name: str) -> Any:
+         if obj_type is list:
+             return [SafeSerializer.to_json_safe(item) for item in obj]
++        return _NOT_HANDLED
+ 
+-        # Fast path: tuple (common for multiple return values)
++
++class _TupleHandler(_SerializationHandler):
++    def handle(self, obj: Any, obj_type: type, type_module: str, type_name: str) -> Any:
+         if obj_type is tuple:
+             return {"__type__": "tuple", "data": [SafeSerializer.to_json_safe(item) for item in obj]}
++        return _NOT_HANDLED
++
+ 
+-        # Fast path: dict (common, check string keys)
++class _DictHandler(_SerializationHandler):
++    def handle(self, obj: Any, obj_type: type, type_module: str, type_name: str) -> Any:
+         if obj_type is dict:
+             if all(type(k) is str for k in obj):
+                 return {k: SafeSerializer.to_json_safe(v) for k, v in obj.items()}
+@@ -106,22 +84,39 @@ class SafeSerializer:
+                 "__type__": "dict_with_complex_keys",
+                 "data": [[SafeSerializer.to_json_safe(k), SafeSerializer.to_json_safe(v)] for k, v in obj.items()],
+             }
++        return _NOT_HANDLED
+ 
+-        # Other builtin types - exact type checks
++
++class _SetHandler(_SerializationHandler):
++    def handle(self, obj: Any, obj_type: type, type_module: str, type_name: str) -> Any:
+         if obj_type is set:
+             return {"__type__": "set", "data": [SafeSerializer.to_json_safe(item) for item in obj]}
++        return _NOT_HANDLED
++
++
++class _FrozenSetHandler(_SerializationHandler):
++    def handle(self, obj: Any, obj_type: type, type_module: str, type_name: str) -> Any:
+         if obj_type is frozenset:
+             return {"__type__": "frozenset", "data": [SafeSerializer.to_json_safe(item) for item in obj]}
++        return _NOT_HANDLED
++
++
++class _BytesHandler(_SerializationHandler):
++    def handle(self, obj: Any, obj_type: type, type_module: str, type_name: str) -> Any:
+         if obj_type is bytes:
+             return {"__type__": "bytes", "data": base64.b64encode(obj).decode()}
++        return _NOT_HANDLED
++
++
++class _ComplexHandler(_SerializationHandler):
++    def handle(self, obj: Any, obj_type: type, type_module: str, type_name: str) -> Any:
+         if obj_type is complex:
+             return {"__type__": "complex", "real": obj.real, "imag": obj.imag}
++        return _NOT_HANDLED
+ 
+-        # Use type module/name for lazy-loaded types (avoids import until needed)
+-        type_module = getattr(obj_type, "__module__", "")
+-        type_name = obj_type.__name__
+ 
+-        # datetime module types (check module first to skip unrelated types quickly)
++class _DatetimeHandler(_SerializationHandler):
++    def handle(self, obj: Any, obj_type: type, type_module: str, type_name: str) -> Any:
+         if type_module == "datetime":
+             if type_name == "datetime":
+                 return {"__type__": "datetime", "data": obj.isoformat()}
+@@ -131,23 +126,35 @@ class SafeSerializer:
+                 return {"__type__": "time", "data": obj.isoformat()}
+             if type_name == "timedelta":
+                 return {"__type__": "timedelta", "total_seconds": obj.total_seconds()}
++        return _NOT_HANDLED
++
+ 
+-        # decimal.Decimal
++class _DecimalHandler(_SerializationHandler):
++    def handle(self, obj: Any, obj_type: type, type_module: str, type_name: str) -> Any:
+         if type_module == "decimal" and type_name == "Decimal":
+             return {"__type__": "Decimal", "data": str(obj)}
++        return _NOT_HANDLED
++
+ 
+-        # pathlib.Path (and subclasses like PosixPath, WindowsPath)
++class _PathHandler(_SerializationHandler):
++    def handle(self, obj: Any, obj_type: type, type_module: str, type_name: str) -> Any:
+         if type_module.startswith("pathlib") and "Path" in type_name:
+             return {"__type__": "Path", "data": str(obj)}
++        return _NOT_HANDLED
+ 
+-        # PIL.Image - use cached import
++
++class _PILImageHandler(_SerializationHandler):
++    def handle(self, obj: Any, obj_type: type, type_module: str, type_name: str) -> Any:
+         pil_image_cls = SafeSerializer._get_optional_type("PIL.Image", "Image")
+         if pil_image_cls is not None and isinstance(obj, pil_image_cls):
+             buffer = BytesIO()
+             obj.save(buffer, format="PNG")
+             return {"__type__": "PIL.Image", "data": base64.b64encode(buffer.getvalue()).decode()}
++        return _NOT_HANDLED
++
+ 
+-        # numpy types - use cached import
++class _NumpyHandler(_SerializationHandler):
++    def handle(self, obj: Any, obj_type: type, type_module: str, type_name: str) -> Any:
+         if type_module == "numpy" or type_module.startswith("numpy."):
+             np_ndarray = SafeSerializer._get_optional_type("numpy", "ndarray")
+             if np_ndarray is not None and obj_type is np_ndarray:
+@@ -156,8 +163,11 @@ class SafeSerializer:
+             np_floating = SafeSerializer._get_optional_type("numpy", "floating")
+             if (np_integer and isinstance(obj, np_integer)) or (np_floating and isinstance(obj, np_floating)):
+                 return obj.item()
++        return _NOT_HANDLED
+ 
+-        # dataclass - check last as is_dataclass() has overhead
++
++class _DataclassHandler(_SerializationHandler):
++    def handle(self, obj: Any, obj_type: type, type_module: str, type_name: str) -> Any:
+         import dataclasses
+ 
+         if dataclasses.is_dataclass(obj) and not isinstance(obj, type):
+@@ -167,6 +177,78 @@ class SafeSerializer:
+                 "module": type_module,
+                 "data": {f.name: SafeSerializer.to_json_safe(getattr(obj, f.name)) for f in dataclasses.fields(obj)},
+             }
++        return _NOT_HANDLED
++
++
++_JSON_SAFE_HANDLERS = (
++    _PrimitiveHandler(),
++    _ListHandler(),
++    _TupleHandler(),
++    _DictHandler(),
++    _SetHandler(),
++    _FrozenSetHandler(),
++    _BytesHandler(),
++    _ComplexHandler(),
++    _DatetimeHandler(),
++    _DecimalHandler(),
++    _PathHandler(),
++    _PILImageHandler(),
++    _NumpyHandler(),
++    _DataclassHandler(),
++)
++
++
++class SafeSerializer:
++    """JSON-based serializer with type markers for safe serialization.
++
++    Supports:
++    - Basic: str, int, float, bool, None, list, dict
++    - Extended: tuple, set, frozenset, bytes, complex, datetime/date/time/timedelta
++    - Optional: numpy.ndarray, PIL.Image, dataclasses, Decimal, Path
++
++    The serializer uses a prefix system to distinguish between formats:
++    - "safe:" prefix for JSON-serialized data
++    - "pickle:" prefix for pickle-serialized data (when allowed)
++    """
++
++    SAFE_PREFIX = "safe:"
++
++    # Cache for optional type classes (avoids repeated import attempts)
++    _optional_types_cache: dict = {}
++
++    @classmethod
++    def _get_optional_type(cls, module: str, attr: str):
++        """Get optional type class with caching to avoid repeated imports."""
++        key = f"{module}.{attr}"
++        if key not in cls._optional_types_cache:
++            try:
++                mod = __import__(module, fromlist=[attr])
++                cls._optional_types_cache[key] = getattr(mod, attr)
++            except (ImportError, AttributeError):
++                cls._optional_types_cache[key] = None
++        return cls._optional_types_cache[key]
++
++    @staticmethod
++    def to_json_safe(obj: Any) -> Any:
++        """Convert Python objects to JSON-serializable format with type markers.
++
++        Args:
++            obj: Object to convert.
++
++        Returns:
++            JSON-serializable representation.
++
++        Raises:
++            SerializationError: If the object cannot be safely serialized.
++        """
++        obj_type = type(obj)
++        type_module = getattr(obj_type, "__module__", "")
++        type_name = obj_type.__name__
++
++        for handler in _JSON_SAFE_HANDLERS:
++            result = handler.handle(obj, obj_type, type_module, type_name)
++            if result is not _NOT_HANDLED:
++                return result
+ 
+         raise SerializationError(f"Cannot safely serialize object of type {type_name}")
+ 

@@ -1,0 +1,15 @@
+Run,Model,Start,Order,Targets,Steps kept,Patterns kept,Attempts,LLM calls kept/total,Tokens in,Tokens out,LLM min,Gate min,Final behavior preserved
+codex-baseline,codex,baseline,ranked,8,7,4,10,7/10,168335,12707,4.4,7.7,True
+codex-baseline-rep2,codex,baseline,ranked,8,7,4,10,7/10,159125,10801,3.8,7.7,True
+codex-baseline-repeat,codex,baseline,ranked,8,7,4,10,7/10,163086,11879,4.1,6.4,True
+codex-baseline-reversed,codex,baseline,reversed,8,7,4,11,7/11,182099,15205,5.1,7.9,True
+codex-baseline-round2,codex,run/codex-baseline,ranked,8,8,4,10,8/10,162647,11875,4.1,7.0,True
+codex-hand,codex,hand,ranked,8,6,4,14,6/14,234991,14204,5.3,8.6,True
+codex-hand-rep2,codex,hand,ranked,6,5,3,9,5/9,146403,9217,3.2,7.0,True
+codex-hand-reversed,codex,hand,reversed,8,6,4,12,6/12,198392,13342,4.7,7.1,True
+codex-hand-runfix,codex,hand,ranked,1,1,1,1,1/1,16311,1276,0.4,0.8,True
+codex-on-qwen7b-plan,codex,baseline,ranked,4,4,4,7,4/7,117543,8936,3.0,4.7,True
+qwen7b-baseline,ollama-qwen2.5-coder:7b,baseline,ranked,4,0,0,12,0/12,41992,11028,8.3,2.4,True
+qwen7b-baseline-reversed,ollama-qwen2.5-coder:7b,baseline,reversed,4,0,0,12,0/12,41992,11028,8.3,2.4,True
+qwen7b-codexplan-baseline,ollama-qwen2.5-coder:7b,baseline,ranked,8,1,1,22,1/22,90749,27068,21.2,11.9,True
+qwen7b-hand,ollama-qwen2.5-coder:7b,hand,ranked,4,0,0,12,0/12,42648,11015,8.4,4.5,True

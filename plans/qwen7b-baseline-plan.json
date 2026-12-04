@@ -1,0 +1,46 @@
+{
+ "model": "ollama-qwen2.5-coder:7b",
+ "order": [
+  "Chain of Responsibility",
+  "Strategy",
+  "Factory",
+  "Command"
+ ],
+ "plan": [
+  {
+   "pattern": "Chain of Responsibility",
+   "file": "src/smolagents/local_python_executor.py",
+   "qualname": "evaluate_ast",
+   "ccn": 58,
+   "reason": "The function uses multiple if/elif statements to handle different types of AST nodes, which is a classic example of the Chain of Responsibility pattern."
+  },
+  {
+   "pattern": "Strategy",
+   "file": "src/smolagents/utils.py",
+   "qualname": "instance_to_source",
+   "ccn": 30,
+   "reason": "The function uses a series of if/elif statements to handle different types of attributes and methods, which could be refactored into a strategy pattern to allow for easy swapping of attribute handling strategies."
+  },
+  {
+   "pattern": "Factory",
+   "file": "src/smolagents/remote_executors.py",
+   "qualname": "DockerExecutor.__init__",
+   "ccn": 18,
+   "reason": "The function uses multiple if/elif statements to handle different initialization parameters, which could be refactored into a factory pattern to allow for easy creation of different executor instances based on configuration."
+  },
+  {
+   "pattern": "Command",
+   "file": "src/smolagents/agents.py",
+   "qualname": "CodeAgent._step_stream",
+   "ccn": 21,
+   "reason": "The function uses multiple if/elif statements to handle different types of output, which could be refactored into a command pattern to allow for easy dispatching of different output handling commands."
+  }
+ ],
+ "problems": [],
+ "usage": {
+  "input_tokens": 8087,
+  "output_tokens": 308,
+  "llm_seconds": 13.9
+ },
+ "patterns_without_target": []
+}

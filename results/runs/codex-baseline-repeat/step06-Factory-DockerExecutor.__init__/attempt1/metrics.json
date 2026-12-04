@@ -1,0 +1,16 @@
+{
+ "target_ccn_before": 18,
+ "target_ccn_after": 12,
+ "target_cognitive_before": 19,
+ "target_cognitive_after": 9,
+ "target_nloc_before": 83,
+ "target_nloc_after": 74,
+ "new_functions": 4,
+ "new_max_ccn": 4,
+ "new_nloc": 27,
+ "removed_functions": 0,
+ "other_changed_functions": 0,
+ "max_ccn_before_in_files": 18,
+ "max_ccn_after_in_files": 12,
+ "structural_gain": true
+}

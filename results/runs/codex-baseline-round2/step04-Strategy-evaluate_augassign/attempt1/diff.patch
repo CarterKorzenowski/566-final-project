@@ -1,0 +1,115 @@
+diff --git a/src/smolagents/local_python_executor.py b/src/smolagents/local_python_executor.py
+index b068da3..5986e4f 100644
+--- a/src/smolagents/local_python_executor.py
++++ b/src/smolagents/local_python_executor.py
+@@ -635,6 +635,69 @@ def evaluate_annassign(
+     return None
+ 
+ 
++class _AugAssignStrategy(ABC):
++    @abstractmethod
++    def apply(self, current_value: Any, value_to_add: Any) -> Any:
++        pass
++
++
++class _AddAugAssignStrategy(_AugAssignStrategy):
++    def apply(self, current_value: Any, value_to_add: Any) -> Any:
++        if isinstance(current_value, list):
++            if not isinstance(value_to_add, list):
++                raise InterpreterError(f"Cannot add non-list value {value_to_add} to a list.")
++            current_value += value_to_add
++        else:
++            current_value += value_to_add
++        return current_value
++
++
++class _OperatorAugAssignStrategy(_AugAssignStrategy):
++    def __init__(self, operator: str):
++        self.operator = operator
++
++    def apply(self, current_value: Any, value_to_add: Any) -> Any:
++        if self.operator == "Sub":
++            current_value -= value_to_add
++        elif self.operator == "Mult":
++            current_value *= value_to_add
++        elif self.operator == "Div":
++            current_value /= value_to_add
++        elif self.operator == "Mod":
++            current_value %= value_to_add
++        elif self.operator == "Pow":
++            current_value **= value_to_add
++        elif self.operator == "FloorDiv":
++            current_value //= value_to_add
++        elif self.operator == "BitAnd":
++            current_value &= value_to_add
++        elif self.operator == "BitOr":
++            current_value |= value_to_add
++        elif self.operator == "BitXor":
++            current_value ^= value_to_add
++        elif self.operator == "LShift":
++            current_value <<= value_to_add
++        elif self.operator == "RShift":
++            current_value >>= value_to_add
++        return current_value
++
++
++_AUGASSIGN_STRATEGIES: dict[type[ast.operator], _AugAssignStrategy] = {
++    ast.Add: _AddAugAssignStrategy(),
++    ast.Sub: _OperatorAugAssignStrategy("Sub"),
++    ast.Mult: _OperatorAugAssignStrategy("Mult"),
++    ast.Div: _OperatorAugAssignStrategy("Div"),
++    ast.Mod: _OperatorAugAssignStrategy("Mod"),
++    ast.Pow: _OperatorAugAssignStrategy("Pow"),
++    ast.FloorDiv: _OperatorAugAssignStrategy("FloorDiv"),
++    ast.BitAnd: _OperatorAugAssignStrategy("BitAnd"),
++    ast.BitOr: _OperatorAugAssignStrategy("BitOr"),
++    ast.BitXor: _OperatorAugAssignStrategy("BitXor"),
++    ast.LShift: _OperatorAugAssignStrategy("LShift"),
++    ast.RShift: _OperatorAugAssignStrategy("RShift"),
++}
++
++
+ def evaluate_augassign(
+     expression: ast.AugAssign,
+     state: dict[str, Any],
+@@ -662,37 +725,10 @@ def evaluate_augassign(
+     current_value = get_current_value(expression.target)
+     value_to_add = evaluate_ast(expression.value, state, static_tools, custom_tools, authorized_imports)
+ 
+-    if isinstance(expression.op, ast.Add):
+-        if isinstance(current_value, list):
+-            if not isinstance(value_to_add, list):
+-                raise InterpreterError(f"Cannot add non-list value {value_to_add} to a list.")
+-            current_value += value_to_add
+-        else:
+-            current_value += value_to_add
+-    elif isinstance(expression.op, ast.Sub):
+-        current_value -= value_to_add
+-    elif isinstance(expression.op, ast.Mult):
+-        current_value *= value_to_add
+-    elif isinstance(expression.op, ast.Div):
+-        current_value /= value_to_add
+-    elif isinstance(expression.op, ast.Mod):
+-        current_value %= value_to_add
+-    elif isinstance(expression.op, ast.Pow):
+-        current_value **= value_to_add
+-    elif isinstance(expression.op, ast.FloorDiv):
+-        current_value //= value_to_add
+-    elif isinstance(expression.op, ast.BitAnd):
+-        current_value &= value_to_add
+-    elif isinstance(expression.op, ast.BitOr):
+-        current_value |= value_to_add
+-    elif isinstance(expression.op, ast.BitXor):
+-        current_value ^= value_to_add
+-    elif isinstance(expression.op, ast.LShift):
+-        current_value <<= value_to_add
+-    elif isinstance(expression.op, ast.RShift):
+-        current_value >>= value_to_add
+-    else:
++    strategy = _AUGASSIGN_STRATEGIES.get(type(expression.op))
++    if strategy is None:
+         raise InterpreterError(f"Operation {type(expression.op).__name__} is not supported.")
++    current_value = strategy.apply(current_value, value_to_add)
+ 
+     # Update the state: current_value has been updated in-place
+     set_value(

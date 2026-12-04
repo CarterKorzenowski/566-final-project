@@ -1,0 +1,5705 @@
+{
+ "package": "~/cis566-final/smolagents/src/smolagents",
+ "summary": {
+  "files": 20,
+  "nloc": 8760,
+  "classes": 147,
+  "functions": 546,
+  "avg_ccn": 3.808,
+  "max_ccn": 34,
+  "fns_ccn_gt10": 39,
+  "fns_ccn_gt15": 10,
+  "avg_cognitive": 4.022,
+  "max_cognitive": 65,
+  "fns_cognitive_gt15": 29,
+  "avg_mi": 44.96,
+  "import_edges": 65,
+  "avg_instability": 0.469,
+  "classes_lcom4_gt1": 21,
+  "avg_lcom4": 1.265,
+  "duplicate_blocks": 3,
+  "duplicated_lines": 30,
+  "duplication_pct": 0.34,
+  "pylint_smells_total": 118
+ },
+ "pylint_smells": {
+  "cyclic-import": 1,
+  "duplicate-code": 3,
+  "too-many-arguments": 29,
+  "too-many-boolean-expressions": 1,
+  "too-many-branches": 14,
+  "too-many-instance-attributes": 11,
+  "too-many-lines": 5,
+  "too-many-locals": 13,
+  "too-many-nested-blocks": 1,
+  "too-many-positional-arguments": 29,
+  "too-many-return-statements": 4,
+  "too-many-statements": 7
+ },
+ "modules": {
+  "smolagents": {
+   "nloc": 15,
+   "functions": 0,
+   "mi": 100.0,
+   "Ce": 14,
+   "Ca": 2,
+   "instability": 0.875
+  },
+  "smolagents._function_type_hints_utils": {
+   "nloc": 234,
+   "functions": 15,
+   "mi": 49.7,
+   "Ce": 0,
+   "Ca": 1,
+   "instability": 0.0
+  },
+  "smolagents.agent_types": {
+   "nloc": 161,
+   "functions": 17,
+   "mi": 53.99,
+   "Ce": 1,
+   "Ca": 5,
+   "instability": 0.167
+  },
+  "smolagents.agents": {
+   "nloc": 1268,
+   "functions": 51,
+   "mi": 3.85,
+   "Ce": 10,
+   "Ca": 4,
+   "instability": 0.714
+  },
+  "smolagents.cli": {
+   "nloc": 230,
+   "functions": 5,
+   "mi": 54.62,
+   "Ce": 2,
+   "Ca": 2,
+   "instability": 0.5
+  },
+  "smolagents.code_output_format": {
+   "nloc": 40,
+   "functions": 10,
+   "mi": 77.55,
+   "Ce": 3,
+   "Ca": 1,
+   "instability": 0.75
+  },
+  "smolagents.default_tools": {
+   "nloc": 505,
+   "functions": 35,
+   "mi": 31.5,
+   "Ce": 3,
+   "Ca": 4,
+   "instability": 0.429
+  },
+  "smolagents.executor_factory": {
+   "nloc": 28,
+   "functions": 1,
+   "mi": 83.13,
+   "Ce": 2,
+   "Ca": 1,
+   "instability": 0.667
+  },
+  "smolagents.gradio_ui": {
+   "nloc": 272,
+   "functions": 15,
+   "mi": 50.32,
+   "Ce": 5,
+   "Ca": 1,
+   "instability": 0.833
+  },
+  "smolagents.local_python_executor": {
+   "nloc": 1359,
+   "functions": 89,
+   "mi": 0.0,
+   "Ce": 2,
+   "Ca": 5,
+   "instability": 0.286
+  },
+  "smolagents.mcp_client": {
+   "nloc": 69,
+   "functions": 6,
+   "mi": 73.77,
+   "Ce": 1,
+   "Ca": 1,
+   "instability": 0.5
+  },
+  "smolagents.memory": {
+   "nloc": 220,
+   "functions": 18,
+   "mi": 44.12,
+   "Ce": 3,
+   "Ca": 4,
+   "instability": 0.429
+  },
+  "smolagents.models": {
+   "nloc": 1456,
+   "functions": 82,
+   "mi": 4.41,
+   "Ce": 3,
+   "Ca": 5,
+   "instability": 0.375
+  },
+  "smolagents.monitoring": {
+   "nloc": 195,
+   "functions": 21,
+   "mi": 55.15,
+   "Ce": 1,
+   "Ca": 5,
+   "instability": 0.167
+  },
+  "smolagents.remote_executors": {
+   "nloc": 676,
+   "functions": 40,
+   "mi": 28.52,
+   "Ce": 6,
+   "Ca": 2,
+   "instability": 0.75
+  },
+  "smolagents.serialization": {
+   "nloc": 400,
+   "functions": 24,
+   "mi": 35.05,
+   "Ce": 0,
+   "Ca": 2,
+   "instability": 0.0
+  },
+  "smolagents.tool_validation": {
+   "nloc": 196,
+   "functions": 22,
+   "mi": 39.95,
+   "Ce": 1,
+   "Ca": 1,
+   "instability": 0.5
+  },
+  "smolagents.tools": {
+   "nloc": 834,
+   "functions": 55,
+   "mi": 21.42,
+   "Ce": 4,
+   "Ca": 7,
+   "instability": 0.364
+  },
+  "smolagents.utils": {
+   "nloc": 414,
+   "functions": 30,
+   "mi": 32.47,
+   "Ce": 1,
+   "Ca": 12,
+   "instability": 0.077
+  },
+  "smolagents.vision_web_browser": {
+   "nloc": 188,
+   "functions": 10,
+   "mi": 59.71,
+   "Ce": 3,
+   "Ca": 0,
+   "instability": 1.0
+  }
+ },
+ "import_edges": {
+  "smolagents": [
+   "smolagents.agent_types",
+   "smolagents.agents",
+   "smolagents.cli",
+   "smolagents.default_tools",
+   "smolagents.gradio_ui",
+   "smolagents.local_python_executor",
+   "smolagents.mcp_client",
+   "smolagents.memory",
+   "smolagents.models",
+   "smolagents.monitoring",
+   "smolagents.remote_executors",
+   "smolagents.serialization",
+   "smolagents.tools",
+   "smolagents.utils"
+  ],
+  "smolagents.agent_types": [
+   "smolagents.utils"
+  ],
+  "smolagents.agents": [
+   "smolagents.agent_types",
+   "smolagents.code_output_format",
+   "smolagents.default_tools",
+   "smolagents.executor_factory",
+   "smolagents.local_python_executor",
+   "smolagents.memory",
+   "smolagents.models",
+   "smolagents.monitoring",
+   "smolagents.tools",
+   "smolagents.utils"
+  ],
+  "smolagents.cli": [
+   "smolagents",
+   "smolagents.default_tools"
+  ],
+  "smolagents.code_output_format": [
+   "smolagents.agents",
+   "smolagents.models",
+   "smolagents.utils"
+  ],
+  "smolagents.default_tools": [
+   "smolagents.agent_types",
+   "smolagents.local_python_executor",
+   "smolagents.tools"
+  ],
+  "smolagents.executor_factory": [
+   "smolagents.local_python_executor",
+   "smolagents.remote_executors"
+  ],
+  "smolagents.gradio_ui": [
+   "smolagents.agent_types",
+   "smolagents.agents",
+   "smolagents.memory",
+   "smolagents.models",
+   "smolagents.utils"
+  ],
+  "smolagents.local_python_executor": [
+   "smolagents.tools",
+   "smolagents.utils"
+  ],
+  "smolagents.mcp_client": [
+   "smolagents.tools"
+  ],
+  "smolagents.memory": [
+   "smolagents.models",
+   "smolagents.monitoring",
+   "smolagents.utils"
+  ],
+  "smolagents.models": [
+   "smolagents.monitoring",
+   "smolagents.tools",
+   "smolagents.utils"
+  ],
+  "smolagents.monitoring": [
+   "smolagents.utils"
+  ],
+  "smolagents.remote_executors": [
+   "smolagents.default_tools",
+   "smolagents.local_python_executor",
+   "smolagents.monitoring",
+   "smolagents.serialization",
+   "smolagents.tools",
+   "smolagents.utils"
+  ],
+  "smolagents.tool_validation": [
+   "smolagents.utils"
+  ],
+  "smolagents.tools": [
+   "smolagents._function_type_hints_utils",
+   "smolagents.agent_types",
+   "smolagents.tool_validation",
+   "smolagents.utils"
+  ],
+  "smolagents.utils": [
+   "smolagents.memory"
+  ],
+  "smolagents.vision_web_browser": [
+   "smolagents",
+   "smolagents.agents",
+   "smolagents.cli"
+  ]
+ },
+ "classes": [
+  {
+   "class": "TypeHintParsingException",
+   "module": "smolagents._function_type_hints_utils",
+   "lines": 2,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "DocstringParsingException",
+   "module": "smolagents._function_type_hints_utils",
+   "lines": 2,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "_TypeHintHandler",
+   "module": "smolagents._function_type_hints_utils",
+   "lines": 3,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "_PlainTypeHintHandler",
+   "module": "smolagents._function_type_hints_utils",
+   "lines": 11,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "_UnionTypeHintHandler",
+   "module": "smolagents._function_type_hints_utils",
+   "lines": 5,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "_ListTypeHintHandler",
+   "module": "smolagents._function_type_hints_utils",
+   "lines": 7,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "_TupleTypeHintHandler",
+   "module": "smolagents._function_type_hints_utils",
+   "lines": 21,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "_DictTypeHintHandler",
+   "module": "smolagents._function_type_hints_utils",
+   "lines": 8,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "_LiteralTypeHintHandler",
+   "module": "smolagents._function_type_hints_utils",
+   "lines": 8,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "AgentType",
+   "module": "smolagents.agent_types",
+   "lines": 28,
+   "methods": 4,
+   "lcom4": 1
+  },
+  {
+   "class": "AgentText",
+   "module": "smolagents.agent_types",
+   "lines": 10,
+   "methods": 2,
+   "lcom4": 1
+  },
+  {
+   "class": "AgentImage",
+   "module": "smolagents.agent_types",
+   "lines": 100,
+   "methods": 5,
+   "lcom4": 1
+  },
+  {
+   "class": "AgentAudio",
+   "module": "smolagents.agent_types",
+   "lines": 76,
+   "methods": 4,
+   "lcom4": 1
+  },
+  {
+   "class": "ActionOutput",
+   "module": "smolagents.agents",
+   "lines": 3,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "ToolOutput",
+   "module": "smolagents.agents",
+   "lines": 6,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "PlanningPromptTemplate",
+   "module": "smolagents.agents",
+   "lines": 13,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "ManagedAgentPromptTemplate",
+   "module": "smolagents.agents",
+   "lines": 11,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "FinalAnswerPromptTemplate",
+   "module": "smolagents.agents",
+   "lines": 11,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "PromptTemplates",
+   "module": "smolagents.agents",
+   "lines": 15,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "RunResult",
+   "module": "smolagents.agents",
+   "lines": 58,
+   "methods": 3,
+   "lcom4": 1
+  },
+  {
+   "class": "MultiStepAgent",
+   "module": "smolagents.agents",
+   "lines": 945,
+   "methods": 30,
+   "lcom4": 3
+  },
+  {
+   "class": "ToolCallingAgent",
+   "module": "smolagents.agents",
+   "lines": 288,
+   "methods": 7,
+   "lcom4": 1
+  },
+  {
+   "class": "CodeAgent",
+   "module": "smolagents.agents",
+   "lines": 290,
+   "methods": 9,
+   "lcom4": 3
+  },
+  {
+   "class": "CodeOutputFormat",
+   "module": "smolagents.code_output_format",
+   "lines": 21,
+   "methods": 4,
+   "lcom4": 4
+  },
+  {
+   "class": "CodeBlockOutputFormat",
+   "module": "smolagents.code_output_format",
+   "lines": 17,
+   "methods": 3,
+   "lcom4": 3
+  },
+  {
+   "class": "StructuredJsonOutputFormat",
+   "module": "smolagents.code_output_format",
+   "lines": 15,
+   "methods": 3,
+   "lcom4": 3
+  },
+  {
+   "class": "PreTool",
+   "module": "smolagents.default_tools",
+   "lines": 7,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "PythonInterpreterTool",
+   "module": "smolagents.default_tools",
+   "lines": 42,
+   "methods": 2,
+   "lcom4": 1
+  },
+  {
+   "class": "FinalAnswerTool",
+   "module": "smolagents.default_tools",
+   "lines": 8,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "UserInputTool",
+   "module": "smolagents.default_tools",
+   "lines": 9,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "DuckDuckGoSearchTool",
+   "module": "smolagents.default_tools",
+   "lines": 56,
+   "methods": 3,
+   "lcom4": 1
+  },
+  {
+   "class": "GoogleSearchTool",
+   "module": "smolagents.default_tools",
+   "lines": 85,
+   "methods": 2,
+   "lcom4": 1
+  },
+  {
+   "class": "ApiWebSearchTool",
+   "module": "smolagents.default_tools",
+   "lines": 91,
+   "methods": 5,
+   "lcom4": 1
+  },
+  {
+   "class": "WebSearchTool",
+   "module": "smolagents.default_tools",
+   "lines": 147,
+   "methods": 8,
+   "lcom4": 1
+  },
+  {
+   "class": "VisitWebpageTool",
+   "module": "smolagents.default_tools",
+   "lines": 54,
+   "methods": 3,
+   "lcom4": 1
+  },
+  {
+   "class": "WikipediaSearchTool",
+   "module": "smolagents.default_tools",
+   "lines": 97,
+   "methods": 2,
+   "lcom4": 1
+  },
+  {
+   "class": "SpeechToTextTool",
+   "module": "smolagents.default_tools",
+   "lines": 30,
+   "methods": 4,
+   "lcom4": 3
+  },
+  {
+   "class": "SimpleResultParser",
+   "module": "smolagents.default_tools",
+   "lines": 40,
+   "methods": 4,
+   "lcom4": 1
+  },
+  {
+   "class": "GradioUI",
+   "module": "smolagents.gradio_ui",
+   "lines": 183,
+   "methods": 7,
+   "lcom4": 1
+  },
+  {
+   "class": "InterpreterError",
+   "module": "smolagents.local_python_executor",
+   "lines": 7,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "PrintContainer",
+   "module": "smolagents.local_python_executor",
+   "lines": 24,
+   "methods": 6,
+   "lcom4": 1
+  },
+  {
+   "class": "BreakException",
+   "module": "smolagents.local_python_executor",
+   "lines": 2,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "ContinueException",
+   "module": "smolagents.local_python_executor",
+   "lines": 2,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "ReturnException",
+   "module": "smolagents.local_python_executor",
+   "lines": 3,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "ExecutionTimeoutError",
+   "module": "smolagents.local_python_executor",
+   "lines": 4,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "_ClassFunctionCommand",
+   "module": "smolagents.local_python_executor",
+   "lines": 3,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "_ClassAnnAssignCommand",
+   "module": "smolagents.local_python_executor",
+   "lines": 21,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "_ClassAssignCommand",
+   "module": "smolagents.local_python_executor",
+   "lines": 9,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "_ClassPassCommand",
+   "module": "smolagents.local_python_executor",
+   "lines": 3,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "_ClassDocstringCommand",
+   "module": "smolagents.local_python_executor",
+   "lines": 3,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "_ImportCommand",
+   "module": "smolagents.local_python_executor",
+   "lines": 11,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "_ImportFromCommand",
+   "module": "smolagents.local_python_executor",
+   "lines": 24,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "FinalAnswerException",
+   "module": "smolagents.local_python_executor",
+   "lines": 9,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "CodeOutput",
+   "module": "smolagents.local_python_executor",
+   "lines": 4,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "PythonExecutor",
+   "module": "smolagents.local_python_executor",
+   "lines": 9,
+   "methods": 3,
+   "lcom4": 3
+  },
+  {
+   "class": "LocalPythonExecutor",
+   "module": "smolagents.local_python_executor",
+   "lines": 78,
+   "methods": 5,
+   "lcom4": 1
+  },
+  {
+   "class": "MCPClient",
+   "module": "smolagents.mcp_client",
+   "lines": 139,
+   "methods": 6,
+   "lcom4": 1
+  },
+  {
+   "class": "ToolCall",
+   "module": "smolagents.memory",
+   "lines": 14,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "MemoryStep",
+   "module": "smolagents.memory",
+   "lines": 6,
+   "methods": 2,
+   "lcom4": 2
+  },
+  {
+   "class": "ActionStep",
+   "module": "smolagents.memory",
+   "lines": 100,
+   "methods": 2,
+   "lcom4": 1
+  },
+  {
+   "class": "PlanningStep",
+   "module": "smolagents.memory",
+   "lines": 30,
+   "methods": 2,
+   "lcom4": 1
+  },
+  {
+   "class": "TaskStep",
+   "module": "smolagents.memory",
+   "lines": 10,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "SystemPromptStep",
+   "module": "smolagents.memory",
+   "lines": 7,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "FinalAnswerStep",
+   "module": "smolagents.memory",
+   "lines": 2,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "AgentMemory",
+   "module": "smolagents.memory",
+   "lines": 64,
+   "methods": 6,
+   "lcom4": 1
+  },
+  {
+   "class": "CallbackRegistry",
+   "module": "smolagents.memory",
+   "lines": 37,
+   "methods": 3,
+   "lcom4": 1
+  },
+  {
+   "class": "ChatMessageToolCallFunction",
+   "module": "smolagents.models",
+   "lines": 4,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "ChatMessageToolCall",
+   "module": "smolagents.models",
+   "lines": 7,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "MessageRole",
+   "module": "smolagents.models",
+   "lines": 10,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "ChatMessage",
+   "module": "smolagents.models",
+   "lines": 46,
+   "methods": 5,
+   "lcom4": 4
+  },
+  {
+   "class": "ChatMessageToolCallStreamDelta",
+   "module": "smolagents.models",
+   "lines": 7,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "ChatMessageStreamDelta",
+   "module": "smolagents.models",
+   "lines": 4,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "_MessageConversionStrategy",
+   "module": "smolagents.models",
+   "lines": 16,
+   "methods": 4,
+   "lcom4": 3
+  },
+  {
+   "class": "_ImageUrlMessageStrategy",
+   "module": "smolagents.models",
+   "lines": 20,
+   "methods": 3,
+   "lcom4": 3
+  },
+  {
+   "class": "_EncodedImageMessageStrategy",
+   "module": "smolagents.models",
+   "lines": 15,
+   "methods": 3,
+   "lcom4": 3
+  },
+  {
+   "class": "_FlattenedMessageStrategy",
+   "module": "smolagents.models",
+   "lines": 9,
+   "methods": 3,
+   "lcom4": 3
+  },
+  {
+   "class": "ToolCallParser",
+   "module": "smolagents.models",
+   "lines": 8,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "NativeToolCallParser",
+   "module": "smolagents.models",
+   "lines": 5,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "JsonBlobToolCallParser",
+   "module": "smolagents.models",
+   "lines": 7,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "ToolCallParserChain",
+   "module": "smolagents.models",
+   "lines": 16,
+   "methods": 2,
+   "lcom4": 1
+  },
+  {
+   "class": "_ParameterRemove",
+   "module": "smolagents.models",
+   "lines": 5,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "Model",
+   "module": "smolagents.models",
+   "lines": 181,
+   "methods": 8,
+   "lcom4": 3
+  },
+  {
+   "class": "VLLMModel",
+   "module": "smolagents.models",
+   "lines": 116,
+   "methods": 3,
+   "lcom4": 1
+  },
+  {
+   "class": "MLXModel",
+   "module": "smolagents.models",
+   "lines": 107,
+   "methods": 2,
+   "lcom4": 1
+  },
+  {
+   "class": "TransformersModel",
+   "module": "smolagents.models",
+   "lines": 276,
+   "methods": 5,
+   "lcom4": 1
+  },
+  {
+   "class": "ApiModel",
+   "module": "smolagents.models",
+   "lines": 54,
+   "methods": 3,
+   "lcom4": 1
+  },
+  {
+   "class": "LiteLLMModel",
+   "module": "smolagents.models",
+   "lines": 156,
+   "methods": 4,
+   "lcom4": 2
+  },
+  {
+   "class": "LiteLLMRouterModel",
+   "module": "smolagents.models",
+   "lines": 91,
+   "methods": 2,
+   "lcom4": 1
+  },
+  {
+   "class": "InferenceClientModel",
+   "module": "smolagents.models",
+   "lines": 188,
+   "methods": 4,
+   "lcom4": 1
+  },
+  {
+   "class": "OpenAIModel",
+   "module": "smolagents.models",
+   "lines": 148,
+   "methods": 4,
+   "lcom4": 2
+  },
+  {
+   "class": "AzureOpenAIModel",
+   "module": "smolagents.models",
+   "lines": 55,
+   "methods": 2,
+   "lcom4": 2
+  },
+  {
+   "class": "AmazonBedrockModel",
+   "module": "smolagents.models",
+   "lines": 202,
+   "methods": 4,
+   "lcom4": 2
+  },
+  {
+   "class": "StopOnStrings",
+   "module": "smolagents.models",
+   "lines": 15,
+   "methods": 3,
+   "lcom4": 1
+  },
+  {
+   "class": "TokenUsage",
+   "module": "smolagents.monitoring",
+   "lines": 18,
+   "methods": 2,
+   "lcom4": 1
+  },
+  {
+   "class": "Timing",
+   "module": "smolagents.monitoring",
+   "lines": 21,
+   "methods": 3,
+   "lcom4": 1
+  },
+  {
+   "class": "Monitor",
+   "module": "smolagents.monitoring",
+   "lines": 37,
+   "methods": 4,
+   "lcom4": 1
+  },
+  {
+   "class": "LogLevel",
+   "module": "smolagents.monitoring",
+   "lines": 5,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "AgentLogger",
+   "module": "smolagents.monitoring",
+   "lines": 144,
+   "methods": 9,
+   "lcom4": 1
+  },
+  {
+   "class": "RemotePythonExecutor",
+   "module": "smolagents.remote_executors",
+   "lines": 280,
+   "methods": 8,
+   "lcom4": 1
+  },
+  {
+   "class": "E2BExecutor",
+   "module": "smolagents.remote_executors",
+   "lines": 113,
+   "methods": 3,
+   "lcom4": 1
+  },
+  {
+   "class": "DockerExecutor",
+   "module": "smolagents.remote_executors",
+   "lines": 132,
+   "methods": 5,
+   "lcom4": 1
+  },
+  {
+   "class": "ModalExecutor",
+   "module": "smolagents.remote_executors",
+   "lines": 131,
+   "methods": 6,
+   "lcom4": 2
+  },
+  {
+   "class": "BlaxelExecutor",
+   "module": "smolagents.remote_executors",
+   "lines": 218,
+   "methods": 8,
+   "lcom4": 1
+  },
+  {
+   "class": "_FinalAnswerTool",
+   "module": "smolagents.remote_executors",
+   "lines": 2,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "SerializationError",
+   "module": "smolagents.remote_executors",
+   "lines": 2,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "FinalAnswerException",
+   "module": "smolagents.remote_executors",
+   "lines": 3,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "SerializationError",
+   "module": "smolagents.serialization",
+   "lines": 4,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "SafeSerializer",
+   "module": "smolagents.serialization",
+   "lines": 389,
+   "methods": 8,
+   "lcom4": 1
+  },
+  {
+   "class": "TypeEncoder",
+   "module": "smolagents.serialization",
+   "lines": 9,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "PrimitiveEncoder",
+   "module": "smolagents.serialization",
+   "lines": 8,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "ListEncoder",
+   "module": "smolagents.serialization",
+   "lines": 7,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "MarkedCollectionEncoder",
+   "module": "smolagents.serialization",
+   "lines": 11,
+   "methods": 2,
+   "lcom4": 1
+  },
+  {
+   "class": "DictEncoder",
+   "module": "smolagents.serialization",
+   "lines": 12,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "BytesEncoder",
+   "module": "smolagents.serialization",
+   "lines": 7,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "ComplexEncoder",
+   "module": "smolagents.serialization",
+   "lines": 7,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "DatetimeEncoder",
+   "module": "smolagents.serialization",
+   "lines": 13,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "DecimalEncoder",
+   "module": "smolagents.serialization",
+   "lines": 8,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "PathEncoder",
+   "module": "smolagents.serialization",
+   "lines": 8,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "PILImageEncoder",
+   "module": "smolagents.serialization",
+   "lines": 10,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "NumpyEncoder",
+   "module": "smolagents.serialization",
+   "lines": 16,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "DataclassEncoder",
+   "module": "smolagents.serialization",
+   "lines": 13,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "EncoderChain",
+   "module": "smolagents.serialization",
+   "lines": 17,
+   "methods": 2,
+   "lcom4": 1
+  },
+  {
+   "class": "MethodChecker",
+   "module": "smolagents.tool_validation",
+   "lines": 144,
+   "methods": 17,
+   "lcom4": 1
+  },
+  {
+   "class": "ClassLevelChecker",
+   "module": "smolagents.tool_validation",
+   "lines": 53,
+   "methods": 4,
+   "lcom4": 1
+  },
+  {
+   "class": "BaseTool",
+   "module": "smolagents.tools",
+   "lines": 6,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "Tool",
+   "module": "smolagents.tools",
+   "lines": 686,
+   "methods": 23,
+   "lcom4": 4
+  },
+  {
+   "class": "ToolCollection",
+   "module": "smolagents.tools",
+   "lines": 164,
+   "methods": 3,
+   "lcom4": 3
+  },
+  {
+   "class": "PipelineTool",
+   "module": "smolagents.tools",
+   "lines": 162,
+   "methods": 6,
+   "lcom4": 1
+  },
+  {
+   "class": "SimpleTool",
+   "module": "smolagents.tools",
+   "lines": 3,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "SpaceToolWrapper",
+   "module": "smolagents.tools",
+   "lines": 87,
+   "methods": 3,
+   "lcom4": 1
+  },
+  {
+   "class": "GradioToolWrapper",
+   "module": "smolagents.tools",
+   "lines": 11,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "LangChainToolWrapper",
+   "module": "smolagents.tools",
+   "lines": 22,
+   "methods": 2,
+   "lcom4": 1
+  },
+  {
+   "class": "AgentError",
+   "module": "smolagents.utils",
+   "lines": 10,
+   "methods": 2,
+   "lcom4": 1
+  },
+  {
+   "class": "AgentParsingError",
+   "module": "smolagents.utils",
+   "lines": 4,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "AgentExecutionError",
+   "module": "smolagents.utils",
+   "lines": 4,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "AgentMaxStepsError",
+   "module": "smolagents.utils",
+   "lines": 4,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "AgentToolCallError",
+   "module": "smolagents.utils",
+   "lines": 4,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "AgentToolExecutionError",
+   "module": "smolagents.utils",
+   "lines": 4,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "AgentGenerationError",
+   "module": "smolagents.utils",
+   "lines": 4,
+   "methods": 0,
+   "lcom4": 1
+  },
+  {
+   "class": "CodeBlobParser",
+   "module": "smolagents.utils",
+   "lines": 8,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "TaggedCodeParser",
+   "module": "smolagents.utils",
+   "lines": 5,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "MarkdownCodeParser",
+   "module": "smolagents.utils",
+   "lines": 5,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "RawPythonParser",
+   "module": "smolagents.utils",
+   "lines": 9,
+   "methods": 1,
+   "lcom4": 1
+  },
+  {
+   "class": "CodeBlobParserChain",
+   "module": "smolagents.utils",
+   "lines": 16,
+   "methods": 2,
+   "lcom4": 1
+  },
+  {
+   "class": "ImportFinder",
+   "module": "smolagents.utils",
+   "lines": 15,
+   "methods": 3,
+   "lcom4": 1
+  },
+  {
+   "class": "RateLimiter",
+   "module": "smolagents.utils",
+   "lines": 29,
+   "methods": 2,
+   "lcom4": 1
+  },
+  {
+   "class": "Retrying",
+   "module": "smolagents.utils",
+   "lines": 79,
+   "methods": 2,
+   "lcom4": 1
+  }
+ ],
+ "functions": [
+  {
+   "module": "smolagents._function_type_hints_utils",
+   "name": "get_package_name",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents._function_type_hints_utils",
+   "name": "get_imports",
+   "nloc": 12,
+   "ccn": 4,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents._function_type_hints_utils",
+   "name": "get_json_schema",
+   "nloc": 27,
+   "ccn": 9,
+   "params": 1,
+   "cognitive": 10
+  },
+  {
+   "module": "smolagents._function_type_hints_utils",
+   "name": "_parse_google_format_docstring",
+   "nloc": 16,
+   "ccn": 8,
+   "params": 1,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents._function_type_hints_utils",
+   "name": "_convert_type_hints_to_json_schema",
+   "nloc": 26,
+   "ccn": 11,
+   "params": 2,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents._function_type_hints_utils",
+   "name": "handle",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 4,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents._function_type_hints_utils",
+   "name": "handle",
+   "nloc": 10,
+   "ccn": 3,
+   "params": 4,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents._function_type_hints_utils",
+   "name": "handle",
+   "nloc": 4,
+   "ccn": 4,
+   "params": 4,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents._function_type_hints_utils",
+   "name": "handle",
+   "nloc": 6,
+   "ccn": 3,
+   "params": 4,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents._function_type_hints_utils",
+   "name": "handle",
+   "nloc": 20,
+   "ccn": 6,
+   "params": 4,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents._function_type_hints_utils",
+   "name": "handle",
+   "nloc": 7,
+   "ccn": 3,
+   "params": 4,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents._function_type_hints_utils",
+   "name": "handle",
+   "nloc": 7,
+   "ccn": 5,
+   "params": 4,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents._function_type_hints_utils",
+   "name": "_parse_type_hint",
+   "nloc": 8,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents._function_type_hints_utils",
+   "name": "_parse_union_type",
+   "nloc": 11,
+   "ccn": 8,
+   "params": 1,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents._function_type_hints_utils",
+   "name": "_get_json_schema_type",
+   "nloc": 15,
+   "ccn": 7,
+   "params": 1,
+   "cognitive": 9
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "__init__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "__str__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "to_raw",
+   "nloc": 5,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "to_string",
+   "nloc": 5,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "to_raw",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "to_string",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "__init__",
+   "nloc": 26,
+   "ccn": 11,
+   "params": 2,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "_ipython_display_",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "to_raw",
+   "nloc": 10,
+   "ccn": 4,
+   "params": 1,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "to_string",
+   "nloc": 16,
+   "ccn": 4,
+   "params": 1,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "save",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 4,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "__init__",
+   "nloc": 23,
+   "ccn": 7,
+   "params": 3,
+   "cognitive": 9
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "_ipython_display_",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "to_raw",
+   "nloc": 14,
+   "ccn": 4,
+   "params": 1,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "to_string",
+   "nloc": 9,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "handle_agent_input_types",
+   "nloc": 4,
+   "ccn": 5,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.agent_types",
+   "name": "handle_agent_output_types",
+   "nloc": 15,
+   "ccn": 6,
+   "params": 2,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "populate_template",
+   "nloc": 6,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "__init__",
+   "nloc": 15,
+   "ccn": 3,
+   "params": 7,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "messages",
+   "nloc": 7,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "dict",
+   "nloc": 8,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "__init__",
+   "nloc": 55,
+   "ccn": 9,
+   "params": 17,
+   "cognitive": 15
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "system_prompt",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "system_prompt",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "_validate_name",
+   "nloc": 4,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "_setup_managed_agents",
+   "nloc": 17,
+   "ccn": 6,
+   "params": 2,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "_setup_tools",
+   "nloc": 14,
+   "ccn": 7,
+   "params": 3,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "_validate_tools_and_managed_agents",
+   "nloc": 11,
+   "ccn": 8,
+   "params": 3,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "_setup_step_callbacks",
+   "nloc": 15,
+   "ccn": 8,
+   "params": 2,
+   "cognitive": 18
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "run",
+   "nloc": 68,
+   "ccn": 16,
+   "params": 8,
+   "cognitive": 26
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "_run_stream",
+   "nloc": 61,
+   "ccn": 17,
+   "params": 4,
+   "cognitive": 27
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "_validate_final_answer",
+   "nloc": 6,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "_finalize_step",
+   "nloc": 4,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "_handle_max_steps_reached",
+   "nloc": 13,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "_generate_planning_step",
+   "nloc": 107,
+   "ccn": 15,
+   "params": 4,
+   "cognitive": 41
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "initialize_system_prompt",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "interrupt",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "write_memory_to_messages",
+   "nloc": 8,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "_step_stream",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "step",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "extract_action",
+   "nloc": 13,
+   "ccn": 2,
+   "params": 3,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "provide_final_answer",
+   "nloc": 34,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "visualize",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "replay",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "__call__",
+   "nloc": 20,
+   "ccn": 4,
+   "params": 3,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "save",
+   "nloc": 46,
+   "ccn": 10,
+   "params": 3,
+   "cognitive": 9
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "to_dict",
+   "nloc": 31,
+   "ccn": 12,
+   "params": 1,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "from_dict",
+   "nloc": 36,
+   "ccn": 7,
+   "params": 3,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "from_hub",
+   "nloc": 24,
+   "ccn": 4,
+   "params": 5,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "from_folder",
+   "nloc": 26,
+   "ccn": 6,
+   "params": 3,
+   "cognitive": 6
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "push_to_hub",
+   "nloc": 35,
+   "ccn": 1,
+   "params": 6,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "__init__",
+   "nloc": 26,
+   "ccn": 4,
+   "params": 8,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "tools_and_managed_agents",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "initialize_system_prompt",
+   "nloc": 10,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "_step_stream",
+   "nloc": 69,
+   "ccn": 18,
+   "params": 2,
+   "cognitive": 33
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "process_tool_calls.process_single_tool_call",
+   "nloc": 30,
+   "ccn": 5,
+   "params": 1,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "process_tool_calls",
+   "nloc": 35,
+   "ccn": 10,
+   "params": 3,
+   "cognitive": 19
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "_substitute_state_variables",
+   "nloc": 7,
+   "ccn": 4,
+   "params": 2,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "execute_tool_call",
+   "nloc": 33,
+   "ccn": 9,
+   "params": 3,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "__init__",
+   "nloc": 55,
+   "ccn": 13,
+   "params": 14,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "__enter__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "__exit__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 4,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "cleanup",
+   "nloc": 3,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "create_python_executor",
+   "nloc": 9,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "initialize_system_prompt",
+   "nloc": 17,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "_step_stream",
+   "nloc": 100,
+   "ccn": 15,
+   "params": 2,
+   "cognitive": 20
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "to_dict",
+   "nloc": 7,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.agents",
+   "name": "from_dict",
+   "nloc": 11,
+   "ccn": 3,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.cli",
+   "name": "parse_arguments",
+   "nloc": 63,
+   "ccn": 1,
+   "params": 0,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.cli",
+   "name": "interactive_mode",
+   "nloc": 54,
+   "ccn": 6,
+   "params": 0,
+   "cognitive": 8
+  },
+  {
+   "module": "smolagents.cli",
+   "name": "load_model",
+   "nloc": 29,
+   "ccn": 8,
+   "params": 5,
+   "cognitive": 8
+  },
+  {
+   "module": "smolagents.cli",
+   "name": "run_smolagent",
+   "nloc": 36,
+   "ccn": 6,
+   "params": 9,
+   "cognitive": 8
+  },
+  {
+   "module": "smolagents.cli",
+   "name": "main",
+   "nloc": 25,
+   "ccn": 2,
+   "params": 0,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.code_output_format",
+   "name": "load_prompt_templates",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.code_output_format",
+   "name": "generation_kwargs",
+   "nloc": 1,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.code_output_format",
+   "name": "finalize_output_text",
+   "nloc": 1,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.code_output_format",
+   "name": "extract_code",
+   "nloc": 1,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.code_output_format",
+   "name": "generation_kwargs",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.code_output_format",
+   "name": "finalize_output_text",
+   "nloc": 4,
+   "ccn": 3,
+   "params": 3,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.code_output_format",
+   "name": "extract_code",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.code_output_format",
+   "name": "generation_kwargs",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.code_output_format",
+   "name": "finalize_output_text",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.code_output_format",
+   "name": "extract_code",
+   "nloc": 3,
+   "ccn": 2,
+   "params": 3,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "__init__",
+   "nloc": 18,
+   "ccn": 2,
+   "params": 5,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "forward",
+   "nloc": 12,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "forward",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "forward",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "__init__",
+   "nloc": 13,
+   "ccn": 3,
+   "params": 4,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "forward",
+   "nloc": 7,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "_enforce_rate_limit",
+   "nloc": 9,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "__init__",
+   "nloc": 13,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "forward",
+   "nloc": 48,
+   "ccn": 13,
+   "params": 3,
+   "cognitive": 24
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "__init__",
+   "nloc": 19,
+   "ccn": 7,
+   "params": 7,
+   "cognitive": 6
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "_enforce_rate_limit",
+   "nloc": 9,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "forward",
+   "nloc": 9,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "extract_results",
+   "nloc": 7,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "format_markdown",
+   "nloc": 9,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "__init__",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "forward",
+   "nloc": 5,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "search",
+   "nloc": 9,
+   "ccn": 4,
+   "params": 2,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "parse_results",
+   "nloc": 4,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "search_duckduckgo",
+   "nloc": 11,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "_create_duckduckgo_parser.__init__",
+   "nloc": 7,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "_create_duckduckgo_parser.handle_starttag",
+   "nloc": 8,
+   "ccn": 7,
+   "params": 3,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "_create_duckduckgo_parser.handle_endtag",
+   "nloc": 12,
+   "ccn": 9,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "_create_duckduckgo_parser.handle_data",
+   "nloc": 8,
+   "ccn": 4,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "_create_duckduckgo_parser",
+   "nloc": 8,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 22
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "search_bing",
+   "nloc": 19,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "search_exa",
+   "nloc": 30,
+   "ccn": 4,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "__init__",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "_truncate_content",
+   "nloc": 6,
+   "ccn": 2,
+   "params": 3,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "forward",
+   "nloc": 22,
+   "ccn": 5,
+   "params": 2,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "__init__",
+   "nloc": 29,
+   "ccn": 4,
+   "params": 5,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "forward",
+   "nloc": 16,
+   "ccn": 5,
+   "params": 2,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "__new__",
+   "nloc": 5,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "encode",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "forward",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.default_tools",
+   "name": "decode",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.executor_factory",
+   "name": "create_python_executor",
+   "nloc": 18,
+   "ccn": 5,
+   "params": 6,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.gradio_ui",
+   "name": "get_step_footnote_content",
+   "nloc": 7,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.gradio_ui",
+   "name": "_clean_model_output",
+   "nloc": 8,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.gradio_ui",
+   "name": "_format_code_content",
+   "nloc": 8,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.gradio_ui",
+   "name": "_process_action_step",
+   "nloc": 54,
+   "ccn": 13,
+   "params": 2,
+   "cognitive": 17
+  },
+  {
+   "module": "smolagents.gradio_ui",
+   "name": "_process_planning_step",
+   "nloc": 11,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.gradio_ui",
+   "name": "_process_final_answer_step",
+   "nloc": 25,
+   "ccn": 4,
+   "params": 1,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.gradio_ui",
+   "name": "pull_messages_from_step",
+   "nloc": 13,
+   "ccn": 5,
+   "params": 2,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.gradio_ui",
+   "name": "stream_to_gradio",
+   "nloc": 26,
+   "ccn": 6,
+   "params": 5,
+   "cognitive": 7
+  },
+  {
+   "module": "smolagents.gradio_ui",
+   "name": "__init__",
+   "nloc": 13,
+   "ccn": 6,
+   "params": 4,
+   "cognitive": 6
+  },
+  {
+   "module": "smolagents.gradio_ui",
+   "name": "_save_uploaded_file",
+   "nloc": 8,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.gradio_ui",
+   "name": "upload_file",
+   "nloc": 11,
+   "ccn": 4,
+   "params": 4,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.gradio_ui",
+   "name": "_process_message",
+   "nloc": 11,
+   "ccn": 7,
+   "params": 2,
+   "cognitive": 6
+  },
+  {
+   "module": "smolagents.gradio_ui",
+   "name": "_stream_response",
+   "nloc": 37,
+   "ccn": 7,
+   "params": 3,
+   "cognitive": 12
+  },
+  {
+   "module": "smolagents.gradio_ui",
+   "name": "launch",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.gradio_ui",
+   "name": "create_app",
+   "nloc": 26,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "custom_print",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "nodunder_getattr",
+   "nloc": 4,
+   "ccn": 3,
+   "params": 3,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "check_safer_result",
+   "nloc": 16,
+   "ccn": 12,
+   "params": 3,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "safer_eval._check_return",
+   "nloc": 10,
+   "ccn": 1,
+   "params": 5,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "safer_eval",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "safer_func._check_return",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "safer_func",
+   "nloc": 10,
+   "ccn": 2,
+   "params": 3,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "__init__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "append",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "__iadd__",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "__str__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "__repr__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "__len__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "__init__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "timeout.timeout.decorator.wrapper",
+   "nloc": 10,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "timeout.decorator",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "timeout",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "get_iterable",
+   "nloc": 7,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "fix_final_answer_code",
+   "nloc": 9,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "build_import_tree",
+   "nloc": 10,
+   "ccn": 4,
+   "params": 1,
+   "cognitive": 6
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "check_import_authorized",
+   "nloc": 9,
+   "ccn": 4,
+   "params": 2,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_attribute",
+   "nloc": 11,
+   "ccn": 3,
+   "params": 5,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_unaryop",
+   "nloc": 18,
+   "ccn": 5,
+   "params": 5,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_lambda.lambda_func",
+   "nloc": 11,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_lambda",
+   "nloc": 10,
+   "ccn": 2,
+   "params": 5,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_while",
+   "nloc": 20,
+   "ccn": 6,
+   "params": 5,
+   "cognitive": 11
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "create_function.new_func",
+   "nloc": 33,
+   "ccn": 15,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "create_function",
+   "nloc": 13,
+   "ccn": 1,
+   "params": 5,
+   "cognitive": 25
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_function_def",
+   "nloc": 9,
+   "ccn": 1,
+   "params": 5,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "execute",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 7,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "execute",
+   "nloc": 20,
+   "ccn": 8,
+   "params": 7,
+   "cognitive": 9
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "execute",
+   "nloc": 8,
+   "ccn": 4,
+   "params": 7,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "execute",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 7,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "execute",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 7,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_class_def",
+   "nloc": 35,
+   "ccn": 11,
+   "params": 5,
+   "cognitive": 11
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_annassign",
+   "nloc": 12,
+   "ccn": 2,
+   "params": 5,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_augassign.get_current_value",
+   "nloc": 16,
+   "ccn": 8,
+   "params": 1,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_augassign",
+   "nloc": 50,
+   "ccn": 15,
+   "params": 5,
+   "cognitive": 24
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_boolop",
+   "nloc": 13,
+   "ccn": 4,
+   "params": 5,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_binop",
+   "nloc": 35,
+   "ccn": 13,
+   "params": 5,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_assign",
+   "nloc": 21,
+   "ccn": 5,
+   "params": 5,
+   "cognitive": 10
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "set_value",
+   "nloc": 29,
+   "ccn": 11,
+   "params": 6,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_call",
+   "nloc": 87,
+   "ccn": 34,
+   "params": 5,
+   "cognitive": 43
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_subscript",
+   "nloc": 18,
+   "ccn": 5,
+   "params": 5,
+   "cognitive": 7
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_name",
+   "nloc": 19,
+   "ccn": 6,
+   "params": 5,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_condition",
+   "nloc": 39,
+   "ccn": 15,
+   "params": 5,
+   "cognitive": 18
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_if",
+   "nloc": 20,
+   "ccn": 6,
+   "params": 5,
+   "cognitive": 12
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_for",
+   "nloc": 28,
+   "ccn": 6,
+   "params": 5,
+   "cognitive": 12
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_evaluate_comprehensions",
+   "nloc": 23,
+   "ccn": 5,
+   "params": 6,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_listcomp",
+   "nloc": 17,
+   "ccn": 1,
+   "params": 5,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_setcomp",
+   "nloc": 17,
+   "ccn": 1,
+   "params": 5,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_dictcomp",
+   "nloc": 20,
+   "ccn": 1,
+   "params": 5,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_try",
+   "nloc": 33,
+   "ccn": 14,
+   "params": 5,
+   "cognitive": 24
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_raise",
+   "nloc": 22,
+   "ccn": 5,
+   "params": 5,
+   "cognitive": 9
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_assert",
+   "nloc": 15,
+   "ccn": 3,
+   "params": 5,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_with",
+   "nloc": 30,
+   "ccn": 10,
+   "params": 5,
+   "cognitive": 16
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "get_safe_module",
+   "nloc": 22,
+   "ccn": 7,
+   "params": 3,
+   "cognitive": 9
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "execute",
+   "nloc": 10,
+   "ccn": 4,
+   "params": 4,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "execute",
+   "nloc": 23,
+   "ccn": 11,
+   "params": 4,
+   "cognitive": 31
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_import",
+   "nloc": 4,
+   "ccn": 3,
+   "params": 3,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_generatorexp.generator",
+   "nloc": 24,
+   "ccn": 5,
+   "params": 0,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_generatorexp",
+   "nloc": 9,
+   "ccn": 1,
+   "params": 5,
+   "cognitive": 6
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_delete",
+   "nloc": 22,
+   "ccn": 6,
+   "params": 5,
+   "cognitive": 11
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_evaluate_constant",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 5,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_evaluate_tuple",
+   "nloc": 4,
+   "ccn": 2,
+   "params": 5,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_evaluate_wrapped_value",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 5,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_evaluate_break",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 5,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_evaluate_continue",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 5,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_evaluate_dict",
+   "nloc": 5,
+   "ccn": 3,
+   "params": 5,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_evaluate_formatted_value",
+   "nloc": 7,
+   "ccn": 2,
+   "params": 5,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_evaluate_joined_str",
+   "nloc": 4,
+   "ccn": 2,
+   "params": 5,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_evaluate_list",
+   "nloc": 2,
+   "ccn": 2,
+   "params": 5,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_evaluate_ifexp",
+   "nloc": 7,
+   "ccn": 2,
+   "params": 5,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_evaluate_slice",
+   "nloc": 7,
+   "ccn": 4,
+   "params": 5,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_evaluate_import_node",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 5,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_evaluate_set",
+   "nloc": 2,
+   "ccn": 2,
+   "params": 5,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_evaluate_return",
+   "nloc": 6,
+   "ccn": 2,
+   "params": 5,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_evaluate_pass",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 5,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_get_ast_node_handler",
+   "nloc": 6,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_ast",
+   "nloc": 16,
+   "ccn": 3,
+   "params": 5,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "__init__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_python_code.final_answer",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_python_code._execute_code",
+   "nloc": 23,
+   "ccn": 4,
+   "params": 0,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "evaluate_python_code",
+   "nloc": 31,
+   "ccn": 8,
+   "params": 7,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "__init__",
+   "nloc": 18,
+   "ccn": 3,
+   "params": 5,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "_check_authorized_imports_are_installed",
+   "nloc": 11,
+   "ccn": 5,
+   "params": 1,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "__call__",
+   "nloc": 12,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "send_variables",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.local_python_executor",
+   "name": "send_tools",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.mcp_client",
+   "name": "__init__",
+   "nloc": 36,
+   "ccn": 7,
+   "params": 4,
+   "cognitive": 8
+  },
+  {
+   "module": "smolagents.mcp_client",
+   "name": "connect",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.mcp_client",
+   "name": "disconnect",
+   "nloc": 7,
+   "ccn": 1,
+   "params": 4,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.mcp_client",
+   "name": "get_tools",
+   "nloc": 6,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.mcp_client",
+   "name": "__enter__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.mcp_client",
+   "name": "__exit__",
+   "nloc": 7,
+   "ccn": 1,
+   "params": 4,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "dict",
+   "nloc": 9,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "dict",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "to_messages",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "dict",
+   "nloc": 24,
+   "ccn": 10,
+   "params": 1,
+   "cognitive": 6
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "to_messages",
+   "nloc": 55,
+   "ccn": 10,
+   "params": 2,
+   "cognitive": 8
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "dict",
+   "nloc": 12,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "to_messages",
+   "nloc": 9,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "to_messages",
+   "nloc": 5,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "to_messages",
+   "nloc": 4,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "__init__",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "reset",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "get_succinct_steps",
+   "nloc": 4,
+   "ccn": 4,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "get_full_steps",
+   "nloc": 4,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "replay",
+   "nloc": 17,
+   "ccn": 10,
+   "params": 3,
+   "cognitive": 14
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "return_full_code",
+   "nloc": 4,
+   "ccn": 4,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "__init__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "register",
+   "nloc": 4,
+   "ccn": 2,
+   "params": 3,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.memory",
+   "name": "callback",
+   "nloc": 4,
+   "ccn": 4,
+   "params": 3,
+   "cognitive": 6
+  },
+  {
+   "module": "smolagents.models",
+   "name": "get_dict_from_nested_dataclasses.convert",
+   "nloc": 4,
+   "ccn": 4,
+   "params": 1,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.models",
+   "name": "get_dict_from_nested_dataclasses",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.models",
+   "name": "remove_content_after_stop_sequences",
+   "nloc": 7,
+   "ccn": 4,
+   "params": 2,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.models",
+   "name": "__str__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "roles",
+   "nloc": 2,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "__post_init__",
+   "nloc": 4,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.models",
+   "name": "model_dump_json",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "from_dict",
+   "nloc": 16,
+   "ccn": 3,
+   "params": 4,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.models",
+   "name": "dict",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "render_as_markdown",
+   "nloc": 10,
+   "ccn": 4,
+   "params": 1,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.models",
+   "name": "_coerce_tool_call",
+   "nloc": 17,
+   "ccn": 6,
+   "params": 1,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.models",
+   "name": "parse_json_if_needed",
+   "nloc": 8,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.models",
+   "name": "agglomerate_stream_deltas",
+   "nloc": 54,
+   "ccn": 17,
+   "params": 2,
+   "cognitive": 49
+  },
+  {
+   "module": "smolagents.models",
+   "name": "get_tool_json_schema",
+   "nloc": 37,
+   "ccn": 12,
+   "params": 1,
+   "cognitive": 30
+  },
+  {
+   "module": "smolagents.models",
+   "name": "encode_images",
+   "nloc": 6,
+   "ccn": 3,
+   "params": 3,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.models",
+   "name": "encode_image",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "merge_content",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "new_content",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "encode_image",
+   "nloc": 7,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "merge_content",
+   "nloc": 7,
+   "ccn": 4,
+   "params": 3,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.models",
+   "name": "new_content",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "encode_image",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "merge_content",
+   "nloc": 7,
+   "ccn": 4,
+   "params": 3,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.models",
+   "name": "new_content",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "encode_image",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "merge_content",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "new_content",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "_select_message_conversion_strategy",
+   "nloc": 8,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.models",
+   "name": "get_clean_message_list",
+   "nloc": 32,
+   "ccn": 8,
+   "params": 4,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents.models",
+   "name": "get_tool_call_from_text",
+   "nloc": 16,
+   "ccn": 3,
+   "params": 3,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.models",
+   "name": "parse",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 4,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "parse",
+   "nloc": 2,
+   "ccn": 2,
+   "params": 4,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.models",
+   "name": "parse",
+   "nloc": 4,
+   "ccn": 2,
+   "params": 4,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.models",
+   "name": "__init__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "parse",
+   "nloc": 6,
+   "ccn": 3,
+   "params": 4,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.models",
+   "name": "supports_stop_parameter",
+   "nloc": 8,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.models",
+   "name": "__repr__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "__init__",
+   "nloc": 13,
+   "ccn": 1,
+   "params": 6,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "supports_stop_parameter",
+   "nloc": 2,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.models",
+   "name": "_prepare_completion_kwargs",
+   "nloc": 36,
+   "ccn": 10,
+   "params": 9,
+   "cognitive": 11
+  },
+  {
+   "module": "smolagents.models",
+   "name": "generate",
+   "nloc": 9,
+   "ccn": 1,
+   "params": 6,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "__call__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "parse_tool_calls",
+   "nloc": 7,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.models",
+   "name": "to_dict",
+   "nloc": 27,
+   "ccn": 5,
+   "params": 1,
+   "cognitive": 6
+  },
+  {
+   "module": "smolagents.models",
+   "name": "from_dict",
+   "nloc": 2,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "__init__",
+   "nloc": 19,
+   "ccn": 4,
+   "params": 5,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.models",
+   "name": "cleanup",
+   "nloc": 13,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.models",
+   "name": "generate",
+   "nloc": 55,
+   "ccn": 4,
+   "params": 6,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.models",
+   "name": "__init__",
+   "nloc": 21,
+   "ccn": 4,
+   "params": 6,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.models",
+   "name": "generate",
+   "nloc": 40,
+   "ccn": 7,
+   "params": 6,
+   "cognitive": 6
+  },
+  {
+   "module": "smolagents.models",
+   "name": "__init__",
+   "nloc": 69,
+   "ccn": 11,
+   "params": 10,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents.models",
+   "name": "make_stopping_criteria.__init__",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.models",
+   "name": "make_stopping_criteria.reset",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.models",
+   "name": "make_stopping_criteria.__call__",
+   "nloc": 6,
+   "ccn": 3,
+   "params": 4,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.models",
+   "name": "make_stopping_criteria",
+   "nloc": 7,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.models",
+   "name": "_prepare_completion_args",
+   "nloc": 47,
+   "ccn": 9,
+   "params": 5,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.models",
+   "name": "generate",
+   "nloc": 39,
+   "ccn": 6,
+   "params": 6,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.models",
+   "name": "generate_stream",
+   "nloc": 34,
+   "ccn": 4,
+   "params": 6,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.models",
+   "name": "__init__",
+   "nloc": 23,
+   "ccn": 4,
+   "params": 7,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.models",
+   "name": "create_client",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "_apply_rate_limit",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "is_rate_limit_error",
+   "nloc": 8,
+   "ccn": 4,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.models",
+   "name": "__init__",
+   "nloc": 30,
+   "ccn": 3,
+   "params": 7,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.models",
+   "name": "create_client",
+   "nloc": 8,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.models",
+   "name": "generate",
+   "nloc": 41,
+   "ccn": 4,
+   "params": 6,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.models",
+   "name": "generate_stream",
+   "nloc": 52,
+   "ccn": 8,
+   "params": 6,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents.models",
+   "name": "__init__",
+   "nloc": 19,
+   "ccn": 2,
+   "params": 7,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.models",
+   "name": "create_client",
+   "nloc": 8,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.models",
+   "name": "__init__",
+   "nloc": 32,
+   "ccn": 6,
+   "params": 11,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.models",
+   "name": "create_client",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.models",
+   "name": "generate",
+   "nloc": 36,
+   "ccn": 5,
+   "params": 6,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.models",
+   "name": "generate_stream",
+   "nloc": 53,
+   "ccn": 8,
+   "params": 6,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents.models",
+   "name": "__init__",
+   "nloc": 25,
+   "ccn": 2,
+   "params": 10,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.models",
+   "name": "create_client",
+   "nloc": 8,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.models",
+   "name": "generate_stream",
+   "nloc": 53,
+   "ccn": 8,
+   "params": 6,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents.models",
+   "name": "generate",
+   "nloc": 33,
+   "ccn": 3,
+   "params": 6,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.models",
+   "name": "__init__",
+   "nloc": 24,
+   "ccn": 2,
+   "params": 8,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.models",
+   "name": "create_client",
+   "nloc": 8,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.models",
+   "name": "__init__",
+   "nloc": 22,
+   "ccn": 3,
+   "params": 6,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.models",
+   "name": "_prepare_completion_kwargs",
+   "nloc": 28,
+   "ccn": 4,
+   "params": 9,
+   "cognitive": 6
+  },
+  {
+   "module": "smolagents.models",
+   "name": "create_client",
+   "nloc": 8,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.models",
+   "name": "generate",
+   "nloc": 37,
+   "ccn": 7,
+   "params": 6,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "__post_init__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "dict",
+   "nloc": 6,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "duration",
+   "nloc": 2,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "dict",
+   "nloc": 6,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "__repr__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "__init__",
+   "nloc": 6,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "get_total_token_counts",
+   "nloc": 5,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "reset",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "update_metrics",
+   "nloc": 12,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "__init__",
+   "nloc": 6,
+   "ccn": 2,
+   "params": 3,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "log",
+   "nloc": 5,
+   "ccn": 3,
+   "params": 4,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "log_error",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "log_markdown",
+   "nloc": 21,
+   "ccn": 2,
+   "params": 5,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "log_code",
+   "nloc": 15,
+   "ccn": 1,
+   "params": 4,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "log_rule",
+   "nloc": 9,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "log_task",
+   "nloc": 15,
+   "ccn": 2,
+   "params": 5,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "log_messages",
+   "nloc": 11,
+   "ccn": 2,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "visualize_agent_tree.create_tools_section",
+   "nloc": 12,
+   "ccn": 4,
+   "params": 1,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "visualize_agent_tree.get_agent_headline",
+   "nloc": 3,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "visualize_agent_tree.build_agent_tree",
+   "nloc": 12,
+   "ccn": 4,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.monitoring",
+   "name": "visualize_agent_tree",
+   "nloc": 11,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 17
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "__init__",
+   "nloc": 11,
+   "ccn": 1,
+   "params": 4,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "run_code_raise_errors",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "send_tools",
+   "nloc": 18,
+   "ccn": 8,
+   "params": 2,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "send_variables",
+   "nloc": 10,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "__call__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "install_packages",
+   "nloc": 5,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_patch_final_answer_with_exception._patch_final_answer_with_exception.forward._to_json_safe",
+   "nloc": 63,
+   "ccn": 31,
+   "params": 1,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_patch_final_answer_with_exception._patch_final_answer_with_exception.forward._serialize_with_fallback",
+   "nloc": 14,
+   "ccn": 4,
+   "params": 1,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_patch_final_answer_with_exception._patch_final_answer_with_exception.forward.__init__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_patch_final_answer_with_exception.forward",
+   "nloc": 12,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_patch_final_answer_with_exception",
+   "nloc": 15,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 65
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_deserialize_final_answer",
+   "nloc": 10,
+   "ccn": 4,
+   "params": 2,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "__init__",
+   "nloc": 20,
+   "ccn": 3,
+   "params": 5,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "run_code_raise_errors",
+   "nloc": 43,
+   "ccn": 11,
+   "params": 2,
+   "cognitive": 17
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "cleanup",
+   "nloc": 9,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_websocket_send_execute_request",
+   "nloc": 23,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_websocket_run_code_raise_errors",
+   "nloc": 31,
+   "ccn": 10,
+   "params": 4,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_create_kernel_http",
+   "nloc": 15,
+   "ccn": 2,
+   "params": 3,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_create_docker_image",
+   "nloc": 14,
+   "ccn": 5,
+   "params": 6,
+   "cognitive": 6
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_create_docker_container_kwargs",
+   "nloc": 14,
+   "ccn": 7,
+   "params": 4,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_create_docker_client",
+   "nloc": 5,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "__init__",
+   "nloc": 58,
+   "ccn": 6,
+   "params": 10,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "run_code_raise_errors",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "cleanup",
+   "nloc": 10,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "delete",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_wait_for_server",
+   "nloc": 14,
+   "ccn": 6,
+   "params": 2,
+   "cognitive": 9
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "__init__",
+   "nloc": 54,
+   "ccn": 6,
+   "params": 7,
+   "cognitive": 7
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "run_code_raise_errors",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "cleanup",
+   "nloc": 3,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "delete",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_wait_for_server",
+   "nloc": 14,
+   "ccn": 6,
+   "params": 3,
+   "cognitive": 11
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_strip_ansi_colors",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "__init__",
+   "nloc": 53,
+   "ccn": 7,
+   "params": 9,
+   "cognitive": 6
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_create_sandbox",
+   "nloc": 6,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "run_code_raise_errors",
+   "nloc": 8,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "install_packages",
+   "nloc": 46,
+   "ccn": 10,
+   "params": 2,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "_delete_sandbox",
+   "nloc": 5,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "cleanup",
+   "nloc": 13,
+   "ccn": 5,
+   "params": 1,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "delete",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.remote_executors",
+   "name": "__del__",
+   "nloc": 5,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "_get_optional_type",
+   "nloc": 9,
+   "ccn": 3,
+   "params": 3,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "to_json_safe",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "from_json_safe",
+   "nloc": 57,
+   "ccn": 28,
+   "params": 1,
+   "cognitive": 23
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "dumps",
+   "nloc": 22,
+   "ccn": 4,
+   "params": 2,
+   "cognitive": 7
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "loads",
+   "nloc": 32,
+   "ccn": 5,
+   "params": 2,
+   "cognitive": 7
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "_extract_method_body",
+   "nloc": 21,
+   "ccn": 10,
+   "params": 1,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "get_safe_serializer_code",
+   "nloc": 62,
+   "ccn": 1,
+   "params": 0,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "get_deserializer_code",
+   "nloc": 48,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "encode",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "encode",
+   "nloc": 5,
+   "ccn": 6,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "encode",
+   "nloc": 4,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "__init__",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "encode",
+   "nloc": 4,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "encode",
+   "nloc": 9,
+   "ccn": 6,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "encode",
+   "nloc": 4,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "encode",
+   "nloc": 4,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "encode",
+   "nloc": 10,
+   "ccn": 4,
+   "params": 2,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "encode",
+   "nloc": 5,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "encode",
+   "nloc": 5,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "encode",
+   "nloc": 7,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "encode",
+   "nloc": 13,
+   "ccn": 9,
+   "params": 2,
+   "cognitive": 8
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "encode",
+   "nloc": 10,
+   "ccn": 4,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "__init__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.serialization",
+   "name": "encode",
+   "nloc": 6,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "__init__",
+   "nloc": 11,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "visit_arguments",
+   "nloc": 6,
+   "ccn": 4,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "visit_Import",
+   "nloc": 4,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "visit_ImportFrom",
+   "nloc": 5,
+   "ccn": 4,
+   "params": 2,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "visit_Assign",
+   "nloc": 9,
+   "ccn": 6,
+   "params": 2,
+   "cognitive": 11
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "visit_With",
+   "nloc": 6,
+   "ccn": 4,
+   "params": 2,
+   "cognitive": 6
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "visit_ExceptHandler",
+   "nloc": 4,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "visit_AnnAssign",
+   "nloc": 5,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "visit_For",
+   "nloc": 9,
+   "ccn": 5,
+   "params": 2,
+   "cognitive": 7
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "_handle_comprehension_generators",
+   "nloc": 8,
+   "ccn": 6,
+   "params": 2,
+   "cognitive": 11
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "visit_ListComp",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "visit_DictComp",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "visit_SetComp",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "visit_Attribute",
+   "nloc": 3,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "visit_ClassDef",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "visit_Name",
+   "nloc": 15,
+   "ccn": 12,
+   "params": 2,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "visit_Call",
+   "nloc": 15,
+   "ccn": 11,
+   "params": 2,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "validate_tool_attributes.__init__",
+   "nloc": 8,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "validate_tool_attributes.visit_FunctionDef",
+   "nloc": 7,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "validate_tool_attributes.visit_Assign",
+   "nloc": 21,
+   "ccn": 12,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "validate_tool_attributes._check_init_function_parameters",
+   "nloc": 7,
+   "ccn": 5,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tool_validation",
+   "name": "validate_tool_attributes",
+   "nloc": 39,
+   "ccn": 10,
+   "params": 2,
+   "cognitive": 46
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "validate_after_init.new_init",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "validate_after_init",
+   "nloc": 6,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "__call__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "__init__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "__init_subclass__",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "validate_arguments",
+   "nloc": 70,
+   "ccn": 25,
+   "params": 1,
+   "cognitive": 32
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "forward",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "__call__",
+   "nloc": 14,
+   "ccn": 9,
+   "params": 4,
+   "cognitive": 7
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "setup",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "to_code_prompt",
+   "nloc": 21,
+   "ccn": 8,
+   "params": 1,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "to_tool_calling_prompt",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "to_dict.to_dict.add_self_argument.replacement",
+   "nloc": 5,
+   "ccn": 2,
+   "params": 1,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "to_dict.add_self_argument",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "to_dict",
+   "nloc": 47,
+   "ccn": 11,
+   "params": 1,
+   "cognitive": 15
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "from_dict",
+   "nloc": 7,
+   "ccn": 3,
+   "params": 3,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "save",
+   "nloc": 7,
+   "ccn": 2,
+   "params": 4,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "_write_file",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "push_to_hub",
+   "nloc": 18,
+   "ccn": 1,
+   "params": 6,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "_initialize_hub_repo",
+   "nloc": 11,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "_prepare_hub_files",
+   "nloc": 16,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "_get_tool_code",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "_get_gradio_app_code",
+   "nloc": 11,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "_get_requirements",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "from_hub",
+   "nloc": 25,
+   "ccn": 2,
+   "params": 5,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "from_code",
+   "nloc": 18,
+   "ccn": 8,
+   "params": 3,
+   "cognitive": 5
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "from_space.__init__",
+   "nloc": 42,
+   "ccn": 7,
+   "params": 6,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "from_space.sanitize_argument_for_prediction",
+   "nloc": 14,
+   "ccn": 8,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "from_space.forward",
+   "nloc": 20,
+   "ccn": 12,
+   "params": 3,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "from_space",
+   "nloc": 20,
+   "ccn": 1,
+   "params": 5,
+   "cognitive": 35
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "from_gradio.__init__",
+   "nloc": 10,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "from_gradio",
+   "nloc": 5,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "from_langchain.__init__",
+   "nloc": 11,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "from_langchain.forward",
+   "nloc": 7,
+   "ccn": 3,
+   "params": 3,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "from_langchain",
+   "nloc": 6,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 10
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "launch_gradio_demo.tool_forward",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "launch_gradio_demo",
+   "nloc": 30,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "load_tool",
+   "nloc": 14,
+   "ccn": 1,
+   "params": 5,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "add_description.inner",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "add_description",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "__init__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "from_hub",
+   "nloc": 10,
+   "ccn": 4,
+   "params": 4,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "from_mcp",
+   "nloc": 39,
+   "ccn": 7,
+   "params": 4,
+   "cognitive": 8
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "_create_tool_class.__init__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "_create_tool_class.wrapped_function",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": null
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "_create_tool_class",
+   "nloc": 65,
+   "ccn": 14,
+   "params": 2,
+   "cognitive": 12
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "_create_tool_instance",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "tool",
+   "nloc": 11,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "__init__",
+   "nloc": 32,
+   "ccn": 8,
+   "params": 9,
+   "cognitive": 8
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "setup",
+   "nloc": 24,
+   "ccn": 10,
+   "params": 1,
+   "cognitive": 13
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "encode",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "forward",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "decode",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "__call__",
+   "nloc": 17,
+   "ccn": 8,
+   "params": 4,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "get_tools_definition_code",
+   "nloc": 23,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.tools",
+   "name": "validate_tool_arguments",
+   "nloc": 25,
+   "ccn": 16,
+   "params": 2,
+   "cognitive": 26
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "_is_package_available",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "sanitize_for_rich",
+   "nloc": 19,
+   "ccn": 8,
+   "params": 1,
+   "cognitive": 10
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "__init__",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "dict",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "make_json_serializable",
+   "nloc": 20,
+   "ccn": 15,
+   "params": 1,
+   "cognitive": 15
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "parse_json_blob",
+   "nloc": 21,
+   "ccn": 5,
+   "params": 1,
+   "cognitive": 4
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "extract_code_from_text",
+   "nloc": 6,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "parse",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 3,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "parse",
+   "nloc": 2,
+   "ccn": 2,
+   "params": 3,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "parse",
+   "nloc": 2,
+   "ccn": 2,
+   "params": 3,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "parse",
+   "nloc": 6,
+   "ccn": 2,
+   "params": 3,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "__init__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "parse",
+   "nloc": 6,
+   "ccn": 3,
+   "params": 3,
+   "cognitive": 3
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "_raise_missing_code_error",
+   "nloc": 29,
+   "ccn": 3,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "parse_code_blobs",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 2,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "truncate_content",
+   "nloc": 9,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "__init__",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "visit_Import",
+   "nloc": 4,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "visit_ImportFrom",
+   "nloc": 4,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "instance_to_source",
+   "nloc": 63,
+   "ccn": 30,
+   "params": 2,
+   "cognitive": 26
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "get_source",
+   "nloc": 26,
+   "ccn": 12,
+   "params": 1,
+   "cognitive": 12
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "encode_image_base64",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "make_image_url",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "make_init_file",
+   "nloc": 4,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "is_valid_name",
+   "nloc": 2,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "create_agent_gradio_app_template",
+   "nloc": 5,
+   "ccn": 2,
+   "params": 0,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "__init__",
+   "nloc": 4,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "throttle",
+   "nloc": 8,
+   "ccn": 3,
+   "params": 1,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "__init__",
+   "nloc": 19,
+   "ccn": 1,
+   "params": 9,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.utils",
+   "name": "__call__",
+   "nloc": 39,
+   "ccn": 12,
+   "params": 4,
+   "cognitive": 26
+  },
+  {
+   "module": "smolagents.vision_web_browser",
+   "name": "parse_arguments",
+   "nloc": 37,
+   "ccn": 1,
+   "params": 0,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.vision_web_browser",
+   "name": "save_screenshot",
+   "nloc": 17,
+   "ccn": 6,
+   "params": 2,
+   "cognitive": 8
+  },
+  {
+   "module": "smolagents.vision_web_browser",
+   "name": "_escape_xpath_string",
+   "nloc": 7,
+   "ccn": 4,
+   "params": 1,
+   "cognitive": 2
+  },
+  {
+   "module": "smolagents.vision_web_browser",
+   "name": "search_item_ctrl_f",
+   "nloc": 10,
+   "ccn": 2,
+   "params": 2,
+   "cognitive": 1
+  },
+  {
+   "module": "smolagents.vision_web_browser",
+   "name": "go_back",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 0,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.vision_web_browser",
+   "name": "close_popups",
+   "nloc": 2,
+   "ccn": 1,
+   "params": 0,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.vision_web_browser",
+   "name": "initialize_driver",
+   "nloc": 7,
+   "ccn": 1,
+   "params": 0,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.vision_web_browser",
+   "name": "initialize_agent",
+   "nloc": 9,
+   "ccn": 1,
+   "params": 1,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.vision_web_browser",
+   "name": "run_webagent",
+   "nloc": 15,
+   "ccn": 1,
+   "params": 6,
+   "cognitive": 0
+  },
+  {
+   "module": "smolagents.vision_web_browser",
+   "name": "main",
+   "nloc": 3,
+   "ccn": 1,
+   "params": 0,
+   "cognitive": 0
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+diff --git a/src/smolagents/local_python_executor.py b/src/smolagents/local_python_executor.py
+index 99278df..3583f8e 100644
+--- a/src/smolagents/local_python_executor.py
++++ b/src/smolagents/local_python_executor.py
+@@ -537,6 +537,64 @@ def evaluate_function_def(
+     return custom_tools[func_def.name]
+ 
+ 
++class _ClassFunctionCommand:
++    def execute(self, stmt, class_dict, state, static_tools, custom_tools, authorized_imports):
++        class_dict[stmt.name] = evaluate_ast(stmt, state, static_tools, custom_tools, authorized_imports)
++
++
++class _ClassAnnAssignCommand:
++    def execute(self, stmt, class_dict, state, static_tools, custom_tools, authorized_imports):
++        if stmt.value:
++            value = evaluate_ast(stmt.value, state, static_tools, custom_tools, authorized_imports)
++        target = stmt.target
++        if isinstance(target, ast.Name):
++            annotation = evaluate_ast(stmt.annotation, state, static_tools, custom_tools, authorized_imports)
++            class_dict.setdefault("__annotations__", {})[target.id] = annotation
++            if stmt.value:
++                class_dict[target.id] = value
++        elif isinstance(target, ast.Attribute):
++            obj = evaluate_ast(target.value, class_dict, static_tools, custom_tools, authorized_imports)
++            if stmt.value:
++                setattr(obj, target.attr, value)
++        elif isinstance(target, ast.Subscript):
++            container = evaluate_ast(target.value, class_dict, static_tools, custom_tools, authorized_imports)
++            index = evaluate_ast(target.slice, state, static_tools, custom_tools, authorized_imports)
++            if stmt.value:
++                container[index] = value
++        else:
++            raise InterpreterError(f"Unsupported AnnAssign target in class body: {type(target).__name__}")
++
++
++class _ClassAssignCommand:
++    def execute(self, stmt, class_dict, state, static_tools, custom_tools, authorized_imports):
++        value = evaluate_ast(stmt.value, state, static_tools, custom_tools, authorized_imports)
++        for target in stmt.targets:
++            if isinstance(target, ast.Name):
++                class_dict[target.id] = value
++            elif isinstance(target, ast.Attribute):
++                obj = evaluate_ast(target.value, class_dict, static_tools, custom_tools, authorized_imports)
++                setattr(obj, target.attr, value)
++
++
++class _ClassPassCommand:
++    def execute(self, stmt, class_dict, state, static_tools, custom_tools, authorized_imports):
++        pass
++
++
++class _ClassDocstringCommand:
++    def execute(self, stmt, class_dict, state, static_tools, custom_tools, authorized_imports):
++        class_dict["__doc__"] = stmt.value.value
++
++
++_CLASS_BODY_COMMANDS = {
++    ast.FunctionDef: _ClassFunctionCommand(),
++    ast.AnnAssign: _ClassAnnAssignCommand(),
++    ast.Assign: _ClassAssignCommand(),
++    ast.Pass: _ClassPassCommand(),
++}
++_CLASS_DOCSTRING_COMMAND = _ClassDocstringCommand()
++
++
+ def evaluate_class_def(
+     class_def: ast.ClassDef,
+     state: dict[str, Any],
+@@ -547,8 +605,6 @@ def evaluate_class_def(
+     class_name = class_def.name
+     bases = [evaluate_ast(base, state, static_tools, custom_tools, authorized_imports) for base in class_def.bases]
+ 
+-    # Determine the metaclass to use
+-    # If any base class has a custom metaclass, use it
+     metaclass = type
+     for base in bases:
+         base_metaclass = type(base)
+@@ -556,60 +612,22 @@ def evaluate_class_def(
+             metaclass = base_metaclass
+             break
+ 
+-    # Use __prepare__ if the metaclass provides it (e.g., Enum uses _EnumDict)
+     if hasattr(metaclass, "__prepare__"):
+         class_dict = metaclass.__prepare__(class_name, bases)
+     else:
+         class_dict = {}
+ 
+     for stmt in class_def.body:
+-        if isinstance(stmt, ast.FunctionDef):
+-            class_dict[stmt.name] = evaluate_ast(stmt, state, static_tools, custom_tools, authorized_imports)
+-        elif isinstance(stmt, ast.AnnAssign):
+-            if stmt.value:
+-                value = evaluate_ast(stmt.value, state, static_tools, custom_tools, authorized_imports)
+-            target = stmt.target
+-            # Handle target types for annotation
+-            if isinstance(target, ast.Name):
+-                # Simple variable annotation like "x: int"
+-                annotation = evaluate_ast(stmt.annotation, state, static_tools, custom_tools, authorized_imports)
+-                class_dict.setdefault("__annotations__", {})[target.id] = annotation
+-                # Assign value if provided
+-                if stmt.value:
+-                    class_dict[target.id] = value
+-            elif isinstance(target, ast.Attribute):
+-                # Attribute annotation like "obj.attr: int"
+-                obj = evaluate_ast(target.value, class_dict, static_tools, custom_tools, authorized_imports)
+-                # If there's a value assignment, set the attribute
+-                if stmt.value:
+-                    setattr(obj, target.attr, value)
+-            elif isinstance(target, ast.Subscript):
+-                # Subscript annotation like "dict[key]: int"
+-                container = evaluate_ast(target.value, class_dict, static_tools, custom_tools, authorized_imports)
+-                index = evaluate_ast(target.slice, state, static_tools, custom_tools, authorized_imports)
+-                # If there's a value assignment, set the item
+-                if stmt.value:
+-                    container[index] = value
+-            else:
+-                raise InterpreterError(f"Unsupported AnnAssign target in class body: {type(target).__name__}")
+-        elif isinstance(stmt, ast.Assign):
+-            value = evaluate_ast(stmt.value, state, static_tools, custom_tools, authorized_imports)
+-            for target in stmt.targets:
+-                if isinstance(target, ast.Name):
+-                    class_dict[target.id] = value
+-                elif isinstance(target, ast.Attribute):
+-                    obj = evaluate_ast(target.value, class_dict, static_tools, custom_tools, authorized_imports)
+-                    setattr(obj, target.attr, value)
+-        elif isinstance(stmt, ast.Pass):
+-            pass
++        command = _CLASS_BODY_COMMANDS.get(type(stmt))
++        if command is not None:
++            command.execute(stmt, class_dict, state, static_tools, custom_tools, authorized_imports)
+         elif (
+             isinstance(stmt, ast.Expr)
+             and stmt == class_def.body[0]
+             and isinstance(stmt.value, ast.Constant)
+             and isinstance(stmt.value.value, str)
+         ):
+-            # Check if it is a docstring: first statement in class body which is a string literal expression
+-            class_dict["__doc__"] = stmt.value.value
++            _CLASS_DOCSTRING_COMMAND.execute(stmt, class_dict, state, static_tools, custom_tools, authorized_imports)
+         else:
+             raise InterpreterError(f"Unsupported statement in class body: {stmt.__class__.__name__}")
+ 

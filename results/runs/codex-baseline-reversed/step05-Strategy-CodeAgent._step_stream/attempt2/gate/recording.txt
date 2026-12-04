@@ -1,0 +1,1 @@
+{'parse_code_blobs': 12132, 'parse_tool_calls': 540, 'toolcalling_agent_runs': 5, 'to_json_safe': 62, 'import_side_effects': 2}

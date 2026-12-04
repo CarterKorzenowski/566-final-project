@@ -1,0 +1,29 @@
+{
+ "run": "codex-hand",
+ "model": "codex",
+ "start": "hand",
+ "order": "ranked",
+ "order_list": [
+  "Chain of Responsibility",
+  "Strategy",
+  "Factory",
+  "Command"
+ ],
+ "args": {
+  "repo": "~/cis566-final/smolagents",
+  "start": "hand",
+  "model": "codex",
+  "name": "codex-hand",
+  "out": "~/cis566-final/final-pipeline/runs",
+  "plan": null,
+  "order": "ranked",
+  "max_repairs": 2,
+  "targets_per_pattern": 2,
+  "hotspots": 15,
+  "temperature": 0.2,
+  "num_ctx": 32768,
+  "seed": 566,
+  "stage1_only": false,
+  "final_harness_runs": 5
+ }
+}

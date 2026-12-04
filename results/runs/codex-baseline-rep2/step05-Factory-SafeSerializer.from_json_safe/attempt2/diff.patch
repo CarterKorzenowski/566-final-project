@@ -1,0 +1,36 @@
+diff --git a/src/smolagents/serialization.py b/src/smolagents/serialization.py
+index c717887..40229a9 100644
+--- a/src/smolagents/serialization.py
++++ b/src/smolagents/serialization.py
+@@ -281,7 +281,10 @@ class SafeSerializer:
+                 elif obj_type == "frozenset":
+                     return frozenset(SafeSerializer.from_json_safe(item) for item in obj["data"])
+                 elif obj_type == "dict_with_complex_keys":
+-                    return {SafeSerializer.from_json_safe(k): SafeSerializer.from_json_safe(v) for k, v in obj["data"]}
++                    return {
++                        SafeSerializer.from_json_safe(key): SafeSerializer.from_json_safe(value)
++                        for key, value in obj["data"]
++                    }
+                 elif obj_type == "datetime":
+                     from datetime import datetime
+ 
+@@ -312,16 +315,14 @@ class SafeSerializer:
+ 
+                         return np.array(obj["data"], dtype=obj["dtype"])
+                     except ImportError:
+-                        return obj["data"]  # Return as list if numpy not available
++                        return obj["data"]
+                 elif obj_type == "dataclass":
+-                    # For dataclasses, we return a dict representation
+-                    # since we can't reconstruct the actual class without access to it
+                     return {
+                         "__dataclass__": obj["class_name"],
+                         "__module__": obj["module"],
+-                        **{k: SafeSerializer.from_json_safe(v) for k, v in obj["data"].items()},
++                        **{key: SafeSerializer.from_json_safe(value) for key, value in obj["data"].items()},
+                     }
+-            return {k: SafeSerializer.from_json_safe(v) for k, v in obj.items()}
++            return {key: SafeSerializer.from_json_safe(value) for key, value in obj.items()}
+         elif isinstance(obj, list):
+             return [SafeSerializer.from_json_safe(item) for item in obj]
+         return obj

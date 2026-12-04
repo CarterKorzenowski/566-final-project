@@ -1,0 +1,143 @@
+diff --git a/src/smolagents/models.py b/src/smolagents/models.py
+index 6273a88..de70976 100644
+--- a/src/smolagents/models.py
++++ b/src/smolagents/models.py
+@@ -329,6 +329,82 @@ def get_tool_json_schema(tool: Tool) -> dict:
+     }
+ 
+ 
++class _MessageConversionStrategy:
++    def encode_images(self, content: list, flatten_messages_as_text: bool) -> None:
++        for element in content:
++            assert isinstance(element, dict), "Error: this element should be a dict:" + str(element)
++            if element["type"] == "image":
++                assert not flatten_messages_as_text, f"Cannot use images with {flatten_messages_as_text=}"
++                self.encode_image(element)
++
++    def encode_image(self, element: dict) -> None:
++        raise NotImplementedError
++
++    def merge_content(self, output_content: Any, content: list) -> None:
++        raise NotImplementedError
++
++    def new_content(self, content: Any) -> Any:
++        raise NotImplementedError
++
++
++class _ImageUrlMessageStrategy(_MessageConversionStrategy):
++    def encode_image(self, element: dict) -> None:
++        element.update(
++            {
++                "type": "image_url",
++                "image_url": {"url": make_image_url(encode_image_base64(element.pop("image")))},
++            }
++        )
++
++    def merge_content(self, output_content: Any, content: list) -> None:
++        for el in content:
++            if el["type"] == "text" and output_content[-1]["type"] == "text":
++                # Merge consecutive text messages rather than creating new ones
++                output_content[-1]["text"] += "\n" + el["text"]
++            else:
++                output_content.append(el)
++
++    def new_content(self, content: Any) -> Any:
++        return content
++
++
++class _EncodedImageMessageStrategy(_MessageConversionStrategy):
++    def encode_image(self, element: dict) -> None:
++        element["image"] = encode_image_base64(element["image"])
++
++    def merge_content(self, output_content: Any, content: list) -> None:
++        for el in content:
++            if el["type"] == "text" and output_content[-1]["type"] == "text":
++                # Merge consecutive text messages rather than creating new ones
++                output_content[-1]["text"] += "\n" + el["text"]
++            else:
++                output_content.append(el)
++
++    def new_content(self, content: Any) -> Any:
++        return content
++
++
++class _FlattenedMessageStrategy(_MessageConversionStrategy):
++    def encode_image(self, element: dict) -> None:
++        raise NotImplementedError
++
++    def merge_content(self, output_content: Any, content: list) -> None:
++        output_content += "\n" + content[0]["text"]
++
++    def new_content(self, content: Any) -> Any:
++        return content[0]["text"]
++
++
++def _select_message_conversion_strategy(
++    convert_images_to_image_urls: bool, flatten_messages_as_text: bool
++) -> _MessageConversionStrategy:
++    if flatten_messages_as_text:
++        return _FlattenedMessageStrategy()
++    if convert_images_to_image_urls:
++        return _ImageUrlMessageStrategy()
++    return _EncodedImageMessageStrategy()
++
++
+ def get_clean_message_list(
+     message_list: list[ChatMessage | dict],
+     role_conversions: dict[MessageRole, MessageRole] | dict[str, str] = {},
+@@ -347,6 +423,8 @@ def get_clean_message_list(
+     """
+     output_message_list: list[dict[str, Any]] = []
+     message_list = deepcopy(message_list)  # Avoid modifying the original list
++    strategy = _select_message_conversion_strategy(convert_images_to_image_urls, flatten_messages_as_text)
++
+     for message in message_list:
+         if isinstance(message, dict):
+             message = ChatMessage.from_dict(message)
+@@ -356,42 +434,18 @@ def get_clean_message_list(
+ 
+         if role in role_conversions:
+             message.role = role_conversions[role]  # type: ignore
+-        # encode images if needed
++
+         if isinstance(message.content, list):
+-            for element in message.content:
+-                assert isinstance(element, dict), "Error: this element should be a dict:" + str(element)
+-                if element["type"] == "image":
+-                    assert not flatten_messages_as_text, f"Cannot use images with {flatten_messages_as_text=}"
+-                    if convert_images_to_image_urls:
+-                        element.update(
+-                            {
+-                                "type": "image_url",
+-                                "image_url": {"url": make_image_url(encode_image_base64(element.pop("image")))},
+-                            }
+-                        )
+-                    else:
+-                        element["image"] = encode_image_base64(element["image"])
++            strategy.encode_images(message.content, flatten_messages_as_text)
+ 
+         if len(output_message_list) > 0 and message.role == output_message_list[-1]["role"]:
+             assert isinstance(message.content, list), "Error: wrong content:" + str(message.content)
+-            if flatten_messages_as_text:
+-                output_message_list[-1]["content"] += "\n" + message.content[0]["text"]
+-            else:
+-                for el in message.content:
+-                    if el["type"] == "text" and output_message_list[-1]["content"][-1]["type"] == "text":
+-                        # Merge consecutive text messages rather than creating new ones
+-                        output_message_list[-1]["content"][-1]["text"] += "\n" + el["text"]
+-                    else:
+-                        output_message_list[-1]["content"].append(el)
++            strategy.merge_content(output_message_list[-1]["content"], message.content)
+         else:
+-            if flatten_messages_as_text:
+-                content = message.content[0]["text"]
+-            else:
+-                content = message.content
+             output_message_list.append(
+                 {
+                     "role": message.role,
+-                    "content": content,
++                    "content": strategy.new_content(message.content),
+                 }
+             )
+     return output_message_list

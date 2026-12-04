@@ -1,0 +1,148 @@
+diff --git a/src/smolagents/models.py b/src/smolagents/models.py
+index 6273a88..af47191 100644
+--- a/src/smolagents/models.py
++++ b/src/smolagents/models.py
+@@ -27,6 +27,7 @@ from typing import TYPE_CHECKING, Any
+ from .monitoring import TokenUsage
+ from .tools import Tool
+ from .utils import RateLimiter, Retrying, _is_package_available, encode_image_base64, make_image_url, parse_json_blob
++from typing import Protocol
+ 
+ 
+ if TYPE_CHECKING:
+@@ -329,6 +330,73 @@ def get_tool_json_schema(tool: Tool) -> dict:
+     }
+ 
+ 
++class _MessageConversionStrategy(Protocol):
++    def encode_images(self, content: list, flatten_messages_as_text: bool) -> None: ...
++
++    def initial_content(self, content: Any) -> Any: ...
++
++    def merge_content(self, previous_content: Any, content: list) -> Any: ...
++
++
++class _ImageEncodingStrategy:
++    def encode_images(self, content: list, flatten_messages_as_text: bool) -> None:
++        for element in content:
++            assert isinstance(element, dict), "Error: this element should be a dict:" + str(element)
++            if element["type"] == "image":
++                assert not flatten_messages_as_text, f"Cannot use images with {flatten_messages_as_text=}"
++                element["image"] = encode_image_base64(element["image"])
++
++    def initial_content(self, content: Any) -> Any:
++        return content
++
++    def merge_content(self, previous_content: Any, content: list) -> Any:
++        for el in content:
++            if el["type"] == "text" and previous_content[-1]["type"] == "text":
++                previous_content[-1]["text"] += "\n" + el["text"]
++            else:
++                previous_content.append(el)
++        return previous_content
++
++
++class _ImageURLConversionStrategy:
++    def encode_images(self, content: list, flatten_messages_as_text: bool) -> None:
++        for element in content:
++            assert isinstance(element, dict), "Error: this element should be a dict:" + str(element)
++            if element["type"] == "image":
++                assert not flatten_messages_as_text, f"Cannot use images with {flatten_messages_as_text=}"
++                element.update(
++                    {
++                        "type": "image_url",
++                        "image_url": {"url": make_image_url(encode_image_base64(element.pop("image")))},
++                    }
++                )
++
++    def initial_content(self, content: Any) -> Any:
++        return content
++
++    def merge_content(self, previous_content: Any, content: list) -> Any:
++        for el in content:
++            if el["type"] == "text" and previous_content[-1]["type"] == "text":
++                previous_content[-1]["text"] += "\n" + el["text"]
++            else:
++                previous_content.append(el)
++        return previous_content
++
++
++class _FlattenedTextStrategy:
++    def encode_images(self, content: list, flatten_messages_as_text: bool) -> None:
++        for element in content:
++            assert isinstance(element, dict), "Error: this element should be a dict:" + str(element)
++            if element["type"] == "image":
++                assert not flatten_messages_as_text, f"Cannot use images with {flatten_messages_as_text=}"
++
++    def initial_content(self, content: Any) -> Any:
++        return content[0]["text"]
++
++    def merge_content(self, previous_content: Any, content: list) -> Any:
++        return previous_content + "\n" + content[0]["text"]
++
++
+ def get_clean_message_list(
+     message_list: list[ChatMessage | dict],
+     role_conversions: dict[MessageRole, MessageRole] | dict[str, str] = {},
+@@ -345,6 +413,13 @@ def get_clean_message_list(
+         convert_images_to_image_urls (`bool`, default `False`): Whether to convert images to image URLs.
+         flatten_messages_as_text (`bool`, default `False`): Whether to flatten messages as text.
+     """
++    if flatten_messages_as_text:
++        strategy: _MessageConversionStrategy = _FlattenedTextStrategy()
++    elif convert_images_to_image_urls:
++        strategy = _ImageURLConversionStrategy()
++    else:
++        strategy = _ImageEncodingStrategy()
++
+     output_message_list: list[dict[str, Any]] = []
+     message_list = deepcopy(message_list)  # Avoid modifying the original list
+     for message in message_list:
+@@ -356,42 +431,19 @@ def get_clean_message_list(
+ 
+         if role in role_conversions:
+             message.role = role_conversions[role]  # type: ignore
+-        # encode images if needed
+         if isinstance(message.content, list):
+-            for element in message.content:
+-                assert isinstance(element, dict), "Error: this element should be a dict:" + str(element)
+-                if element["type"] == "image":
+-                    assert not flatten_messages_as_text, f"Cannot use images with {flatten_messages_as_text=}"
+-                    if convert_images_to_image_urls:
+-                        element.update(
+-                            {
+-                                "type": "image_url",
+-                                "image_url": {"url": make_image_url(encode_image_base64(element.pop("image")))},
+-                            }
+-                        )
+-                    else:
+-                        element["image"] = encode_image_base64(element["image"])
++            strategy.encode_images(message.content, flatten_messages_as_text)
+ 
+         if len(output_message_list) > 0 and message.role == output_message_list[-1]["role"]:
+             assert isinstance(message.content, list), "Error: wrong content:" + str(message.content)
+-            if flatten_messages_as_text:
+-                output_message_list[-1]["content"] += "\n" + message.content[0]["text"]
+-            else:
+-                for el in message.content:
+-                    if el["type"] == "text" and output_message_list[-1]["content"][-1]["type"] == "text":
+-                        # Merge consecutive text messages rather than creating new ones
+-                        output_message_list[-1]["content"][-1]["text"] += "\n" + el["text"]
+-                    else:
+-                        output_message_list[-1]["content"].append(el)
++            output_message_list[-1]["content"] = strategy.merge_content(
++                output_message_list[-1]["content"], message.content
++            )
+         else:
+-            if flatten_messages_as_text:
+-                content = message.content[0]["text"]
+-            else:
+-                content = message.content
+             output_message_list.append(
+                 {
+                     "role": message.role,
+-                    "content": content,
++                    "content": strategy.initial_content(message.content),
+                 }
+             )
+     return output_message_list

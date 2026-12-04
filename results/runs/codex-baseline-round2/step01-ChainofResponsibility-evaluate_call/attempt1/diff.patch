@@ -1,0 +1,116 @@
+diff --git a/src/smolagents/local_python_executor.py b/src/smolagents/local_python_executor.py
+index a4a469d..b068da3 100644
+--- a/src/smolagents/local_python_executor.py
++++ b/src/smolagents/local_python_executor.py
+@@ -822,30 +822,39 @@ def set_value(
+         setattr(obj, target.attr, value)
+ 
+ 
+-def evaluate_call(
+-    call: ast.Call,
+-    state: dict[str, Any],
+-    static_tools: dict[str, Callable],
+-    custom_tools: dict[str, Callable],
+-    authorized_imports: list[str],
+-) -> Any:
+-    if not isinstance(call.func, (ast.Call, ast.Lambda, ast.Attribute, ast.Name, ast.Subscript)):
+-        raise InterpreterError(f"This is not a correct function: {call.func}).")
++_NOT_HANDLED = object()
++
++
++class _CallFunctionHandler:
++    def handle(self, func_node, call, state, static_tools, custom_tools, authorized_imports):
++        if not isinstance(func_node, ast.Call):
++            return _NOT_HANDLED
++        return evaluate_ast(func_node, state, static_tools, custom_tools, authorized_imports)
++
+ 
+-    func, func_name = None, None
++class _LambdaFunctionHandler:
++    def handle(self, func_node, call, state, static_tools, custom_tools, authorized_imports):
++        if not isinstance(func_node, ast.Lambda):
++            return _NOT_HANDLED
++        return evaluate_ast(func_node, state, static_tools, custom_tools, authorized_imports)
+ 
+-    if isinstance(call.func, ast.Call):
+-        func = evaluate_ast(call.func, state, static_tools, custom_tools, authorized_imports)
+-    elif isinstance(call.func, ast.Lambda):
+-        func = evaluate_ast(call.func, state, static_tools, custom_tools, authorized_imports)
+-    elif isinstance(call.func, ast.Attribute):
+-        obj = evaluate_ast(call.func.value, state, static_tools, custom_tools, authorized_imports)
+-        func_name = call.func.attr
++
++class _AttributeFunctionHandler:
++    def handle(self, func_node, call, state, static_tools, custom_tools, authorized_imports):
++        if not isinstance(func_node, ast.Attribute):
++            return _NOT_HANDLED
++        obj = evaluate_ast(func_node.value, state, static_tools, custom_tools, authorized_imports)
++        func_name = func_node.attr
+         if not hasattr(obj, func_name):
+             raise InterpreterError(f"Object {obj} has no attribute {func_name}")
+-        func = getattr(obj, func_name)
+-    elif isinstance(call.func, ast.Name):
+-        func_name = call.func.id
++        return getattr(obj, func_name), func_name
++
++
++class _NameFunctionHandler:
++    def handle(self, func_node, call, state, static_tools, custom_tools, authorized_imports):
++        if not isinstance(func_node, ast.Name):
++            return _NOT_HANDLED
++        func_name = func_node.id
+         if func_name in state:
+             func = state[func_name]
+         elif func_name in static_tools:
+@@ -856,13 +865,46 @@ def evaluate_call(
+             func = ERRORS[func_name]
+         else:
+             raise InterpreterError(
+-                f"Forbidden function evaluation: '{call.func.id}' is not among the explicitly allowed tools or defined/imported in the preceding code"
++                f"Forbidden function evaluation: '{func_node.id}' is not among the explicitly allowed tools or defined/imported in the preceding code"
+             )
+-    elif isinstance(call.func, ast.Subscript):
+-        func = evaluate_ast(call.func, state, static_tools, custom_tools, authorized_imports)
++        return func, func_name
++
++
++class _SubscriptFunctionHandler:
++    def handle(self, func_node, call, state, static_tools, custom_tools, authorized_imports):
++        if not isinstance(func_node, ast.Subscript):
++            return _NOT_HANDLED
++        func = evaluate_ast(func_node, state, static_tools, custom_tools, authorized_imports)
+         if not callable(func):
+-            raise InterpreterError(f"This is not a correct function: {call.func}).")
+-        func_name = None
++            raise InterpreterError(f"This is not a correct function: {func_node}).")
++        return func, None
++
++
++_CALL_FUNCTION_HANDLERS = (
++    _CallFunctionHandler(),
++    _LambdaFunctionHandler(),
++    _AttributeFunctionHandler(),
++    _NameFunctionHandler(),
++    _SubscriptFunctionHandler(),
++)
++
++
++def evaluate_call(
++    call: ast.Call,
++    state: dict[str, Any],
++    static_tools: dict[str, Callable],
++    custom_tools: dict[str, Callable],
++    authorized_imports: list[str],
++) -> Any:
++    if not isinstance(call.func, (ast.Call, ast.Lambda, ast.Attribute, ast.Name, ast.Subscript)):
++        raise InterpreterError(f"This is not a correct function: {call.func}).")
++
++    resolved = _NOT_HANDLED
++    for handler in _CALL_FUNCTION_HANDLERS:
++        resolved = handler.handle(call.func, call, state, static_tools, custom_tools, authorized_imports)
++        if resolved is not _NOT_HANDLED:
++            break
++    func, func_name = resolved if isinstance(resolved, tuple) else (resolved, None)
+ 
+     args = []
+     for arg in call.args:

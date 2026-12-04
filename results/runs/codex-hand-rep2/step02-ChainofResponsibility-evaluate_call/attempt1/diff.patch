@@ -1,0 +1,146 @@
+diff --git a/src/smolagents/local_python_executor.py b/src/smolagents/local_python_executor.py
+index 8182df0..f7c15b1 100644
+--- a/src/smolagents/local_python_executor.py
++++ b/src/smolagents/local_python_executor.py
+@@ -822,6 +822,95 @@ def set_value(
+         setattr(obj, target.attr, value)
+ 
+ 
++_NOT_HANDLED = object()
++
++
++class _CallHandler:
++    def handle(
++        self,
++        call: ast.Call,
++        state: dict[str, Any],
++        static_tools: dict[str, Callable],
++        custom_tools: dict[str, Callable],
++        authorized_imports: list[str],
++    ) -> Any:
++        return _NOT_HANDLED
++
++
++class _InvalidCallFunctionHandler(_CallHandler):
++    def handle(self, call, state, static_tools, custom_tools, authorized_imports):
++        if not isinstance(call.func, (ast.Call, ast.Lambda, ast.Attribute, ast.Name, ast.Subscript)):
++            raise InterpreterError(f"This is not a correct function: {call.func}).")
++        return _NOT_HANDLED
++
++
++class _CallExpressionHandler(_CallHandler):
++    def handle(self, call, state, static_tools, custom_tools, authorized_imports):
++        if isinstance(call.func, (ast.Call, ast.Lambda)):
++            return evaluate_ast(call.func, state, static_tools, custom_tools, authorized_imports)
++        return _NOT_HANDLED
++
++
++class _AttributeCallHandler(_CallHandler):
++    def handle(self, call, state, static_tools, custom_tools, authorized_imports):
++        if isinstance(call.func, ast.Attribute):
++            obj = evaluate_ast(call.func.value, state, static_tools, custom_tools, authorized_imports)
++            func_name = call.func.attr
++            if not hasattr(obj, func_name):
++                raise InterpreterError(f"Object {obj} has no attribute {func_name}")
++            return getattr(obj, func_name), func_name
++        return _NOT_HANDLED
++
++
++class _NameCallHandler(_CallHandler):
++    def handle(self, call, state, static_tools, custom_tools, authorized_imports):
++        if isinstance(call.func, ast.Name):
++            func_name = call.func.id
++            if func_name in state:
++                func = state[func_name]
++            elif func_name in static_tools:
++                func = static_tools[func_name]
++            elif func_name in custom_tools:
++                func = custom_tools[func_name]
++            elif func_name in ERRORS:
++                func = ERRORS[func_name]
++            else:
++                raise InterpreterError(
++                    f"Forbidden function evaluation: '{call.func.id}' is not among the explicitly allowed tools or defined/imported in the preceding code"
++                )
++            return func, func_name
++        return _NOT_HANDLED
++
++
++class _SubscriptCallHandler(_CallHandler):
++    def handle(self, call, state, static_tools, custom_tools, authorized_imports):
++        if isinstance(call.func, ast.Subscript):
++            func = evaluate_ast(call.func, state, static_tools, custom_tools, authorized_imports)
++            if not callable(func):
++                raise InterpreterError(f"This is not a correct function: {call.func}).")
++            return func, None
++        return _NOT_HANDLED
++
++
++_CALL_HANDLERS = (
++    _InvalidCallFunctionHandler(),
++    _CallExpressionHandler(),
++    _AttributeCallHandler(),
++    _NameCallHandler(),
++    _SubscriptCallHandler(),
++)
++
++
++def _resolve_call_function(call, state, static_tools, custom_tools, authorized_imports):
++    for handler in _CALL_HANDLERS:
++        result = handler.handle(call, state, static_tools, custom_tools, authorized_imports)
++        if result is not _NOT_HANDLED:
++            if isinstance(call.func, (ast.Call, ast.Lambda)):
++                return result, None
++            return result
++    raise InterpreterError(f"This is not a correct function: {call.func}).")
++
++
+ def evaluate_call(
+     call: ast.Call,
+     state: dict[str, Any],
+@@ -829,40 +918,11 @@ def evaluate_call(
+     custom_tools: dict[str, Callable],
+     authorized_imports: list[str],
+ ) -> Any:
+-    if not isinstance(call.func, (ast.Call, ast.Lambda, ast.Attribute, ast.Name, ast.Subscript)):
+-        raise InterpreterError(f"This is not a correct function: {call.func}).")
+-
+-    func, func_name = None, None
+-
+-    if isinstance(call.func, ast.Call):
+-        func = evaluate_ast(call.func, state, static_tools, custom_tools, authorized_imports)
+-    elif isinstance(call.func, ast.Lambda):
+-        func = evaluate_ast(call.func, state, static_tools, custom_tools, authorized_imports)
+-    elif isinstance(call.func, ast.Attribute):
+-        obj = evaluate_ast(call.func.value, state, static_tools, custom_tools, authorized_imports)
+-        func_name = call.func.attr
+-        if not hasattr(obj, func_name):
+-            raise InterpreterError(f"Object {obj} has no attribute {func_name}")
+-        func = getattr(obj, func_name)
+-    elif isinstance(call.func, ast.Name):
+-        func_name = call.func.id
+-        if func_name in state:
+-            func = state[func_name]
+-        elif func_name in static_tools:
+-            func = static_tools[func_name]
+-        elif func_name in custom_tools:
+-            func = custom_tools[func_name]
+-        elif func_name in ERRORS:
+-            func = ERRORS[func_name]
+-        else:
+-            raise InterpreterError(
+-                f"Forbidden function evaluation: '{call.func.id}' is not among the explicitly allowed tools or defined/imported in the preceding code"
+-            )
+-    elif isinstance(call.func, ast.Subscript):
+-        func = evaluate_ast(call.func, state, static_tools, custom_tools, authorized_imports)
+-        if not callable(func):
+-            raise InterpreterError(f"This is not a correct function: {call.func}).")
+-        func_name = None
++    resolved = _resolve_call_function(call, state, static_tools, custom_tools, authorized_imports)
++    if isinstance(resolved, tuple):
++        func, func_name = resolved
++    else:
++        func, func_name = resolved, None
+ 
+     args = []
+     for arg in call.args:
