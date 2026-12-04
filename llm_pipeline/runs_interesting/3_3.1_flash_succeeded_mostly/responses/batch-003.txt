@@ -1,0 +1,42 @@
+{
+  "patterns": [
+    {
+      "pattern": "Strategy",
+      "priority": 1,
+      "applicable": true,
+      "reason": "Agent types (MultiStepAgent, ToolCallingAgent, CodeAgent) share execution flow logic in _step_stream, yet implement distinct logic for handling steps and tools.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": [
+            "MultiStepAgent._step_stream",
+            "ToolCallingAgent._step_stream"
+          ],
+          "evidence": "Both classes override _step_stream to provide different execution strategies for LLM interaction and tool processing."
+        }
+      ],
+      "expected_benefit": "Decoupling execution strategies from agent definitions would simplify testing and allow dynamic swapping of execution logic without class inheritance complexity.",
+      "risks": "Substantial refactoring of existing agent lifecycle methods; risk of breaking stateful memory management.",
+      "behavior_test": "Create an integration test running a standard task through both ToolCallingAgent and a simulated dummy agent using the same Strategy interface to verify identical outcome handling."
+    },
+    {
+      "pattern": "Template Method",
+      "priority": 2,
+      "applicable": true,
+      "reason": "MultiStepAgent defines an abstract interface with methods like initialize_system_prompt which subclasses must implement to provide specialized behavior while retaining shared agent lifecycle hooks.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": [
+            "MultiStepAgent.initialize_system_prompt",
+            "CodeAgent.initialize_system_prompt"
+          ],
+          "evidence": "initialize_system_prompt is marked @abstractmethod in the base class and implemented specifically in child classes."
+        }
+      ],
+      "expected_benefit": "Formalizes the agent customization hook, ensuring consistent behavior across different agent types during initialization.",
+      "risks": "Minimal; the current implementation already enforces this, but formalizing the skeleton structure reduces future errors.",
+      "behavior_test": "Verify that a custom Agent subclass cannot be instantiated if it fails to implement the required abstract methods."
+    }
+  ]
+}

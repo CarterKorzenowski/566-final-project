@@ -1,0 +1,22 @@
+{
+  "patterns": [
+    {
+      "pattern": "Factory Method",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The function handle_agent_output_types decides which AgentType subclass to instantiate based on an output_type string or checking Python types, which matches the Factory Method pattern.",
+      "locations": [
+        {
+          "file": "agent_types.py",
+          "symbols": [
+            "handle_agent_output_types"
+          ],
+          "evidence": "if output_type in _AGENT_TYPE_MAPPING: decoded_outputs = _AGENT_TYPE_MAPPING[output_type](output)"
+        }
+      ],
+      "expected_benefit": "Centralizes instantiation logic for agent types and makes it easy to register new types without modifying dispatch functions.",
+      "risks": "Incorrectly mapped types or dynamic creation failures if new types do not share the expected constructor signatures.",
+      "behavior_test": "Write a test calling handle_agent_output_types with various outputs and output_types to ensure correct AgentType subclasses are returned."
+    }
+  ]
+}

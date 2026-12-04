@@ -1,0 +1,164 @@
+{
+  "patterns": [
+    {
+      "pattern": "The agent is not handling the interruption switch correctly.",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The agent should raise an AgentError if the interrupt_switch is set to True.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": ["interrupt_switch"],
+          "evidence": "self.interrupt_switch = True"
+        }
+      ],
+      "expected_benefit": "The agent should handle interruptions gracefully.",
+      "risks": "The agent may not be able to respond to interruptions.",
+      "behavior_test": "The agent should raise an AgentError if the interrupt_switch is set to True."
+    },
+    {
+      "pattern": "The agent is not handling the planning interval correctly.",
+      "priority": 2,
+      "applicable": true,
+      "reason": "The agent should only generate a planning step if the planning_interval is set and the step number is a multiple of the planning_interval.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": ["planning_interval"],
+          "evidence": "if self.planning_interval is not None and (self.step_number == 1 or (self.step_number - 1) % self.planning_interval == 0):"
+        }
+      ],
+      "expected_benefit": "The agent should only generate planning steps when necessary.",
+      "risks": "The agent may generate unnecessary planning steps.",
+      "behavior_test": "The agent should only generate planning steps when necessary."
+    },
+    {
+      "pattern": "The agent is not handling the max steps correctly.",
+      "priority": 3,
+      "applicable": true,
+      "reason": "The agent should raise an AgentMaxStepsError if the max_steps is reached.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": ["max_steps"],
+          "evidence": "if not returned_final_answer and self.step_number == max_steps + 1:"
+        }
+      ],
+      "expected_benefit": "The agent should handle max steps gracefully.",
+      "risks": "The agent may not be able to respond to max steps.",
+      "behavior_test": "The agent should raise an AgentMaxStepsError if the max_steps is reached."
+    },
+    {
+      "pattern": "The agent is not handling the final answer checks correctly.",
+      "priority": 4,
+      "applicable": true,
+      "reason": "The agent should validate the final answer using the final_answer_checks.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": ["final_answer_checks"],
+          "evidence": "if self.final_answer_checks:"
+        }
+      ],
+      "expected_benefit": "The agent should validate the final answer.",
+      "risks": "The agent may not be able to validate the final answer.",
+      "behavior_test": "The agent should validate the final answer."
+    },
+    {
+      "pattern": "The agent is not handling the step callbacks correctly.",
+      "priority": 5,
+      "applicable": true,
+      "reason": "The agent should call the step_callbacks callback after each step.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": ["step_callbacks"],
+          "evidence": "self.step_callbacks.callback(memory_step, agent=self)"
+        }
+      ],
+      "expected_benefit": "The agent should call the step_callbacks callback.",
+      "risks": "The agent may not be able to call the step_callbacks callback.",
+      "behavior_test": "The agent should call the step_callbacks callback."
+    },
+    {
+      "pattern": "The agent is not handling the model errors correctly.",
+      "priority": 6,
+      "applicable": true,
+      "reason": "The agent should raise AgentGenerationError if the model generation fails.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": ["model"],
+          "evidence": "try:"
+        }
+      ],
+      "expected_benefit": "The agent should handle model errors gracefully.",
+      "risks": "The agent may not be able to handle model errors.",
+      "behavior_test": "The agent should raise AgentGenerationError if the model generation fails."
+    },
+    {
+      "pattern": "The agent is not handling the agent errors correctly.",
+      "priority": 7,
+      "applicable": true,
+      "reason": "The agent should raise AgentError if the agent encounters an error.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": ["agent"],
+          "evidence": "except AgentError as e:"
+        }
+      ],
+      "expected_benefit": "The agent should handle agent errors gracefully.",
+      "risks": "The agent may not be able to handle agent errors.",
+      "behavior_test": "The agent should raise AgentError if the agent encounters an error."
+    },
+    {
+      "pattern": "The agent is not handling the final answer content correctly.",
+      "priority": 8,
+      "applicable": true,
+      "reason": "The agent should handle the final answer content appropriately.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": ["final_answer"],
+          "evidence": "final_answer = self.provide_final_answer(task)"
+        }
+      ],
+      "expected_benefit": "The agent should handle the final answer content appropriately.",
+      "risks": "The agent may not be able to handle the final answer content appropriately.",
+      "behavior_test": "The agent should handle the final answer content appropriately."
+    },
+    {
+      "pattern": "The agent is not handling the token usage correctly.",
+      "priority": 9,
+      "applicable": true,
+      "reason": "The agent should handle the token usage appropriately.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": ["token_usage"],
+          "evidence": "final_answer.token_usage"
+        }
+      ],
+      "expected_benefit": "The agent should handle the token usage appropriately.",
+      "risks": "The agent may not be able to handle the token usage appropriately.",
+      "behavior_test": "The agent should handle the token usage appropriately."
+    },
+    {
+      "pattern": "The agent is not handling the step number correctly.",
+      "priority": 10,
+      "applicable": true,
+      "reason": "The agent should handle the step number correctly.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": ["step_number"],
+          "evidence": "self.step_number += 1"
+        }
+      ],
+      "expected_benefit": "The agent should handle the step number correctly.",
+      "risks": "The agent may not be able to handle the step number correctly.",
+      "behavior_test": "The agent should handle the step number correctly."
+    }
+  ]
+}

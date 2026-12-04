@@ -1,0 +1,43 @@
+{
+  "patterns": [
+    {
+      "pattern": "Strategy",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The functions _process_action_step, _process_planning_step, and _process_final_answer_step implement different ways to format specific agent steps into Gradio messages, which could be encapsulated as strategy objects.",
+      "locations": [
+        {
+          "file": "gradio_ui.py",
+          "symbols": [
+            "_process_action_step",
+            "_process_planning_step",
+            "_process_final_answer_step"
+          ],
+          "evidence": "The pull_messages_from_step function uses an if/elif chain to delegate processing based on the type of step_log."
+        }
+      ],
+      "expected_benefit": "Decouples step formatting logic from the dispatcher, making it easier to add new step types without modifying the main pull_messages_from_step function.",
+      "risks": "Risk of breaking the current dispatching logic if the interface between the strategy and the caller is not strictly maintained.",
+      "behavior_test": "Create test cases for each step type and verify that the output remains identical before and after implementing the Strategy pattern."
+    },
+    {
+      "pattern": "Template Method",
+      "priority": 2,
+      "applicable": true,
+      "reason": "The methods _process_action_step, _process_planning_step, and _process_final_answer_step share commonalities in how they interact with gradio.ChatMessage and yield responses.",
+      "locations": [
+        {
+          "file": "gradio_ui.py",
+          "symbols": [
+            "_process_action_step",
+            "_process_planning_step"
+          ],
+          "evidence": "Both functions perform similar boilerplate tasks: checking skip_model_outputs, yielding a status header, and appending a footnote or separator."
+        }
+      ],
+      "expected_benefit": "Reduces code duplication in the step processing logic by defining the skeleton of message creation in a base class or function.",
+      "risks": "Could lead to premature abstraction if the differences between step types grow significantly over time.",
+      "behavior_test": "Verify that all steps still correctly include the expected metadata and message order during stream execution."
+    }
+  ]
+}

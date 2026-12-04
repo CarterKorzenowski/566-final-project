@@ -25,7 +25,8 @@ PROVIDER_DEFAULTS = {
         "api_key_env": "OPENAI_API_KEY",
     },
     "gemini": {
-        "model": "gemini/gemini-3.5-flash-lite",
+        "model": "gemini/gemini-3.1-flash-lite",
+        # "model": "gemini/gemini-3.5-flash-lite",
         # "model": "gemini/gemini-3.8-flash",
         # "model": "gemini/gemini-4-hydrogen",
         "api_base": None,

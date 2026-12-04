@@ -1,0 +1,42 @@
+{
+  "patterns": [
+    {
+      "pattern": "Strategy",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The executors (ModalExecutor, BlaxelExecutor, E2BExecutor, DockerExecutor) all implement the same interface (run_code_raise_errors, cleanup, delete) to perform remote code execution, but use different backend technologies.",
+      "locations": [
+        {
+          "file": "remote_executors.py",
+          "symbols": [
+            "ModalExecutor",
+            "BlaxelExecutor"
+          ],
+          "evidence": "Both classes extend RemotePythonExecutor and implement the same method signatures for code execution and lifecycle management."
+        }
+      ],
+      "expected_benefit": "Simplifies client code by allowing interchangeable execution backends via a common interface, improving extensibility for new remote platforms.",
+      "risks": "Minimal; requires ensuring all concrete implementations strictly adhere to the base class method signatures and return types.",
+      "behavior_test": "Write a test suite that instantiates each executor and runs an identical snippet of code, asserting that the returned CodeOutput has matching structure regardless of the executor used."
+    },
+    {
+      "pattern": "Template Method",
+      "priority": 2,
+      "applicable": true,
+      "reason": "The various executors share common lifecycle logic (e.g., waiting for server readiness, cleanup patterns) that can be standardized in the base class.",
+      "locations": [
+        {
+          "file": "remote_executors.py",
+          "symbols": [
+            "ModalExecutor._wait_for_server",
+            "BlaxelExecutor.cleanup"
+          ],
+          "evidence": "ModalExecutor and BlaxelExecutor both implement custom waiting and cleanup logic, which could be partially abstracted into template methods in RemotePythonExecutor."
+        }
+      ],
+      "expected_benefit": "Reduces code duplication across executor implementations and enforces consistent error handling and cleanup procedures.",
+      "risks": "Requires careful management of state differences between asynchronous sandbox providers during the shared lifecycle steps.",
+      "behavior_test": "Create an integration test that verifies cleanup() successfully triggers resource deletion regardless of the executor subclass, using a mock sandbox instance."
+    }
+  ]
+}

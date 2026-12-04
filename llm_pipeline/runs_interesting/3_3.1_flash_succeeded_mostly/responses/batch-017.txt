@@ -1,0 +1,41 @@
+{
+  "patterns": [
+    {
+      "pattern": "Strategy",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The SafeSerializer.to_json_safe method uses a long chain of conditional type checks to determine how to serialize an object. This can be refactored into a strategy pattern where specialized serializer classes handle specific object types, improving extensibility and reducing the complexity of the main loop.",
+      "locations": [
+        {
+          "file": "serialization.py",
+          "symbols": [
+            "SafeSerializer.to_json_safe"
+          ],
+          "evidence": "The method uses a series of if-statements for list, tuple, dict, set, bytes, complex, datetime, decimal, pathlib, and PIL image types, which is a classic smell for missing Strategy objects."
+        }
+      ],
+      "expected_benefit": "Better maintainability and easier addition of support for new types without modifying the core logic of to_json_safe.",
+      "risks": "Introducing a registry or dispatch table might change the order of evaluation; must ensure primitive types (fast paths) remain highly performant.",
+      "behavior_test": "Create a suite of tests covering all supported types (dataclass, numpy array, PIL Image, etc.) and verify that the serialized output matches current expectations for each type."
+    },
+    {
+      "pattern": "Factory Method",
+      "priority": 2,
+      "applicable": true,
+      "reason": "The methods get_safe_serializer_code and get_deserializer_code are essentially acting as factories for generating external code strings, but the generation logic is currently hardcoded and tightly coupled to the implementation details of the current class.",
+      "locations": [
+        {
+          "file": "serialization.py",
+          "symbols": [
+            "SafeSerializer.get_safe_serializer_code",
+            "SafeSerializer.get_deserializer_code"
+          ],
+          "evidence": "Both methods perform complex string manipulation using inspect and textwrap to generate Python code modules dynamically."
+        }
+      ],
+      "expected_benefit": "Decoupling the code generation logic from the class structure, allowing for cleaner template management or alternative generation strategies.",
+      "risks": "String interpolation issues might introduce subtle syntax errors in the generated code; requires rigorous validation of generated Python strings.",
+      "behavior_test": "Compare the output of get_safe_serializer_code and get_deserializer_code against known golden file templates and run a syntax check (compile) on the returned string in a temporary environment."
+    }
+  ]
+}

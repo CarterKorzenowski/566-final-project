@@ -1,0 +1,22 @@
+{
+  "patterns": [
+    {
+      "pattern": "Template Method",
+      "priority": 1,
+      "applicable": true,
+      "reason": "MultiStepAgent defines the overall skeleton of a step execution flow and task running process in _run_stream, while deferring specific steps like step execution, tool processing, or final answer provision to subclasses or specialized methods.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": [
+            "MultiStepAgent._run_stream"
+          ],
+          "evidence": "def _run_stream(self, task: str, max_steps: int, images: list[\"PIL.Image.Image\"] | None = None): controls the algorithm outline for execution loops."
+        }
+      ],
+      "expected_benefit": "Centralizes core loop workflow and invariants while allowing child agent variations (e.g., CodeAgent vs ToolCallingAgent) to implement specific step behaviors cleanly.",
+      "risks": "Subclass hooks might inadvertently alter expected iteration conditions or state invariants if not carefully constrained.",
+      "behavior_test": "Run an integration test executing a fixed prompt with both CodeAgent and ToolCallingAgent to ensure identical step generation, callback emission, and final output correctness."
+    }
+  ]
+}

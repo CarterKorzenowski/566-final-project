@@ -1,0 +1,42 @@
+{
+  "patterns": [
+    {
+      "pattern": "Strategy",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The system uses polymorphic execution models (Local, Docker, Blaxel, etc.) and tool-calling behaviors which are prime candidates for Strategy pattern to decouple agent logic from execution environments.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": [
+            "CodeAgent.create_python_executor",
+            "MultiStepAgent._setup_tools"
+          ],
+          "evidence": "The class manages various execution environments (PythonExecutor, DockerExecutor, etc.) and tools which could be abstracted behind a unified interface to simplify Agent dispatching."
+        }
+      ],
+      "expected_benefit": "Improved flexibility to add new execution environments and tools without modifying the core MultiStepAgent run loop.",
+      "risks": "Requires careful definition of the base interface to support diverse tool/executor capabilities.",
+      "behavior_test": "Implement a mock tool/executor using the strategy interface and verify it integrates into the agent lifecycle without code changes to the agent class."
+    },
+    {
+      "pattern": "Template Method",
+      "priority": 2,
+      "applicable": true,
+      "reason": "MultiStepAgent defines a skeleton of the agent run process in `_run_stream` where specific substeps are overridden or delegated in subclasses.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": [
+            "MultiStepAgent._run_stream",
+            "MultiStepAgent._generate_planning_step"
+          ],
+          "evidence": "The `_run_stream` method dictates the high-level workflow (planning, stepping, finalizing), allowing subclasses to define specific steps like `_generate_planning_step`."
+        }
+      ],
+      "expected_benefit": "Centralizes workflow control while allowing specialized agents (like CodeAgent vs ToolCallingAgent) to extend steps cleanly.",
+      "risks": "Risk of creating overly complex base classes; requires clear documentation on which methods are intended for overriding.",
+      "behavior_test": "Verify that a custom subclass of MultiStepAgent can successfully override `_generate_planning_step` and maintain the expected output format of the stream."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "patterns": [
+    {
+      "pattern": "Strategy",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The expression evaluation functions share the same signature and are selected dynamically based on the AST node type during tree traversal.",
+      "locations": [
+        {
+          "file": "local_python_executor.py",
+          "symbols": [
+            "evaluate_binop",
+            "evaluate_unaryop"
+          ],
+          "evidence": "Both functions follow the pattern of taking expression, state, static_tools, custom_tools, and authorized_imports to return a result, which is common across all evaluate_* functions."
+        }
+      ],
+      "expected_benefit": "Centralizing the evaluation logic into a common interface would reduce code duplication and simplify the dispatcher logic in evaluate_ast.",
+      "risks": "Refactoring into classes or a registry may increase boilerplate if not handled with a clean registration mechanism; requires careful handling of context passing.",
+      "behavior_test": "Create a unified dispatcher test that verifies all evaluation strategies produce consistent results for nested AST structures."
+    },
+    {
+      "pattern": "Factory Method",
+      "priority": 2,
+      "applicable": true,
+      "reason": "The execution environment uses functions like create_function to encapsulate the complex instantiation process of callable objects within the restricted scope.",
+      "locations": [
+        {
+          "file": "local_python_executor.py",
+          "symbols": [
+            "create_function"
+          ],
+          "evidence": "The function builds and returns a new dynamic function with its own state closure, effectively acting as a factory for executable logic."
+        }
+      ],
+      "expected_benefit": "Decoupling the construction of dynamic execution closures from the main evaluation flow makes it easier to extend with new types of executable objects.",
+      "risks": "Complexity in managing state closures; incorrect scope binding could lead to variable leakage between functions.",
+      "behavior_test": "Verify that functions created by the factory preserve correct local scopes and behave predictably when called with various arguments."
+    }
+  ]
+}

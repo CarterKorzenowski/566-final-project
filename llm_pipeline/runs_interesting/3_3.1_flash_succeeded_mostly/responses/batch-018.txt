@@ -1,0 +1,43 @@
+{
+  "patterns": [
+    {
+      "pattern": "Strategy",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The current `MethodChecker` and `ClassLevelChecker` share logic for AST traversal and state collection; specific visitor methods like `visit_Assign` and generator handling are duplicated or could be delegated to interchangeable validation strategies.",
+      "locations": [
+        {
+          "file": "tool_validation.py",
+          "symbols": [
+            "MethodChecker",
+            "ClassLevelChecker"
+          ],
+          "evidence": "Both classes extend ast.NodeVisitor and replicate logic for identifying assignments and nested structures."
+        }
+      ],
+      "expected_benefit": "Decoupling node visitation logic from the specific validation rules will improve maintainability and extensibility of new check rules.",
+      "risks": "Refactoring into strategies might introduce state synchronization bugs if not careful about the shared context object.",
+      "behavior_test": "Create a suite of small test classes containing various AST patterns (comprehensions, imports) and verify that the refactored visitor produces the same validation errors as the original."
+    },
+    {
+      "pattern": "Template Method",
+      "priority": 2,
+      "applicable": true,
+      "reason": "The `visit_*` methods in `MethodChecker` follow a repetitive skeleton: identify targets, record them in class state, and perform checks. This structure can be abstracted to define the core visitation flow once.",
+      "locations": [
+        {
+          "file": "tool_validation.py",
+          "symbols": [
+            "MethodChecker.visit_ListComp",
+            "MethodChecker.visit_DictComp",
+            "MethodChecker.visit_SetComp"
+          ],
+          "evidence": "All these methods call `_handle_comprehension_generators` followed by `self.generic_visit(node)`, suggesting a common traversal template."
+        }
+      ],
+      "expected_benefit": "Reduces boilerplate code and ensures that all comprehension types consistently track defined variables.",
+      "risks": "Over-generalization might make it difficult to handle minor variations in specific nodes like `ClassDef` vs `FunctionDef`.",
+      "behavior_test": "Check that variables defined within new types of comprehensions are correctly registered by tracking the `assigned_names` state before and after refactoring."
+    }
+  ]
+}

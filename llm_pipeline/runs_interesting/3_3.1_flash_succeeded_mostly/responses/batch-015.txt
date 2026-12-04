@@ -1,0 +1,62 @@
+{
+  "patterns": [
+    {
+      "pattern": "Strategy",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The class hierarchy (RemotePythonExecutor, E2BExecutor, DockerExecutor) defines different implementations for the same interface (run_code_raise_errors), allowing switching between different execution environments.",
+      "locations": [
+        {
+          "file": "remote_executors.py",
+          "symbols": [
+            "RemotePythonExecutor",
+            "E2BExecutor",
+            "DockerExecutor"
+          ],
+          "evidence": "E2BExecutor and DockerExecutor both inherit from RemotePythonExecutor and override run_code_raise_errors."
+        }
+      ],
+      "expected_benefit": "Decouples the core agent logic from the specific environment, enabling easy addition of new executors (e.g., Lambda, local process) without modifying clients.",
+      "risks": "Minimal; the current structure already implements this pattern, but strictly enforcing the interface will improve robustness.",
+      "behavior_test": "Create a unified test suite that passes the same code string to different executor instances and verifies that the returned CodeOutput matches expected results regardless of the executor type."
+    },
+    {
+      "pattern": "Template Method",
+      "priority": 2,
+      "applicable": true,
+      "reason": "RemotePythonExecutor provides high-level methods (send_tools, send_variables) that rely on the abstract method run_code_raise_errors, which is filled by subclasses.",
+      "locations": [
+        {
+          "file": "remote_executors.py",
+          "symbols": [
+            "RemotePythonExecutor.send_tools",
+            "RemotePythonExecutor.send_variables"
+          ],
+          "evidence": "These methods orchestrate a sequence of operations (serialization, code formatting, transmission) delegating the actual execution to the abstract run_code_raise_errors."
+        }
+      ],
+      "expected_benefit": "Ensures consistency in how tools and variables are prepared and transmitted across all remote executors, reducing code duplication in subclasses.",
+      "risks": "Risk of breaking implementation if subclasses rely on side effects specific to the template method steps that change during refactoring.",
+      "behavior_test": "Verify that send_variables results in the same variables existing in the namespace of the remote kernel by running an inspection snippet across different executors."
+    },
+    {
+      "pattern": "Factory Method",
+      "priority": 3,
+      "applicable": true,
+      "reason": "The system could benefit from a centralized factory to instantiate specific executor types based on configuration or input settings, currently handled manually by consumers.",
+      "locations": [
+        {
+          "file": "remote_executors.py",
+          "symbols": [
+            "E2BExecutor",
+            "DockerExecutor"
+          ],
+          "evidence": "The classes require specific setup (e.g., E2B Sandbox creation, Docker image building) during instantiation which could be abstracted."
+        }
+      ],
+      "expected_benefit": "Simplifies object creation and encapsulates complex configuration/prerequisites for specific backends (e.g., checking for optional dependencies like docker or e2b).",
+      "risks": "Adding a new abstraction layer might increase initial setup complexity for developers adding new executor types.",
+      "behavior_test": "Create a factory function that accepts an executor name and configuration and verify it returns an instance of the correct subclass with the initialized environment."
+    }
+  ]
+}

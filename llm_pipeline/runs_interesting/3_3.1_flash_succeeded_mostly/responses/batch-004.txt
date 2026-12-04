@@ -1,0 +1,60 @@
+{
+  "patterns": [
+    {
+      "pattern": "Strategy",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The system uses diverse execution environments (Local, Blaxel, E2B, Modal, Docker) and agent types that encapsulate different tool-calling and code-execution logic.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": [
+            "CodeAgent.create_python_executor"
+          ],
+          "evidence": "The method explicitly chooses between different PythonExecutor subclasses based on executor_type."
+        }
+      ],
+      "expected_benefit": "Decoupling the agent from specific execution backend implementations makes it easier to add new infrastructure providers without modifying agent code.",
+      "risks": "Incorrect mapping of configuration keys or failure to pass required environment credentials during initialization.",
+      "behavior_test": "Verify that injecting a mock PythonExecutor subclass results in the agent utilizing that executor instance instead of creating a default one."
+    },
+    {
+      "pattern": "Factory Method",
+      "priority": 2,
+      "applicable": true,
+      "reason": "Deserialization of agents (from_dict/from_folder) requires creating specific agent instances based on string identifiers.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": [
+            "AGENT_REGISTRY",
+            "CodeAgent.from_dict"
+          ],
+          "evidence": "The AGENT_REGISTRY dictionary maps class names to classes, used in deserialization workflows to instantiate the correct agent type."
+        }
+      ],
+      "expected_benefit": "Centralizing creation logic provides a secure and clean interface for object reconstruction from configuration metadata.",
+      "risks": "Potential for registry mismatch or missing required initialization arguments if the factory interface is not consistently enforced.",
+      "behavior_test": "Ensure that deserializing an agent via AGENT_REGISTRY for a registered class returns an object of the expected type with identical configuration fields."
+    },
+    {
+      "pattern": "Template Method",
+      "priority": 3,
+      "applicable": true,
+      "reason": "Agents follow a rigid step-by-step workflow (initialize, execute, observe, finalize) defined by base classes but implemented differently by subclasses.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": [
+            "MultiStepAgent.step",
+            "CodeAgent._step_stream"
+          ],
+          "evidence": "MultiStepAgent defines the lifecycle of an agent execution, while CodeAgent and ToolCallingAgent implement specific _step_stream variations."
+        }
+      ],
+      "expected_benefit": "Ensures consistent execution flow across different agent types while allowing specialized behavior in individual steps.",
+      "risks": "Overriding key lifecycle methods without calling super() can disrupt state management or logging logic.",
+      "behavior_test": "Monitor step-by-step state logs to confirm that all agents adhere to the base execution flow regardless of their type."
+    }
+  ]
+}

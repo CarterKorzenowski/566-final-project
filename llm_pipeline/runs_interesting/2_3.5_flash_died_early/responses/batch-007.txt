@@ -1,0 +1,23 @@
+{
+  "patterns": [
+    {
+      "pattern": "Template Method",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The functions _process_action_step, _process_planning_step, and _process_final_answer_step follow a very similar algorithmic skeleton of formatting step outputs and footnotes into Gradio ChatMessage objects.",
+      "locations": [
+        {
+          "file": "gradio_ui.py",
+          "symbols": [
+            "_process_action_step",
+            "_process_planning_step"
+          ],
+          "evidence": "Both functions create step number/title headers, format step contents, append step footnote content using get_step_footnote_content, and append separator messages."
+        }
+      ],
+      "expected_benefit": "Centralizes common message formatting and separation logic, reducing code duplication across different step types.",
+      "risks": "Risk of over-generalizing differences in payloads between ActionStep, PlanningStep, and FinalAnswerStep.",
+      "behavior_test": "Test with various step types (ActionStep, PlanningStep, FinalAnswerStep) to ensure the generated Gradio ChatMessage sequence and metadata remain identical."
+    }
+  ]
+}

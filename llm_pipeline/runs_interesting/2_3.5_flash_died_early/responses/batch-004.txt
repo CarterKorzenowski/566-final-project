@@ -1,0 +1,22 @@
+{
+  "patterns": [
+    {
+      "pattern": "Factory Method",
+      "priority": 1,
+      "applicable": true,
+      "reason": "CodeAgent.create_python_executor handles conditional instantiation of various subclasses of PythonExecutor (LocalPythonExecutor, BlaxelExecutor, E2BExecutor, DockerExecutor, ModalExecutor) based on executor_type string configuration.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": [
+            "CodeAgent.create_python_executor"
+          ],
+          "evidence": "if self.executor_type == \"local\": return LocalPythonExecutor(...) else: return remote_executors[self.executor_type](...)"
+        }
+      ],
+      "expected_benefit": "Decouples the concrete executor creation logic from CodeAgent, making it easier to add new executor backends without modifying CodeAgent initialization.",
+      "risks": "Subclassing or overriding improperly if external users rely on specific instantiation parameters passed via executor_kwargs.",
+      "behavior_test": "Test that creating a CodeAgent with executor_type='docker' successfully returns an instance using DockerExecutor with expected parameters."
+    }
+  ]
+}

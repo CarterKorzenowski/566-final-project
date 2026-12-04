@@ -1,0 +1,43 @@
+{
+  "patterns": [
+    {
+      "pattern": "Strategy",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The handle_agent_output_types function uses a manual mapping dictionary _AGENT_TYPE_MAPPING and conditional logic to instantiate various AgentTypes. This can be refactored into a strategy-based approach where each type handles its own conversion logic, removing the dependency on hardcoded conditionals.",
+      "locations": [
+        {
+          "file": "agent_types.py",
+          "symbols": [
+            "handle_agent_output_types",
+            "_AGENT_TYPE_MAPPING"
+          ],
+          "evidence": "handle_agent_output_types uses _AGENT_TYPE_MAPPING to select a class and then manually checks types using isinstance() to determine the appropriate AgentType if the mapping fails."
+        }
+      ],
+      "expected_benefit": "Centralizing conversion logic within the Agent classes themselves simplifies the factory function and makes adding new agent types as simple as adding a new subclass without modifying the central handler.",
+      "risks": "Risk of breaking implicit type conversion behavior if the registration or discovery mechanism for new strategies is not correctly initialized.",
+      "behavior_test": "Create a new dummy AgentType class, register it to the mapping, and verify that handle_agent_output_types correctly delegates to the new class's constructor when given the matching identifier."
+    },
+    {
+      "pattern": "Template Method",
+      "priority": 2,
+      "applicable": true,
+      "reason": "The AgentType subclasses (AgentText, AgentImage, AgentAudio) all implement consistent interface methods like to_raw() and to_string(), but the current structure relies on inheritance from the base class and repeated implementation, which could be enforced more strictly via a template pattern or abstract base class structure.",
+      "locations": [
+        {
+          "file": "agent_types.py",
+          "symbols": [
+            "AgentType",
+            "AgentImage",
+            "AgentAudio"
+          ],
+          "evidence": "Each class implements to_raw and to_string differently, but they share the same functional contract intended to satisfy the AgentType interface."
+        }
+      ],
+      "expected_benefit": "Using an abstract base class with @abstractmethod decorators would ensure that all future AgentTypes correctly implement the required serialization/deserialization methods, catching errors early.",
+      "risks": "Strict enforcement might break existing code if some implementations inadvertently deviate from the base interface or rely on flexible duck-typing currently permitted.",
+      "behavior_test": "Use the abc module to define abstract methods in AgentType and verify that instantiating a subclass that fails to implement to_raw or to_string raises a TypeError at runtime."
+    }
+  ]
+}

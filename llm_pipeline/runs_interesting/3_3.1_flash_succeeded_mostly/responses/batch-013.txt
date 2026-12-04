@@ -1,0 +1,42 @@
+{
+  "patterns": [
+    {
+      "pattern": "Factory Method",
+      "priority": 1,
+      "applicable": true,
+      "reason": "Each model class (InferenceClientModel, OpenAIModel, AmazonBedrockModel) implements its own create_client method to instantiate vendor-specific SDK clients, making this an explicit Factory Method pattern for resource acquisition.",
+      "locations": [
+        {
+          "file": "models.py",
+          "symbols": [
+            "InferenceClientModel.create_client",
+            "OpenAIModel.create_client"
+          ],
+          "evidence": "Both classes override create_client to call different library constructors (InferenceClient vs openai.OpenAI)."
+        }
+      ],
+      "expected_benefit": "Centralizes client lifecycle management and enables lazy initialization across different model provider backends.",
+      "risks": "Low risk; the pattern is already partially implemented and well-contained within class boundaries.",
+      "behavior_test": "Verify that create_client is only invoked when needed (lazy load) and returns the expected SDK client instance type."
+    },
+    {
+      "pattern": "Template Method",
+      "priority": 2,
+      "applicable": true,
+      "reason": "The Model class hierarchy defines core skeleton methods (generate, generate_stream, _prepare_completion_kwargs) that child classes override to provide specific API integration details.",
+      "locations": [
+        {
+          "file": "models.py",
+          "symbols": [
+            "Model._prepare_completion_kwargs",
+            "AmazonBedrockModel._prepare_completion_kwargs"
+          ],
+          "evidence": "AmazonBedrockModel extends the base _prepare_completion_kwargs logic with specific adaptations for Bedrock's API request constraints."
+        }
+      ],
+      "expected_benefit": "Reduces boilerplate by sharing common API logic in the base class while allowing specific customizations in subclasses.",
+      "risks": "Risk of breaking common logic if base method contract is changed without considering specialized requirements in subclasses.",
+      "behavior_test": "Perform an integration test ensuring that a subclass like AmazonBedrockModel correctly triggers super()._prepare_completion_kwargs followed by its custom transformations."
+    }
+  ]
+}

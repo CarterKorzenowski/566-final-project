@@ -1,0 +1,43 @@
+{
+  "patterns": [
+    {
+      "pattern": "Strategy",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The system needs to execute Python code via different mechanisms (Local vs potentially Remote) and the existing code uses an abstract class `PythonExecutor` as an interface for `LocalPythonExecutor`.",
+      "locations": [
+        {
+          "file": "local_python_executor.py",
+          "symbols": [
+            "PythonExecutor",
+            "LocalPythonExecutor"
+          ],
+          "evidence": "PythonExecutor is defined as an ABC with abstract methods send_tools, send_variables, and __call__, which LocalPythonExecutor implements."
+        }
+      ],
+      "expected_benefit": "Decouples the execution environment (local vs remote) from the agent logic, enabling easy swapping of executors.",
+      "risks": "Ensuring the interface remains consistent across diverse execution environments, particularly in how state and side effects (print outputs) are captured.",
+      "behavior_test": "Create a mock executor class implementing the same interface and verify the agent's ability to trigger the mock's methods instead of LocalPythonExecutor's."
+    },
+    {
+      "pattern": "Template Method",
+      "priority": 2,
+      "applicable": true,
+      "reason": "Memory steps follow a common structure for serialization and message conversion, and the base class `MemoryStep` defines an interface `to_messages` that subclasses implement differently based on their data.",
+      "locations": [
+        {
+          "file": "memory.py",
+          "symbols": [
+            "MemoryStep",
+            "ActionStep",
+            "PlanningStep"
+          ],
+          "evidence": "MemoryStep serves as a base dataclass, while ActionStep and PlanningStep provide specialized implementations of the `to_messages` and `dict` methods."
+        }
+      ],
+      "expected_benefit": "Standardizes how agent memory steps are processed into chat messages, reducing code duplication in the logging and replay logic.",
+      "risks": "Subclasses might fail to fulfill the contract, leading to runtime errors if the expected data attributes are missing in specific implementations.",
+      "behavior_test": "Verify that different subclasses of MemoryStep return a valid list of ChatMessage objects when calling to_messages."
+    }
+  ]
+}

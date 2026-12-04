@@ -1,0 +1,42 @@
+{
+  "patterns": [
+    {
+      "pattern": "Strategy",
+      "priority": 1,
+      "applicable": true,
+      "reason": "AgentLogger.log_markdown, log_code, and log_task all perform distinct formatting strategies (Syntax highlighting, Panels, Tables) inside a uniform logging interface. These could be encapsulated into pluggable formatter objects.",
+      "locations": [
+        {
+          "file": "monitoring.py",
+          "symbols": [
+            "AgentLogger.log_markdown",
+            "AgentLogger.log_code"
+          ],
+          "evidence": "Both methods construct specific Rich renderables (Syntax, Panel) before calling self.log, indicating a hardcoded dependency on specific formatting logic within the logger."
+        }
+      ],
+      "expected_benefit": "Separation of concerns allows new log types or output formats (e.g., HTML, JSON-only) to be added without modifying the AgentLogger class.",
+      "risks": "Requires careful management of the registry of formatters and potential breaking changes to the existing call signatures if abstractions are introduced prematurely.",
+      "behavior_test": "Create a new MockFormatter class, register it with the logger, and verify that calling log_custom(data) triggers the expected renderable without affecting existing log_markdown outputs."
+    },
+    {
+      "pattern": "Template Method",
+      "priority": 2,
+      "applicable": true,
+      "reason": "visualize_agent_tree uses a recursive helper structure (build_agent_tree) that defines a rigid flow for traversing agents. This structure could be extracted into a base walker class.",
+      "locations": [
+        {
+          "file": "monitoring.py",
+          "symbols": [
+            "AgentLogger.visualize_agent_tree",
+            "build_agent_tree"
+          ],
+          "evidence": "build_agent_tree acts as a recursive template that calls specific logic for agent nodes and tools, while the high-level traversal remains consistent."
+        }
+      ],
+      "expected_benefit": "Decouples the tree traversal logic from the specific visualization style, making it easier to support different tree representations.",
+      "risks": "Over-engineering; since the visualization is tightly bound to Rich console output, separating the 'template' might add complexity without immediate practical gain.",
+      "behavior_test": "Ensure that refactoring the traversal logic maintains the exact node order and nesting depth in the generated Rich tree output."
+    }
+  ]
+}

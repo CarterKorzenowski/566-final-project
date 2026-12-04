@@ -1,0 +1,23 @@
+{
+  "patterns": [
+    {
+      "pattern": "Strategy",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The WebSearchTool class encapsulates multiple search backends (DuckDuckGo, Bing, Exa) inside conditional logic within its search method, which is a classic indicator that a Strategy pattern can be applied to decouple the search algorithms into separate strategy classes.",
+      "locations": [
+        {
+          "file": "default_tools.py",
+          "symbols": [
+            "WebSearchTool.search",
+            "WebSearchTool.search_duckduckgo"
+          ],
+          "evidence": "The search method uses conditional branching on self.engine to delegate execution to search_duckduckgo, search_bing, or search_exa."
+        }
+      ],
+      "expected_benefit": "Improves maintainability and open-closed principle compliance by allowing new search engines to be added as standalone strategy classes without modifying WebSearchTool.",
+      "risks": "Introducing separate strategy classes could slightly increase initial boilerplate and require careful registration of search backends.",
+      "behavior_test": "Write a unit test for WebSearchTool configured with each supported engine to ensure identical result parsing and exception handling are preserved."
+    }
+  ]
+}

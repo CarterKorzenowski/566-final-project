@@ -1,0 +1,40 @@
+{
+  "patterns": [
+    {
+      "pattern": "Strategy",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The WebSearchTool currently uses a conditional branching structure (if/else on 'engine') in the 'search' method to invoke different search backends. This violates the Open/Closed Principle as adding a new engine requires modifying the 'search' method directly.",
+      "locations": [
+        {
+          "file": "default_tools.py",
+          "symbols": [
+            "WebSearchTool.search"
+          ],
+          "evidence": "if self.engine == 'duckduckgo': return self.search_duckduckgo(query) elif self.engine == 'bing': return self.search_bing(query) elif self.engine == 'exa': return self.search_exa(query)"
+        }
+      ],
+      "expected_benefit": "Decoupling the search execution logic from the orchestrating class allows adding new search providers without modifying existing code, improving extensibility and testing isolation.",
+      "risks": "Refactoring requires ensuring that the state handling for each specific engine (e.g., API keys, rate limits) is correctly encapsulated in the new strategy objects.",
+      "behavior_test": "Verify that all currently supported search engines (duckduckgo, bing, exa) still return correct data structures for a standard query after being migrated to independent strategy implementations."
+    },
+    {
+      "pattern": "Factory Method",
+      "priority": 2,
+      "applicable": true,
+      "reason": "The 'WebSearchTool' creates a 'SimpleResultParser' using a nested factory method '_create_duckduckgo_parser'. This pattern could be promoted to a more formal structure for complex parsers or heterogeneous tool instantiation.",
+      "locations": [
+        {
+          "file": "default_tools.py",
+          "symbols": [
+            "WebSearchTool._create_duckduckgo_parser"
+          ],
+          "evidence": "def _create_duckduckgo_parser(self): ... class SimpleResultParser(HTMLParser): ... return SimpleResultParser()"
+        }
+      ],
+      "expected_benefit": "Centralizing creation logic simplifies the main tool class and enables swapping different parsing strategies (e.g., for different web scrapers) at runtime.",
+      "risks": "Introducing a full Factory class hierarchy might add unnecessary boilerplate if the variety of parsers remains low.",
+      "behavior_test": "Test the parsing of various HTML structures to ensure the parser factory correctly returns a valid instance that extracts expected fields (title, link, description)."
+    }
+  ]
+}

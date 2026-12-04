@@ -1,0 +1,40 @@
+{
+  "patterns": [
+    {
+      "pattern": "Strategy",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The large evaluate_ast function uses a monolithic if/elif block to dispatch AST node types to specific evaluator functions, which violates the Open/Closed Principle.",
+      "locations": [
+        {
+          "file": "local_python_executor.py",
+          "symbols": [
+            "evaluate_ast"
+          ],
+          "evidence": "The evaluate_ast function contains a massive conditional structure checking instance types of expression to route to specific handlers like evaluate_assign, evaluate_call, etc."
+        }
+      ],
+      "expected_benefit": "Decoupling the dispatcher from specific implementations, allowing new AST nodes to be supported by registering new strategy classes or functions without modifying the core dispatcher.",
+      "risks": "Complexity increase in orchestration; potential performance overhead of dictionary lookups for strategies versus direct function calls.",
+      "behavior_test": "Create a suite of unit tests covering every current AST node type; ensure output remains identical after refactoring the dispatcher to use a map of type-to-handler functions."
+    },
+    {
+      "pattern": "Adapter",
+      "priority": 2,
+      "applicable": true,
+      "reason": "The system interfaces with various Python constructs (like builtin functions or arbitrary imports) that need to be wrapped or validated (e.g., get_safe_module) to ensure execution security.",
+      "locations": [
+        {
+          "file": "local_python_executor.py",
+          "symbols": [
+            "get_safe_module"
+          ],
+          "evidence": "The get_safe_module function transforms an arbitrary module into a restricted version by traversing attributes and filtering them, effectively adapting the interface of standard Python modules to a restricted sandbox environment."
+        }
+      ],
+      "expected_benefit": "Consistency in handling different types of input modules/functions, enforcing security boundaries regardless of the original source object's complexity.",
+      "risks": "Incomplete filtering of nested objects during recursion; potential memory leaks or circular references if not handled carefully during copy.",
+      "behavior_test": "Verify that importing an unauthorized or dangerous module/attribute fails while authorized standard modules (e.g., math) return objects that function as expected within the restricted environment."
+    }
+  ]
+}

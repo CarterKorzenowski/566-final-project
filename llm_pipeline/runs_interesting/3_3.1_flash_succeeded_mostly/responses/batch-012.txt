@@ -1,0 +1,77 @@
+{
+  "patterns": [
+    {
+      "pattern": "Template Method",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The Model hierarchy uses _prepare_completion_kwargs and generate/generate_stream methods across various subclasses like TransformersModel and LiteLLMModel to handle specific API requirements while sharing common orchestration.",
+      "locations": [
+        {
+          "file": "models.py",
+          "symbols": [
+            "Model._prepare_completion_kwargs",
+            "TransformersModel.generate"
+          ],
+          "evidence": "TransformersModel calls self._prepare_completion_kwargs followed by specific logic for model generation, defining a clear skeleton for execution."
+        },
+        {
+          "file": "models.py",
+          "symbols": [
+            "Model._prepare_completion_kwargs",
+            "LiteLLMModel.generate"
+          ],
+          "evidence": "LiteLLMModel similarly uses _prepare_completion_kwargs to structure input for its own specific API client call."
+        }
+      ],
+      "expected_benefit": "Centralizing the invocation workflow reduces code duplication and ensures consistent behavior for setup, rate limiting, and parameter transformation.",
+      "risks": "Changing the base method could break subclasses that rely on existing internal state or specific argument ordering.",
+      "behavior_test": "Create a unified test suite that mocks _prepare_completion_kwargs for multiple model types to ensure consistent output structures across all implementations."
+    },
+    {
+      "pattern": "Factory Method",
+      "priority": 2,
+      "applicable": true,
+      "reason": "Subclasses are responsible for instantiating their own specific API clients or local model resources through a consistent 'create_client' interface.",
+      "locations": [
+        {
+          "file": "models.py",
+          "symbols": [
+            "ApiModel.create_client",
+            "LiteLLMRouterModel.create_client"
+          ],
+          "evidence": "ApiModel defines the abstract interface for client creation; LiteLLMRouterModel implements it to instantiate a Router object."
+        },
+        {
+          "file": "models.py",
+          "symbols": [
+            "ApiModel.create_client",
+            "LiteLLMModel.create_client"
+          ],
+          "evidence": "LiteLLMModel implements create_client to return the litellm module as the client."
+        }
+      ],
+      "expected_benefit": "Decouples model classes from specific instantiation logic and simplifies adding new providers.",
+      "risks": "Inconsistent client interfaces (e.g., return types or configuration requirements) across different subclasses.",
+      "behavior_test": "Verify that 'create_client' methods return the expected object type for each model without side effects during instantiation."
+    },
+    {
+      "pattern": "Strategy",
+      "priority": 3,
+      "applicable": true,
+      "reason": "The generation logic for handling stop sequences and structured output varies significantly between models, effectively acting as swappable strategies for completing a message generation request.",
+      "locations": [
+        {
+          "file": "models.py",
+          "symbols": [
+            "MLXModel.generate",
+            "TransformersModel.generate"
+          ],
+          "evidence": "Both classes implement 'generate' with entirely different internal mechanics for handling tokens, streamers, and stop criteria."
+        }
+      ],
+      "expected_benefit": "Separation of concerns between high-level message handling and low-level inference execution.",
+      "risks": "Increasing complexity in the base class if logic is moved to common decorators.",
+      "behavior_test": "Execute identical prompts with different models and verify that outputs respect model-specific parameters like stop sequences or token limits."
+    }
+  ]
+}

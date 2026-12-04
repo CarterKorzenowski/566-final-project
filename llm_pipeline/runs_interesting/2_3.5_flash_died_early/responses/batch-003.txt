@@ -1,0 +1,23 @@
+{
+  "patterns": [
+    {
+      "pattern": "Template Method",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The MultiStepAgent base class defines skeleton step workflows with abstract hooks like initialize_system_prompt and _step_stream that subclasses such as ToolCallingAgent and CodeAgent implement.",
+      "locations": [
+        {
+          "file": "agents.py",
+          "symbols": [
+            "MultiStepAgent.initialize_system_prompt",
+            "MultiStepAgent._step_stream"
+          ],
+          "evidence": "MultiStepAgent declares @abstractmethod for initialize_system_prompt and raises NotImplementedError in _step_stream, which are then overridden in ToolCallingAgent and CodeAgent."
+        }
+      ],
+      "expected_benefit": "Enforces a consistent execution template across different agent types while allowing specialized behavior in subclasses.",
+      "risks": "Subclasses might fail to fulfill contract expectations if method signatures or generator outputs drift from the base class definitions.",
+      "behavior_test": "Write a unit test that executes a step on both ToolCallingAgent and CodeAgent and asserts that they correctly yield the expected sequence of streaming events and tool outputs conforming to the template flow."
+    }
+  ]
+}

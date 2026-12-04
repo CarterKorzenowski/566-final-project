@@ -1,0 +1,22 @@
+{
+  "patterns": [
+    {
+      "pattern": "Factory Method",
+      "priority": 1,
+      "applicable": true,
+      "reason": "The function load_model performs conditional instantiation of different Model classes based on a string parameter model_type, which is a classic indicator for applying a Factory Method or a centralized object creation pattern.",
+      "locations": [
+        {
+          "file": "cli.py",
+          "symbols": [
+            "load_model"
+          ],
+          "evidence": "if model_type == 'OpenAIModel': return OpenAIModel(...) elif model_type == 'LiteLLMModel': return LiteLLMModel(...)"
+        }
+      ],
+      "expected_benefit": "Simplifies the instantiation logic, reduces conditional complexity in load_model, and makes it easy to register and create new model types without modifying core function code.",
+      "risks": "Introducing an overly complex registry framework might be premature if the number of supported models remains small and fixed.",
+      "behavior_test": "Write a unit test calling load_model with each valid model type and verifying that an instance of the corresponding model class is returned with the correct parameters."
+    }
+  ]
+}
