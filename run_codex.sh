@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # All Codex runs of the final phase, with the model pinned to gpt-6-luna, then the report.
-# Usage: bash run_codex.sh <smolagents_repo>      (the repo that setup.sh created, e.g. ~/cis566-final/smolagents)
+# Usage: bash run_codex.sh <smolagents_repo>      (the repo that setup.sh created, e.g. ~/cis566-codex/smolagents)
 #
 # Runs one after another, never in parallel: they share the smolagents repo, its working tree and the gate.
 # A run that already has runs/<name>/summary.md is skipped, so the script can be restarted after an interruption.

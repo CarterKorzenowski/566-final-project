@@ -57,30 +57,99 @@ model explicitly.
 
 ## Requirements
 
-- macOS or Linux, git, Python 3.10–3.12, about 3 GB of disk.
-- The Codex CLI (we used v0.174.0, installed with `brew install --cask codex`), logged in once with `codex login`
-  (a ChatGPT account; no API key needed).
+- **OS**: macOS or Linux. On Windows, use WSL (Ubuntu): the scripts are bash scripts.
+- **Tools**: git and bash.
+- **Python**: 3.10, 3.11 or 3.12. Newer versions such as 3.13 or 3.14 may fail to install some dependencies. Check
+  with `python3.12 --version`; if needed, install one (for example `brew install python@3.12` or
+  `sudo apt install python3.12-venv`).
+- **Disk**: about 2 GB. The Python environment is 1.4 GB.
+- **Network**: access to PyPI during setup, and to OpenAI while the pipeline runs.
+- **Codex CLI**: we used v0.174.0.
+  - Install it with `brew install --cask codex` or `npm install -g @openai/codex`.
+  - Log in once with `codex login`, using a ChatGPT account whose plan includes the model `gpt-6-luna`. No API key
+    is needed.
+  - Check it works:
+
+    ```bash
+    codex exec --skip-git-repo-check --sandbox read-only -m gpt-6-luna "Reply with OK"
+    ```
+
+    It must answer `OK`.
+- **Not needed**: Ollama or Docker. Tests that need Docker, the Hugging Face Hub or the internet are compared with
+  the same tests on the starting version, so failing them the same way is fine.
 
 ## Setup (once)
 
+Run these commands from inside this folder. The work folder you give `setup.sh` can be anywhere, but it must be a
+**new** folder: if it already contains a `smolagents` checkout, `setup.sh` resets that checkout's branches to the
+versions in the bundle.
+
 ```bash
-bash setup.sh ~/cis566-final      # restores smolagents (branches baseline, hand, ...) and builds its .venv
+bash setup.sh ~/cis566-codex              # or: bash setup.sh ~/cis566-codex python3.12
 ```
+
+This takes about 1 minute. It:
+
+- clones `codebase/smolagents-final.bundle` into `~/cis566-codex/smolagents`, with the branches `baseline`
+  (smolagents v1.26.0) and `hand` (the team's Factory, Chain of Responsibility, Command-style and Strategy
+  refactorings);
+- creates the Python environment `~/cis566-codex/smolagents/.venv`.
 
 ## Running
 
-All Codex runs, in sequence, then the report (about 2 hours in total, 12–14 minutes per run):
+All 10 Codex runs, in sequence, then the report:
 
 ```bash
-bash run_codex.sh ~/cis566-final/smolagents
+bash run_codex.sh ~/cis566-codex/smolagents
 ```
 
-A single run:
+What to expect:
+
+- **Time**: about 2 to 2.5 hours in total.
+  - The first run on each starting version computes the reference checks once (about 5 minutes).
+  - After that, a run takes 12–14 minutes; the gate takes most of the time, not the model.
+- **Codex usage**: about 100 calls. Our runs used about 1.5 million input tokens and 120,000 output tokens in total.
+- **Order**: the runs depend on each other in the order of the script.
+  - The reversed and repeat runs reuse `runs/codex-baseline/stage1/plan.json` and `runs/codex-hand/stage1/plan.json`.
+  - `codex-baseline-round2` starts from the branch `run/codex-baseline` that the first run creates.
+  - `codex-on-qwen7b-plan` and `codex-hand-runfix` read their checklists from `plans/`.
+  - Run the whole script, or the runs in the same order.
+- **Restarting**: if it stops (for example at a Codex usage limit), run the same command again. Finished runs are
+  skipped. A `WARNING ... llm_error.txt` line means Codex itself failed in that run: delete `runs/<name>` and run the
+  script again.
+- **Results**: they will not be identical to ours, because the model's answers vary. The overall picture (most
+  targets kept, every final version behavior-preserving) should be similar. Our results are in `results/`.
+
+Watch the progress from a second terminal:
 
 ```bash
-PY=~/cis566-final/smolagents/.venv/bin/python
-$PY run_pipeline.py --repo ~/cis566-final/smolagents --start baseline --model codex:gpt-6-luna --name codex-baseline
+~/cis566-codex/smolagents/.venv/bin/python progress.py
+```
+
+A quick check that everything works (one Codex call, about 6 minutes including the reference checks):
+
+```bash
+PY=~/cis566-codex/smolagents/.venv/bin/python
+$PY run_pipeline.py --repo ~/cis566-codex/smolagents --start baseline --model codex:gpt-6-luna --name smoke --stage1-only
+```
+
+A single full run, then the report:
+
+```bash
+$PY run_pipeline.py --repo ~/cis566-codex/smolagents --start baseline --model codex:gpt-6-luna --name codex-baseline
 $PY report.py
+```
+
+## Looking at our refactored code
+
+`results/codex-runs.bundle` holds the code Codex produced in our 10 runs: one branch `run/<name>` per run, and one tag
+`<name>-stepNN` per kept step. To browse it:
+
+```bash
+git clone results/codex-runs.bundle codex-runs && cd codex-runs   # "remote HEAD ... unable to checkout" is expected
+git branch -a
+git log --oneline origin/run/codex-baseline     # one commit per kept step
+git diff codex-baseline-step01~1 codex-baseline-step01
 ```
 
 Useful options:
@@ -112,7 +181,7 @@ pipeline/
   patterns.py        the four patterns, their ranking and prompt guides
   common.py, edits.py
 tools/               behavior harness, characterization recording, structural metrics, targeted tests
-codebase/            smolagents-final.bundle: the baseline and hand-refactored code (used by setup.sh)
+codebase/            smolagents-final.bundle: baseline (v1.26.0) and hand (team refactorings incl. Strategy), used by setup.sh
 plans/               checklists reused by run_codex.sh (Qwen 7B's checklist; MultiStepAgent.run only)
-results/             report and per-run results of the Codex runs
+results/             report and per-run results of the Codex runs; codex-runs.bundle = Codex's refactored code
 ```
