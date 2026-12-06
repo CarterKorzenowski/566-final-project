@@ -5,8 +5,18 @@
 #   [python]    a Python 3.10-3.12 interpreter (default: python3.11 or python3.12 on PATH)
 # Needs git, network access to PyPI, and about 3 GB of disk. Ollama is set up separately (see README).
 set -eu
-HERE=$(cd "$(dirname "$0")" && pwd)
-WORK=$(mkdir -p "$1" && cd "$1" && pwd)
+HERE=$(cd "$(dirname "$0")" && pwd -P)
+PROJECT_ROOT=$(git -C "$HERE" rev-parse --show-toplevel)
+PROJECT_ROOT=$(cd "$PROJECT_ROOT" && pwd -P)
+mkdir -p "$1"
+WORK=$(cd "$1" && pwd -P)
+case "$WORK/" in
+  "$PROJECT_ROOT/"*)
+    echo "Error: work_dir must be outside this Git repository ($PROJECT_ROOT)." >&2
+    echo "Choose a separate directory, e.g. ~/cis566-codex." >&2
+    exit 1
+    ;;
+esac
 PY=${2:-$(command -v python3.11 || command -v python3.12 || command -v python3)}
 BUNDLE=$HERE/codebase/smolagents-final.bundle
 

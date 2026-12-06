@@ -80,9 +80,9 @@ model explicitly.
 
 ## Setup (once)
 
-Run these commands from inside this folder. The work folder you give `setup.sh` can be anywhere, but it must be a
-**new** folder: if it already contains a `smolagents` checkout, `setup.sh` resets that checkout's branches to the
-versions in the bundle.
+Run these commands from inside this folder. The work folder you give `setup.sh` must be outside this Git repository
+and should be a **new** folder: if it already contains a `smolagents` checkout, `setup.sh` resets that checkout's
+branches to the versions in the bundle.
 
 ```bash
 bash setup.sh ~/cis566-codex              # or: bash setup.sh ~/cis566-codex python3.12
