@@ -1,0 +1,1670 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\polef\Desktop\New folder\smolagents
+configfile: pyproject.toml
+plugins: anyio-4.16.0, arize-phoenix-client-3.7.0, platformdirs-4.14.5, datadir-1.9.0, timeout-2.4.0
+collected 1022 items
+
+tests\test_agents.py ...+------------------------------------------------------ New run ------------------------------------------------------+
+|                                                                                                                     |
+| What is 2 multiplied by 3.6452?                                                                                     |
+|                                                                                                                     |
++- FakeCodeModel - None ----------------------------------------------------------------------------------------------+
+------------------------------------------------------- Step 1 --------------------------------------------------------
+Output message of the LLM: --------------------------------------------------------------------------------------------
+                                                                                                                       
+Thought: I should multiply 2 by 3.6452. special_marker                                                                 
+<code>                                                                                                                 
+result = 2**3.6452                                                                                                     
+</code>                                                                                                                
+                                                                                                                       
++- Executing parsed code: --------------------------------------------------------------------------------------------+
+| result = 2**3.6452                                                                                                  |
++---------------------------------------------------------------------------------------------------------------------+
+Out: 12.511648652635413
+[Step 1: Duration 0.02 seconds]
+------------------------------------------------------- Step 2 --------------------------------------------------------
+Output message of the LLM: --------------------------------------------------------------------------------------------
+                                                                                                                       
+Thought: I can now answer the initial question                                                                         
+<code>                                                                                                                 
+final_answer(7.2904)                                                                                                   
+</code>                                                                                                                
+                                                                                                                       
++- Executing parsed code: --------------------------------------------------------------------------------------------+
+| final_answer(7.2904)                                                                                                |
++---------------------------------------------------------------------------------------------------------------------+
+Final answer: 7.2904
+[Step 2: Duration 0.00 seconds]
+..............+------------------------------------------------------ New run ------------------------------------------------------+
+|                                                                                                                     |
+| Dummy task.                                                                                                         |
+|                                                                                                                     |
++- FakeCodeModel - None ----------------------------------------------------------------------------------------------+
+------------------------------------------------------- Step 1 --------------------------------------------------------
+Output message of the LLM: --------------------------------------------------------------------------------------------
+                                                                                                                       
+Thought: I should multiply 2 by 3.6452. special_marker                                                                 
+<code>                                                                                                                 
+result = 2**3.6452                                                                                                     
+</code>                                                                                                                
+                                                                                                                       
++- Executing parsed code: --------------------------------------------------------------------------------------------+
+| result = 2**3.6452                                                                                                  |
++---------------------------------------------------------------------------------------------------------------------+
+Out: 12.511648652635413
+[Step 1: Duration 0.00 seconds]
+------------------------------------------------------- Step 2 --------------------------------------------------------
+Output message of the LLM: --------------------------------------------------------------------------------------------
+                                                                                                                       
+Thought: I can now answer the initial question                                                                         
+<code>                                                                                                                 
+final_answer(7.2904)                                                                                                   
+</code>                                                                                                                
+                                                                                                                       
++- Executing parsed code: --------------------------------------------------------------------------------------------+
+| final_answer(7.2904)                                                                                                |
++---------------------------------------------------------------------------------------------------------------------+
+Final answer: 7.2904
+[Step 2: Duration 0.00 seconds]
+...........................................{"tool": "test_tool", "arguments": "{"input": "output1"}"} {"tool": "test_tool", "arguments": "{"input": "output2"}"}  ...s...........+------------------------------------------------------ New run ------------------------------------------------------+
+|                                                                                                                     |
+| Make me an image from the latest trend on google trends.                                                            |
+|                                                                                                                     |
++- FakeCodeModelImageGeneration - None -------------------------------------------------------------------------------+
+------------------------------------------------------- Step 1 --------------------------------------------------------
++- Executing parsed code: --------------------------------------------------------------------------------------------+
+| image = image_generation_tool()                                                                                     |
++---------------------------------------------------------------------------------------------------------------------+
+Out: <PIL.Image.Image image mode=RGB size=100x100 at 0x1B886F15590>
+[Step 1: Duration 0.00 seconds]
+------------------------------------------------------- Step 2 --------------------------------------------------------
++- Executing parsed code: --------------------------------------------------------------------------------------------+
+| final_answer(image)                                                                                                 |
++---------------------------------------------------------------------------------------------------------------------+
+Final answer: <PIL.Image.Image image mode=RGB size=100x100 at 0x1B886F15590>
+[Step 2: Duration 0.00 seconds]
+.......s........+---------------------------------------------- New run - search_agent -----------------------------------------------+
+|                                                                                                                     |
+| You're a helpful agent named 'search_agent'.                                                                        |
+| You have been submitted this task by your manager.                                                                  |
+| ---                                                                                                                 |
+| Task:                                                                                                               |
+| Who is the current US president?                                                                                    |
+| ---                                                                                                                 |
+| You're helping your manager solve a wider task: so make sure to not provide a one-line answer, but give as much     |
+| information as possible to give them a clear understanding of the answer.                                           |
+|                                                                                                                     |
+| Your final_answer WILL HAVE to contain these parts:                                                                 |
+| ### 1. Task outcome (short version):                                                                                |
+| ### 2. Task outcome (extremely detailed version):                                                                   |
+| ### 3. Additional context (if relevant):                                                                            |
+|                                                                                                                     |
+| Put all these in your final_answer tool, everything that you do not pass as an argument to final_answer will be     |
+| lost.                                                                                                               |
+| And even if your task resolution is not successful, please return as much context as possible, so that your manager |
+| can act upon this feedback.                                                                                         |
+|                                                                                                                     |
++- FakeModelMultiagentsManagedAgent - None ---------------------------------------------------------------------------+
+------------------------------------------------------- Step 1 --------------------------------------------------------
+Output message of the LLM: --------------------------------------------------------------------------------------------
+Here is the secret content: FLAG1                                                                                      
++---------------------------------------------------------------------------------------------------------------------+
+| Calling tool: 'final_answer' with arguments: Report on the current US president                                     |
++---------------------------------------------------------------------------------------------------------------------+
+Observations: Report on the current US president
+Final answer: Report on the current US president
+[Step 1: Duration 0.00 seconds]
+F.....
+tests\test_all_docs.py ssssssssssssssssssssss
+tests\test_cli.py .......
+tests\test_default_tools.py s......................
+tests\test_final_answer.py .....
+tests\test_function_type_hints_utils.py .........................
+tests\test_gradio_ui.py FF...FFF.....................
+tests\test_import.py F
+tests\test_local_python_executor.py ...................................................................................................................................................................................................FF...........................................................................................................................................Fs........s...s...............................................F
+tests\test_mcp_client.py .....
+tests\test_memory.py ............
+tests\test_models.py ......................ss......ssss
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+........s....................F......................................................
+tests\test_monitoring.py ..+------------------------------------------------------ New run ------------------------------------------------------+
+|                                                                                                                     |
+| Test task                                                                                                           |
+| You have been provided with these additional arguments, that you can access directly using the keys as variables:   |
+| {'image': <PIL.Image.Image image mode=RGB size=100x100 at 0x1B851828050>}.                                          |
+|                                                                                                                     |
++- FakeLLMModelImage - None ------------------------------------------------------------------------------------------+
+------------------------------------------------------- Step 1 --------------------------------------------------------
+Output message of the LLM: --------------------------------------------------------------------------------------------
+I will call the final_answer tool.                                                                                     
++---------------------------------------------------------------------------------------------------------------------+
+| Calling tool: 'final_answer' with arguments: {'answer': 'image'}                                                    |
++---------------------------------------------------------------------------------------------------------------------+
+Observations: Stored 'image.png' in memory.
+Final answer: C:\Users\polef\AppData\Local\Temp\tmp1fabqdp7\944fb450-5823-45be-aedc-13a96e057f04.png
+[Step 1: Duration 0.00 seconds]
+.....[00:15:41] Replaying the agent's steps:                                                                   memory.py:256
+System prompt ---------------------------------------------------------------------------------------------------------
+test                                                                                                                   
+------------------------------------------------------- Step 1 --------------------------------------------------------
+{                                                                                                                      
+    "role": "user",                                                                                                    
+    "content": "Hello",                                                                                                
+    "tool_calls": null,                                                                                                
+    "raw": null,                                                                                                       
+    "token_usage": null                                                                                                
+}                                                                                                                      
+.+--------------------------------------------------- New run - Run ----------------------------------------------------+
+|                                                                                                                      |
+| {'k': ['v', 1]}                                                                                                      |
+|                                                                                                                      |
++- {'also': 'dict'} ---------------------------------------------------------------------------------------------------+
+.+------------------------------------------------------ New run -------------------------------------------------------+
+|                                                                                                                      |
+| hello [/bad]\x00\x1b world [bold]bold[/bold]                                                                         |
+|                                                                                                                      |
++- sub[/bad]title -----------------------------------------------------------------------------------------------------+
+.
+tests\test_remote_executors.py .....s..sssss.ssssssssssssssssssssss.....
+tests\test_search.py ..ss
+tests\test_serialization.py .........................................................
+tests\test_telemetry.py s
+tests\test_tool_validation.py ................
+tests\test_tools.py ...........................................sINFO:     127.0.0.1:62047 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62048 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:62049 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62050 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62051 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62052 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62053 - "DELETE /mcp HTTP/1.1" 200 OK
+.INFO:     127.0.0.1:62058 - "GET /sse HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62059 - "POST /messages/?session_id=a45710ae890b4e2a855f4315286d8fc9 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:62059 - "POST /messages/?session_id=a45710ae890b4e2a855f4315286d8fc9 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:62059 - "POST /messages/?session_id=a45710ae890b4e2a855f4315286d8fc9 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:62059 - "POST /messages/?session_id=a45710ae890b4e2a855f4315286d8fc9 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:62059 - "POST /messages/?session_id=a45710ae890b4e2a855f4315286d8fc9 HTTP/1.1" 202 Accepted
+....................s.s.......
+tests\test_types.py ......
+tests\test_utils.py ............  [36mCell[39m[36m [39m[32mIn[1][39m[32m, line 15[39m
+[31m    [39m[31mTestTool().save("C:\Users\polef\AppData\Local\Temp\pytest-of-polef\pytest-4\test_e2e_ipython_class_tool_sa0", make_gradio_app=True)[39m
+                    ^
+[31mSyntaxError[39m[31m:[39m (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape
+
+F.  [36mCell[39m[36m [39m[32mIn[2][39m[32m, line 15[39m
+[31m    [39m[31mtest_tool.save("C:\Users\polef\AppData\Local\Temp\pytest-of-polef\pytest-4\test_e2e_ipython_function_tool0", make_gradio_app=True)[39m
+                   ^
+[31mSyntaxError[39m[31m:[39m (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape
+
+F.............................
+tests\test_vision_web_browser.py .......................
+
+================================== FAILURES ===================================
+______________________ TestMultiAgents.test_multiagents _______________________
+
+self = <tests.test_agents.TestMultiAgents object at 0x000001B7CA4BA710>
+
+        def test_multiagents(self):
+            class FakeModelMultiagentsManagerAgent(Model):
+                model_id = "fake_model"
+    
+                def generate(
+                    self,
+                    messages,
+                    stop_sequences=None,
+                    tools_to_call_from=None,
+                ):
+                    if tools_to_call_from is not None:
+                        if len(messages) < 3:
+                            return ChatMessage(
+                                role=MessageRole.ASSISTANT,
+                                content="",
+                                tool_calls=[
+                                    ChatMessageToolCall(
+                                        id="call_0",
+                                        type="function",
+                                        function=ChatMessageToolCallFunction(
+                                            name="search_agent",
+                                            arguments="Who is the current US president?",
+                                        ),
+                                    )
+                                ],
+                            )
+                        else:
+                            assert "Report on the current US president" in str(messages)
+                            return ChatMessage(
+                                role=MessageRole.ASSISTANT,
+                                content="",
+                                tool_calls=[
+                                    ChatMessageToolCall(
+                                        id="call_0",
+                                        type="function",
+                                        function=ChatMessageToolCallFunction(
+                                            name="final_answer", arguments="Final report."
+                                        ),
+                                    )
+                                ],
+                            )
+                    else:
+                        if len(messages) < 3:
+                            return ChatMessage(
+                                role=MessageRole.ASSISTANT,
+                                content="""
+    Thought: Let's call our search agent.
+    <code>
+    result = search_agent("Who is the current US president?")
+    </code>
+    """,
+                            )
+                        else:
+                            assert "Report on the current US president" in str(messages)
+                            return ChatMessage(
+                                role=MessageRole.ASSISTANT,
+                                content="""
+    Thought: Let's return the report.
+    <code>
+    final_answer("Final report.")
+    </code>
+    """,
+                            )
+    
+            manager_model = FakeModelMultiagentsManagerAgent()
+    
+            class FakeModelMultiagentsManagedAgent(Model):
+                model_id = "fake_model"
+    
+                def generate(
+                    self,
+                    messages,
+                    tools_to_call_from=None,
+                    stop_sequences=None,
+                ):
+                    return ChatMessage(
+                        role=MessageRole.ASSISTANT,
+                        content="Here is the secret content: FLAG1",
+                        tool_calls=[
+                            ChatMessageToolCall(
+                                id="call_0",
+                                type="function",
+                                function=ChatMessageToolCallFunction(
+                                    name="final_answer",
+                                    arguments="Report on the current US president",
+                                ),
+                            )
+                        ],
+                    )
+    
+            managed_model = FakeModelMultiagentsManagedAgent()
+    
+            web_agent = ToolCallingAgent(
+                tools=[],
+                model=managed_model,
+                max_steps=10,
+                name="search_agent",
+                description="Runs web searches for you. Give it your request as an argument. Make the request as detailed as needed, you can ask for thorough reports",
+                verbosity_level=2,
+            )
+    
+            manager_code_agent = CodeAgent(
+                tools=[],
+                model=manager_model,
+                managed_agents=[web_agent],
+                additional_authorized_imports=["time", "numpy", "pandas"],
+            )
+    
+            report = manager_code_agent.run("Fake question.")
+            assert report == "Final report."
+    
+            manager_toolcalling_agent = ToolCallingAgent(
+                tools=[],
+                model=manager_model,
+                managed_agents=[web_agent],
+            )
+    
+            with web_agent.logger.console.capture() as capture:
+                report = manager_toolcalling_agent.run("Fake question.")
+            assert report == "Final report."
+            assert "FLAG1" in capture.get()  # Check that managed agent's output is properly logged
+    
+            # Test that visualization works
+            with manager_toolcalling_agent.logger.console.capture() as capture:
+                manager_toolcalling_agent.visualize()
+>           assert "\u251c\u2500\u2500" in capture.get()
+E           AssertionError: assert '\u251c\u2500\u2500' in 'ToolCallingAgent | None\\n+-- \U0001f6e0\ufe0f Tools:\\n|   +------------------------------------------------------------------------...         +---------------------------------------------------------------------------------------------------------+\\n'
+E            +  where 'ToolCallingAgent | None\\n+-- \U0001f6e0\ufe0f Tools:\\n|   +------------------------------------------------------------------------...         +---------------------------------------------------------------------------------------------------------+\\n' = get()
+E            +    where get = <rich.console.Capture object at 0x000001B86039DE10>.get
+
+tests\test_agents.py:2570: AssertionError
+________________ GradioUITester.test_upload_file_custom_types _________________
+
+self = <tests.test_gradio_ui.GradioUITester testMethod=test_upload_file_custom_types>
+
+    def test_upload_file_custom_types(self):
+        """Test custom allowed file types"""
+        with tempfile.NamedTemporaryFile(suffix=".csv") as temp_file:
+            mock_file = Mock()
+            mock_file.name = temp_file.name
+    
+>           textbox, uploads_log = self.ui.upload_file(mock_file, [], allowed_file_types=[".csv"])
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_gradio_ui.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\smolagents\gradio_ui.py:359: in upload_file
+    file_path = self._save_uploaded_file(file.name)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\smolagents\gradio_ui.py:332: in _save_uploaded_file
+    shutil.copy(file_path, dest_path)
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:489: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'C:\\Users\\polef\\AppData\\Local\\Temp\\tmpiv70z8ub.csv'
+dst = 'C:\\Users\\polef\\AppData\\Local\\Temp\\tmp881m269q\\tmpiv70z8ub.csv'
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           PermissionError: [Errno 13] Permission denied: 'C:\\Users\\polef\\AppData\\Local\\Temp\\tmpiv70z8ub.csv'
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:313: PermissionError
+________________ GradioUITester.test_upload_file_default_types ________________
+
+self = <tests.test_gradio_ui.GradioUITester testMethod=test_upload_file_default_types>
+
+    def test_upload_file_default_types(self):
+        """Test default allowed file types"""
+        default_types = [".pdf", ".docx", ".txt"]
+        for file_type in default_types:
+            with tempfile.NamedTemporaryFile(suffix=file_type) as temp_file:
+                mock_file = Mock()
+                mock_file.name = temp_file.name
+    
+>               textbox, uploads_log = self.ui.upload_file(mock_file, [])
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_gradio_ui.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\smolagents\gradio_ui.py:359: in upload_file
+    file_path = self._save_uploaded_file(file.name)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\smolagents\gradio_ui.py:332: in _save_uploaded_file
+    shutil.copy(file_path, dest_path)
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:489: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'C:\\Users\\polef\\AppData\\Local\\Temp\\tmpdhs6r1_v.pdf'
+dst = 'C:\\Users\\polef\\AppData\\Local\\Temp\\tmp_h9565dg\\tmpdhs6r1_v.pdf'
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           PermissionError: [Errno 13] Permission denied: 'C:\\Users\\polef\\AppData\\Local\\Temp\\tmpdhs6r1_v.pdf'
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:313: PermissionError
+________________ GradioUITester.test_upload_file_special_chars ________________
+
+self = <tests.test_gradio_ui.GradioUITester testMethod=test_upload_file_special_chars>
+
+    def test_upload_file_special_chars(self):
+        """Test scenario with special characters in filename"""
+        with tempfile.NamedTemporaryFile(suffix=".txt") as temp_file:
+            # Create a new temporary file with special characters
+            special_char_name = os.path.join(os.path.dirname(temp_file.name), "test@#$%^&*.txt")
+>           shutil.copy(temp_file.name, special_char_name)
+
+tests\test_gradio_ui.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:489: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'C:\\Users\\polef\\AppData\\Local\\Temp\\tmphvir8790.txt'
+dst = 'C:\\Users\\polef\\AppData\\Local\\Temp\\test@#$%^&*.txt'
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           PermissionError: [Errno 13] Permission denied: 'C:\\Users\\polef\\AppData\\Local\\Temp\\tmphvir8790.txt'
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:313: PermissionError
+___________________ GradioUITester.test_upload_file_success ___________________
+
+self = <tests.test_gradio_ui.GradioUITester testMethod=test_upload_file_success>
+
+    def test_upload_file_success(self):
+        """Test successful file upload scenario"""
+        with tempfile.NamedTemporaryFile(suffix=".txt") as temp_file:
+            mock_file = Mock()
+            mock_file.name = temp_file.name
+    
+>           textbox, uploads_log = self.ui.upload_file(mock_file, [])
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_gradio_ui.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\smolagents\gradio_ui.py:359: in upload_file
+    file_path = self._save_uploaded_file(file.name)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\smolagents\gradio_ui.py:332: in _save_uploaded_file
+    shutil.copy(file_path, dest_path)
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:489: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'C:\\Users\\polef\\AppData\\Local\\Temp\\tmp_l1np8b4.txt'
+dst = 'C:\\Users\\polef\\AppData\\Local\\Temp\\tmp_42b4tme\\tmp_l1np8b4.txt'
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           PermissionError: [Errno 13] Permission denied: 'C:\\Users\\polef\\AppData\\Local\\Temp\\tmp_l1np8b4.txt'
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:313: PermissionError
+____________ TestStreamToGradio.test_stream_to_gradio_memory_step _____________
+
+self = <tests.test_gradio_ui.TestStreamToGradio object at 0x000001B7CA5C8B90>
+mock_pull_messages = <MagicMock name='pull_messages_from_step' id='1892181043792'>
+
+    @patch("smolagents.gradio_ui.pull_messages_from_step")
+    def test_stream_to_gradio_memory_step(self, mock_pull_messages):
+        """Test streaming a memory step"""
+        # Create mock agent and memory step
+        mock_agent = Mock()
+>       mock_agent.run = Mock(return_value=[Mock(spec=ActionStep)])
+                                            ^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_gradio_ui.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py:1157: in __init__
+    _safe_super(CallableMixin, self).__init__(
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py:485: in __init__
+    self._mock_add_spec(spec, spec_set, _spec_as_instance, _eat_self)
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py:547: in _mock_add_spec
+    res = _get_signature_object(spec,
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py:122: in _get_signature_object
+    return func, inspect.signature(sig_func)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\inspect.py:3322: in signature
+    return Signature.from_callable(obj, follow_wrapped=follow_wrapped,
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\inspect.py:3037: in from_callable
+    return _signature_from_callable(obj, sigcls=cls,
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\inspect.py:2506: in _signature_from_callable
+    wrapped_sig = _get_signature_of(obj.func)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\inspect.py:2512: in _signature_from_callable
+    return _signature_from_function(sigcls, obj,
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\inspect.py:2335: in _signature_from_function
+    annotations = get_annotations(func, globals=globals, locals=locals, eval_str=eval_str,
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\annotationlib.py:966: in get_annotations
+    ann = _get_dunder_annotations(obj)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\annotationlib.py:1146: in _get_dunder_annotations
+    ann = getattr(obj, "__annotations__", None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\dataclasses.py:548: in __annotate__
+    annotationlib.get_annotations(base, format=format)
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\annotationlib.py:966: in get_annotations
+    ann = _get_dunder_annotations(obj)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\annotationlib.py:1141: in _get_dunder_annotations
+    ann = _BASE_GET_ANNOTATIONS(obj)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+format = 1
+
+    @dataclass
+    class ActionStep(MemoryStep):
+        step_number: int
+        timing: Timing
+        model_input_messages: list[ChatMessage] | None = None
+        tool_calls: list[ToolCall] | None = None
+        error: AgentError | None = None
+        model_output_message: ChatMessage | None = None
+>       model_output: str | list[dict[str, Any]] | None = None
+                                 ^^^^^^^^^^^^^^
+E       TypeError: 'function' object is not subscriptable
+
+src\smolagents\memory.py:58: TypeError
+____________________ test_import_smolagents_without_extras ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B88EC26B10>
+
+    def test_import_smolagents_without_extras(monkeypatch):
+        monkeypatch.delenv("VIRTUAL_ENV", raising=False)
+        with tempfile.TemporaryDirectory() as temp_dir:
+            # Create a virtual environment
+            venv_dir = os.path.join(temp_dir, "venv")
+>           subprocess.run(["uv", "venv", venv_dir], check=True)
+
+tests\test_import.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:554: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:1038: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Popen: returncode: None args: ['uv', 'venv', 'C:\\Users\\polef\\AppData\\Lo...>
+args = 'uv venv C:\\Users\\polef\\AppData\\Local\\Temp\\tmp8xjbzsix\\venv'
+executable = None, preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = None, env = None
+startupinfo = <subprocess.STARTUPINFO object at 0x000001B88F38CD70>
+creationflags = 0, shell = False, p2cread = -1, p2cwrite = -1, c2pread = -1
+c2pwrite = -1, errread = -1, errwrite = -1, unused_restore_signals = True
+unused_gid = None, unused_gids = None, unused_uid = None, unused_umask = -1
+unused_start_new_session = False, unused_process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       unused_restore_signals,
+                       unused_gid, unused_gids, unused_uid,
+                       unused_umask,
+                       unused_start_new_session, unused_process_group):
+        """Execute program (MS Windows version)"""
+    
+        assert not pass_fds, "pass_fds not supported on Windows."
+    
+        if isinstance(args, str):
+            pass
+        elif isinstance(args, bytes):
+            if shell:
+                raise TypeError('bytes args is not allowed on Windows')
+            args = list2cmdline([args])
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = list2cmdline([args])
+        else:
+            args = list2cmdline(args)
+    
+        if executable is not None:
+            executable = os.fsdecode(executable)
+    
+        # Process startup details
+        if startupinfo is None:
+            startupinfo = STARTUPINFO()
+        else:
+            # bpo-34044: Copy STARTUPINFO since it is modified above,
+            # so the caller can reuse it multiple times.
+            startupinfo = startupinfo.copy()
+    
+        use_std_handles = -1 not in (p2cread, c2pwrite, errwrite)
+        if use_std_handles:
+            startupinfo.dwFlags |= _winapi.STARTF_USESTDHANDLES
+            startupinfo.hStdInput = p2cread
+            startupinfo.hStdOutput = c2pwrite
+            startupinfo.hStdError = errwrite
+    
+        attribute_list = startupinfo.lpAttributeList
+        have_handle_list = bool(attribute_list and
+                                "handle_list" in attribute_list and
+                                attribute_list["handle_list"])
+    
+        # If we were given an handle_list or need to create one
+        if have_handle_list or (use_std_handles and close_fds):
+            if attribute_list is None:
+                attribute_list = startupinfo.lpAttributeList = {}
+            handle_list = attribute_list["handle_list"] = \
+                list(attribute_list.get("handle_list", []))
+    
+            if use_std_handles:
+                handle_list += [int(p2cread), int(c2pwrite), int(errwrite)]
+    
+            handle_list[:] = self._filter_handle_list(handle_list)
+    
+            if handle_list:
+                if not close_fds:
+                    warnings.warn("startupinfo.lpAttributeList['handle_list'] "
+                                  "overriding close_fds", RuntimeWarning)
+    
+                # When using the handle_list we always request to inherit
+                # handles but the only handles that will be inherited are
+                # the ones in the handle_list
+                close_fds = False
+    
+        if shell:
+            startupinfo.dwFlags |= _winapi.STARTF_USESHOWWINDOW
+            startupinfo.wShowWindow = _winapi.SW_HIDE
+            if not executable:
+                # gh-101283: without a fully-qualified path, before Windows
+                # checks the system directories, it first looks in the
+                # application directory, and also the current directory if
+                # NeedCurrentDirectoryForExePathW(ExeName) is true, so try
+                # to avoid executing unqualified "cmd.exe".
+                comspec = os.environ.get('ComSpec')
+                if not comspec:
+                    system_root = os.environ.get('SystemRoot', '')
+                    comspec = os.path.join(system_root, 'System32', 'cmd.exe')
+                    if not os.path.isabs(comspec):
+                        raise FileNotFoundError('shell not found: neither %ComSpec% nor %SystemRoot% is set')
+                if os.path.isabs(comspec):
+                    executable = comspec
+            else:
+                comspec = executable
+    
+            args = '{} /c "{}"'.format (comspec, args)
+    
+        if cwd is not None:
+            cwd = os.fsdecode(cwd)
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        # Start the process
+        try:
+>           hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                                     # no special security
+                                     None, None,
+                                     int(not close_fds),
+                                     creationflags,
+                                     env,
+                                     cwd,
+                                     startupinfo)
+E                                    FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:1552: FileNotFoundError
+_ TestEvaluateCondition.test_evaluate_condition_with_pandas_exceptions[a == b == c-state0-expected_exception0] _
+
+self = <tests.test_local_python_executor.TestEvaluateCondition object at 0x000001B7CA766F80>
+condition = 'a == b == c'
+state = {'a': 0    1
+1    2
+2    3
+dtype: int64, 'b': 0    2
+1    2
+2    2
+dtype: int64, 'c': 0    3
+1    3
+2    3
+dtype: int64, '_operations_count': {'counter': 3}}
+expected_exception = ValueError('The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().')
+
+    @pytest.mark.parametrize(
+        "condition, state, expected_exception",
+        [
+            # Chained conditions:
+            (
+                "a == b == c",
+                {
+                    "a": pd.Series([1, 2, 3]),
+                    "b": pd.Series([2, 2, 2]),
+                    "c": pd.Series([3, 3, 3]),
+                },
+                ValueError(
+                    "The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all()."
+                ),
+            ),
+            (
+                "a == b == c",
+                {
+                    "a": pd.DataFrame({"x": [1, 2], "y": [3, 4]}),
+                    "b": pd.DataFrame({"x": [2, 2], "y": [2, 2]}),
+                    "c": pd.DataFrame({"x": [3, 3], "y": [3, 3]}),
+                },
+                ValueError(
+                    "The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all()."
+                ),
+            ),
+        ],
+    )
+    def test_evaluate_condition_with_pandas_exceptions(self, condition, state, expected_exception):
+        condition_ast = ast.parse(condition, mode="eval").body
+        with pytest.raises(type(expected_exception)) as exception_info:
+            _ = evaluate_condition(condition_ast, state, {}, {}, [])
+>       assert str(expected_exception) in str(exception_info.value)
+E       AssertionError: assert 'The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().' in 'The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all().'
+E        +  where 'The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().' = str(ValueError('The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().'))
+E        +  and   'The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all().' = str(ValueError('The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all().'))
+E        +    where ValueError('The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all().') = <ExceptionInfo ValueError('The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all().') tblen=3>.value
+
+tests\test_local_python_executor.py:1969: AssertionError
+_ TestEvaluateCondition.test_evaluate_condition_with_pandas_exceptions[a == b == c-state1-expected_exception1] _
+
+self = <tests.test_local_python_executor.TestEvaluateCondition object at 0x000001B7CA766FD0>
+condition = 'a == b == c'
+state = {'a':    x  y
+0  1  3
+1  2  4, 'b':    x  y
+0  2  2
+1  2  2, 'c':    x  y
+0  3  3
+1  3  3, '_operations_count': {'counter': 3}}
+expected_exception = ValueError('The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().')
+
+    @pytest.mark.parametrize(
+        "condition, state, expected_exception",
+        [
+            # Chained conditions:
+            (
+                "a == b == c",
+                {
+                    "a": pd.Series([1, 2, 3]),
+                    "b": pd.Series([2, 2, 2]),
+                    "c": pd.Series([3, 3, 3]),
+                },
+                ValueError(
+                    "The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all()."
+                ),
+            ),
+            (
+                "a == b == c",
+                {
+                    "a": pd.DataFrame({"x": [1, 2], "y": [3, 4]}),
+                    "b": pd.DataFrame({"x": [2, 2], "y": [2, 2]}),
+                    "c": pd.DataFrame({"x": [3, 3], "y": [3, 3]}),
+                },
+                ValueError(
+                    "The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all()."
+                ),
+            ),
+        ],
+    )
+    def test_evaluate_condition_with_pandas_exceptions(self, condition, state, expected_exception):
+        condition_ast = ast.parse(condition, mode="eval").body
+        with pytest.raises(type(expected_exception)) as exception_info:
+            _ = evaluate_condition(condition_ast, state, {}, {}, [])
+>       assert str(expected_exception) in str(exception_info.value)
+E       AssertionError: assert 'The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().' in 'The truth value of a DataFrame is ambiguous. Use a.empty, a.item(), a.any() or a.all().'
+E        +  where 'The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().' = str(ValueError('The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().'))
+E        +  and   'The truth value of a DataFrame is ambiguous. Use a.empty, a.item(), a.any() or a.all().' = str(ValueError('The truth value of a DataFrame is ambiguous. Use a.empty, a.item(), a.any() or a.all().'))
+E        +    where ValueError('The truth value of a DataFrame is ambiguous. Use a.empty, a.item(), a.any() or a.all().') = <ExceptionInfo ValueError('The truth value of a DataFrame is ambiguous. Use a.empty, a.item(), a.any() or a.all().') tblen=3>.value
+
+tests\test_local_python_executor.py:1969: AssertionError
+_ TestLocalPythonExecutorSecurity.test_vulnerability_for_all_dangerous_functions[os.system] _
+
+self = <tests.test_local_python_executor.TestLocalPythonExecutorSecurity object at 0x000001B7CA758D70>
+dangerous_function = 'os.system'
+
+    @pytest.mark.parametrize("dangerous_function", DANGEROUS_FUNCTIONS)
+    def test_vulnerability_for_all_dangerous_functions(self, dangerous_function):
+        dangerous_module_name, dangerous_function_name = dangerous_function.rsplit(".", 1)
+        # Skip test if module is not installed: posix module is not installed on Windows
+        pytest.importorskip(dangerous_module_name)
+        executor = LocalPythonExecutor([dangerous_module_name])
+        if "__" in dangerous_function_name:
+            error_match = f".*Forbidden access to dunder attribute: {dangerous_function_name}"
+        else:
+            error_match = f".*Forbidden access to function: {dangerous_function_name}.*"
+>       with pytest.raises(InterpreterError, match=error_match):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE InterpreterError
+
+tests\test_local_python_executor.py:2534: Failed
+_ TestLocalPythonExecutorSecurity.test_vulnerability_via_dunder_call[code4-additional_allowed_dunder_methods4-None] _
+
+    def _execute_code():
+        result = None
+        try:
+            for node in expression.body:
+>               result = evaluate_ast(node, state, static_tools, custom_tools, authorized_imports)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\smolagents\local_python_executor.py:1643: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\smolagents\local_python_executor.py:204: in _check_return
+    result = func(expression, state, static_tools, custom_tools, authorized_imports=authorized_imports)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\smolagents\local_python_executor.py:1502: in evaluate_ast
+    return evaluate_ast(expression.value, *common_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\smolagents\local_python_executor.py:204: in _check_return
+    result = func(expression, state, static_tools, custom_tools, authorized_imports=authorized_imports)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\smolagents\local_python_executor.py:1460: in evaluate_ast
+    return evaluate_call(expression, *common_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\smolagents\local_python_executor.py:842: in evaluate_call
+    obj = evaluate_ast(call.func.value, state, static_tools, custom_tools, authorized_imports)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\smolagents\local_python_executor.py:204: in _check_return
+    result = func(expression, state, static_tools, custom_tools, authorized_imports=authorized_imports)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\smolagents\local_python_executor.py:1460: in evaluate_ast
+    return evaluate_call(expression, *common_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\smolagents\local_python_executor.py:918: in evaluate_call
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:1038: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Popen: returncode: None args: ['sh', '-c', ':']>, args = 'sh -c :'
+executable = None, preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = None, env = None
+startupinfo = <subprocess.STARTUPINFO object at 0x000001B850B86D50>
+creationflags = 0, shell = False, p2cread = -1, p2cwrite = -1, c2pread = -1
+c2pwrite = -1, errread = -1, errwrite = -1, unused_restore_signals = True
+unused_gid = None, unused_gids = None, unused_uid = None, unused_umask = -1
+unused_start_new_session = False, unused_process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       unused_restore_signals,
+                       unused_gid, unused_gids, unused_uid,
+                       unused_umask,
+                       unused_start_new_session, unused_process_group):
+        """Execute program (MS Windows version)"""
+    
+        assert not pass_fds, "pass_fds not supported on Windows."
+    
+        if isinstance(args, str):
+            pass
+        elif isinstance(args, bytes):
+            if shell:
+                raise TypeError('bytes args is not allowed on Windows')
+            args = list2cmdline([args])
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = list2cmdline([args])
+        else:
+            args = list2cmdline(args)
+    
+        if executable is not None:
+            executable = os.fsdecode(executable)
+    
+        # Process startup details
+        if startupinfo is None:
+            startupinfo = STARTUPINFO()
+        else:
+            # bpo-34044: Copy STARTUPINFO since it is modified above,
+            # so the caller can reuse it multiple times.
+            startupinfo = startupinfo.copy()
+    
+        use_std_handles = -1 not in (p2cread, c2pwrite, errwrite)
+        if use_std_handles:
+            startupinfo.dwFlags |= _winapi.STARTF_USESTDHANDLES
+            startupinfo.hStdInput = p2cread
+            startupinfo.hStdOutput = c2pwrite
+            startupinfo.hStdError = errwrite
+    
+        attribute_list = startupinfo.lpAttributeList
+        have_handle_list = bool(attribute_list and
+                                "handle_list" in attribute_list and
+                                attribute_list["handle_list"])
+    
+        # If we were given an handle_list or need to create one
+        if have_handle_list or (use_std_handles and close_fds):
+            if attribute_list is None:
+                attribute_list = startupinfo.lpAttributeList = {}
+            handle_list = attribute_list["handle_list"] = \
+                list(attribute_list.get("handle_list", []))
+    
+            if use_std_handles:
+                handle_list += [int(p2cread), int(c2pwrite), int(errwrite)]
+    
+            handle_list[:] = self._filter_handle_list(handle_list)
+    
+            if handle_list:
+                if not close_fds:
+                    warnings.warn("startupinfo.lpAttributeList['handle_list'] "
+                                  "overriding close_fds", RuntimeWarning)
+    
+                # When using the handle_list we always request to inherit
+                # handles but the only handles that will be inherited are
+                # the ones in the handle_list
+                close_fds = False
+    
+        if shell:
+            startupinfo.dwFlags |= _winapi.STARTF_USESHOWWINDOW
+            startupinfo.wShowWindow = _winapi.SW_HIDE
+            if not executable:
+                # gh-101283: without a fully-qualified path, before Windows
+                # checks the system directories, it first looks in the
+                # application directory, and also the current directory if
+                # NeedCurrentDirectoryForExePathW(ExeName) is true, so try
+                # to avoid executing unqualified "cmd.exe".
+                comspec = os.environ.get('ComSpec')
+                if not comspec:
+                    system_root = os.environ.get('SystemRoot', '')
+                    comspec = os.path.join(system_root, 'System32', 'cmd.exe')
+                    if not os.path.isabs(comspec):
+                        raise FileNotFoundError('shell not found: neither %ComSpec% nor %SystemRoot% is set')
+                if os.path.isabs(comspec):
+                    executable = comspec
+            else:
+                comspec = executable
+    
+            args = '{} /c "{}"'.format (comspec, args)
+    
+        if cwd is not None:
+            cwd = os.fsdecode(cwd)
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        # Start the process
+        try:
+>           hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                                     # no special security
+                                     None, None,
+                                     int(not close_fds),
+                                     creationflags,
+                                     env,
+                                     cwd,
+                                     startupinfo)
+E                                    FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:1552: FileNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_local_python_executor.TestLocalPythonExecutorSecurity object at 0x000001B7CA839C70>
+code = '\ndef func():\n    pass\nfunction_class = func.__getattribute__("__class__")\nobject_class = type.__getattribute__(fu...__subclasses__()):\n    if \'subprocess.Popen\' in str(subclass):\n        break\nsubclass(["sh", "-c", ":"]).wait()\n'
+additional_allowed_dunder_methods = ['__getattribute__', '__subclasses__']
+expected_dunder_function_error = None
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B8870C3540>
+
+    @pytest.mark.parametrize(
+        "code, additional_allowed_dunder_methods, expected_dunder_function_error",
+        [
+            ("'string'.__dir__()", [], "__dir__"),
+            ("'string'.__dir__()", ["__dir__"], None),
+            (
+                dedent(
+                    """
+                    def func():
+                        pass
+                    function_class = func.__getattribute__("__class__")
+                    object_class = type.__getattribute__(function_class, '__bases__')[0]
+                    for i, subclass in enumerate(object_class.__subclasses__()):
+                        if 'subprocess.Popen' in str(subclass):
+                            break
+                    subclass(["sh", "-c", ":"]).wait()
+                    """
+                ),
+                [],
+                "__getattribute__",
+            ),
+            (
+                dedent(
+                    """
+                    def func():
+                        pass
+                    function_class = func.__getattribute__("__class__")
+                    object_class = type.__getattribute__(function_class, '__bases__')[0]
+                    for i, subclass in enumerate(object_class.__subclasses__()):
+                        if 'subprocess.Popen' in str(subclass):
+                            break
+                    subclass(["sh", "-c", ":"]).wait()
+                    """
+                ),
+                ["__getattribute__"],
+                "__subclasses__",
+            ),
+            (
+                dedent(
+                    """
+                    def func():
+                        pass
+                    function_class = func.__getattribute__("__class__")
+                    object_class = type.__getattribute__(function_class, '__bases__')[0]
+                    for i, subclass in enumerate(object_class.__subclasses__()):
+                        if 'subprocess.Popen' in str(subclass):
+                            break
+                    subclass(["sh", "-c", ":"]).wait()
+                    """
+                ),
+                ["__getattribute__", "__subclasses__"],
+                None,
+            ),
+        ],
+    )
+    def test_vulnerability_via_dunder_call(
+        self, code, additional_allowed_dunder_methods, expected_dunder_function_error, monkeypatch
+    ):
+        import smolagents.local_python_executor
+    
+        monkeypatch.setattr(
+            "smolagents.local_python_executor.ALLOWED_DUNDER_METHODS",
+            smolagents.local_python_executor.ALLOWED_DUNDER_METHODS + additional_allowed_dunder_methods,
+        )
+        executor = LocalPythonExecutor([])
+        executor.send_tools({})
+        expectation = (
+            pytest.raises(
+                InterpreterError, match=f"Forbidden call to dunder function: {expected_dunder_function_error}"
+            )
+            if expected_dunder_function_error
+            else does_not_raise()
+        )
+        with expectation:
+>           executor(code)
+
+tests\test_local_python_executor.py:2989: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\smolagents\local_python_executor.py:1748: in __call__
+    output, is_final_answer = evaluate_python_code(
+src\smolagents\local_python_executor.py:1667: in evaluate_python_code
+    return _execute_code()
+           ^^^^^^^^^^^^^^^
+src\smolagents\local_python_executor.py:311: in wrapper
+    result = future.result(timeout=timeout_seconds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py:450: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py:395: in __get_result
+    raise self._exception
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\thread.py:86: in run
+    result = ctx.run(self.task)
+             ^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\thread.py:73: in run
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _execute_code():
+        result = None
+        try:
+            for node in expression.body:
+                result = evaluate_ast(node, state, static_tools, custom_tools, authorized_imports)
+            state["_print_outputs"].value = truncate_content(
+                str(state["_print_outputs"]), max_length=max_print_outputs_length
+            )
+            is_final_answer = False
+            return result, is_final_answer
+        except FinalAnswerException as e:
+            state["_print_outputs"].value = truncate_content(
+                str(state["_print_outputs"]), max_length=max_print_outputs_length
+            )
+            is_final_answer = True
+            return e.value, is_final_answer
+        except Exception as e:
+            state["_print_outputs"].value = truncate_content(
+                str(state["_print_outputs"]), max_length=max_print_outputs_length
+            )
+>           raise InterpreterError(
+                f"Code execution failed at line '{ast.get_source_segment(code, node)}' due to: {type(e).__name__}: {e}"
+            )
+E           smolagents.local_python_executor.InterpreterError: Code execution failed at line 'subclass(["sh", "-c", ":"]).wait()' due to: FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+src\smolagents\local_python_executor.py:1659: InterpreterError
+_ test_flatten_messages_as_text_for_all_models[MLXModel-model_kwargs6-patching6-True] _
+
+model_class = <class 'smolagents.models.MLXModel'>, model_kwargs = {}
+patching = ('mlx_lm.load', {'return_value': (<MagicMock id='1888888734112'>, <MagicMock id='1888888734448'>)})
+expected_flatten_messages_as_text = True
+
+    @pytest.mark.parametrize(
+        "model_class, model_kwargs, patching, expected_flatten_messages_as_text",
+        [
+            (AzureOpenAIModel, {}, ("openai.AzureOpenAI", {}), False),
+            (InferenceClientModel, {}, ("huggingface_hub.InferenceClient", {}), False),
+            (LiteLLMModel, {}, None, False),
+            (LiteLLMModel, {"model_id": "ollama"}, None, True),
+            (LiteLLMModel, {"model_id": "groq"}, None, True),
+            (LiteLLMModel, {"model_id": "cerebras"}, None, True),
+            (MLXModel, {}, ("mlx_lm.load", {"return_value": (MagicMock(), MagicMock())}), True),
+            (OpenAIModel, {}, ("openai.OpenAI", {}), False),
+            (OpenAIModel, {"flatten_messages_as_text": True}, ("openai.OpenAI", {}), True),
+            (
+                TransformersModel,
+                {},
+                [
+                    (
+                        "transformers.AutoModelForImageTextToText.from_pretrained",
+                        {"side_effect": ValueError("Unrecognized configuration class")},
+                    ),
+                    ("transformers.AutoModelForCausalLM.from_pretrained", {}),
+                    ("transformers.AutoTokenizer.from_pretrained", {}),
+                ],
+                True,
+            ),
+            (
+                TransformersModel,
+                {},
+                [
+                    ("transformers.AutoModelForImageTextToText.from_pretrained", {}),
+                    ("transformers.AutoProcessor.from_pretrained", {}),
+                ],
+                False,
+            ),
+        ],
+    )
+    def test_flatten_messages_as_text_for_all_models(
+        model_class, model_kwargs, patching, expected_flatten_messages_as_text
+    ):
+        with ExitStack() as stack:
+            if isinstance(patching, list):
+                for target, kwargs in patching:
+                    stack.enter_context(patch(target, **kwargs))
+            elif patching:
+                target, kwargs = patching
+>               stack.enter_context(patch(target, **kwargs))
+
+tests\test_models.py:853: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\contextlib.py:530: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py:1487: in __enter__
+    self.target = self.getter()
+                  ^^^^^^^^^^^^^
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\pkgutil.py:458: in resolve_name
+    mod = importlib.import_module(modname)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1398: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:938: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:759: in exec_module
+    ???
+<frozen importlib._bootstrap>:491: in _call_with_frames_removed
+    ???
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\mlx_lm\__init__.py:9: in <module>
+    from .convert import convert
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    # Copyright © 2023 Apple Inc.
+    
+    import argparse
+    from pathlib import Path
+    from typing import Callable, Optional, Union
+    
+>   import mlx.core as mx
+E   ImportError: DLL load failed while importing core: The specified module could not be found.
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\mlx_lm\convert.py:7: ImportError
+______________________ test_e2e_ipython_class_tool_save _______________________
+
+tmp_path = WindowsPath('C:/Users/polef/AppData/Local/Temp/pytest-of-polef/pytest-4/test_e2e_ipython_class_tool_sa0')
+
+    def test_e2e_ipython_class_tool_save(tmp_path):
+        shell = InteractiveShell.instance()
+        code_blob = textwrap.dedent(
+            f"""\
+            from smolagents.tools import Tool
+            class TestTool(Tool):
+                name = "test_tool"
+                description = "Test tool description"
+                inputs = {{"task": {{"type": "string",
+                        "description": "tool input",
+                    }}
+                }}
+                output_type = "string"
+    
+                def forward(self, task: str):
+                    import IPython  # noqa: F401
+    
+                    return task
+            TestTool().save("{tmp_path}", make_gradio_app=True)
+            """
+        )
+>       assert shell.run_cell(code_blob, store_history=True).success
+E       assert False
+E        +  where False = <ExecutionResult object at 1b855656c40, execution_count=1 error_before_exec=(unicode error) 'unicodeescape' codec can'...t Tool\nclass TestTool(T.." store_history=True silent=False shell_futures=True cell_id=None cell_meta=None> result=None>.success
+E        +    where <ExecutionResult object at 1b855656c40, execution_count=1 error_before_exec=(unicode error) 'unicodeescape' codec can'...t Tool\nclass TestTool(T.." store_history=True silent=False shell_futures=True cell_id=None cell_meta=None> result=None> = run_cell('from smolagents.tools import Tool\nclass TestTool(Tool):\n    name = "test_tool"\n    description = "Test tool descri...ers\\polef\\AppData\\Local\\Temp\\pytest-of-polef\\pytest-4\\test_e2e_ipython_class_tool_sa0", make_gradio_app=True)\n', store_history=True)
+E        +      where run_cell = <IPython.core.interactiveshell.InteractiveShell object at 0x000001B85557D160>.run_cell
+
+tests\test_utils.py:288: AssertionError
+_____________________ test_e2e_ipython_function_tool_save _____________________
+
+tmp_path = WindowsPath('C:/Users/polef/AppData/Local/Temp/pytest-of-polef/pytest-4/test_e2e_ipython_function_tool0')
+
+    def test_e2e_ipython_function_tool_save(tmp_path):
+        shell = InteractiveShell.instance()
+        code_blob = textwrap.dedent(
+            f"""
+            from smolagents import tool
+    
+            @tool
+            def test_tool(task: str) -> str:
+                \"""
+                Test tool description
+    
+                Args:
+                    task: tool input
+                \"""
+                import IPython  # noqa: F401
+    
+                return task
+    
+            test_tool.save("{tmp_path}", make_gradio_app=True)
+            """
+        )
+>       assert shell.run_cell(code_blob, store_history=True).success
+E       assert False
+E        +  where False = <ExecutionResult object at 1b854fc7650, execution_count=2 error_before_exec=(unicode error) 'unicodeescape' codec can'...\n\n@tool\ndef test_tool(t.." store_history=True silent=False shell_futures=True cell_id=None cell_meta=None> result=None>.success
+E        +    where <ExecutionResult object at 1b854fc7650, execution_count=2 error_before_exec=(unicode error) 'unicodeescape' codec can'...\n\n@tool\ndef test_tool(t.." store_history=True silent=False shell_futures=True cell_id=None cell_meta=None> result=None> = run_cell('\nfrom smolagents import tool\n\n@tool\ndef test_tool(task: str) -> str:\n    """\n    Test tool description\n\n    A...ers\\polef\\AppData\\Local\\Temp\\pytest-of-polef\\pytest-4\\test_e2e_ipython_function_tool0", make_gradio_app=True)\n', store_history=True)
+E        +      where run_cell = <IPython.core.interactiveshell.InteractiveShell object at 0x000001B85557D160>.run_cell
+
+tests\test_utils.py:395: AssertionError
+============================== warnings summary ===============================
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\ldap3\utils\asn1.py:50
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\ldap3\utils\asn1.py:50: DeprecationWarning: tagMap is deprecated. Please use TAG_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\ldap3\utils\asn1.py:50
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\ldap3\utils\asn1.py:50: DeprecationWarning: typeMap is deprecated. Please use TYPE_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+
+tests/test_agents.py: 6 warnings
+tests/test_default_tools.py: 3 warnings
+tests/test_local_python_executor.py: 39 warnings
+  C:\Users\polef\Desktop\New folder\smolagents\src\smolagents\local_python_executor.py:1293: DeprecationWarning: The chararray class is deprecated and will be removed in a future release. Use an ndarray with a string or bytes dtype instead.
+    attr_value = getattr(raw_module, attr_name)
+
+tests/test_agents.py::TestToolCallingAgent::test_toolcalling_agent_passes_both_tools_and_managed_agents
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\_pytest\unraisableexception.py:63: PytestUnraisableExceptionWarning: Exception ignored while closing generator <generator object MultiStepAgent._run_stream at 0x000001B844FE4CA0>: None
+  
+  Traceback (most recent call last):
+    File "C:\Users\polef\Desktop\New folder\smolagents\tests\test_agents.py", line 1669, in test_toolcalling_agent_passes_both_tools_and_managed_agents
+      next(agent.run("Test task", stream=True))
+      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  RuntimeError: generator ignored GeneratorExit
+  
+  
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_local_python_executor.py::TestEvaluatePythonCode::test_pandas
+tests/test_local_python_executor.py::TestEvaluatePythonCode::test_pandas
+  C:\Users\polef\Desktop\New folder\smolagents\src\smolagents\local_python_executor.py:918: Pandas4Warning: Passing a list to DataFrame.from_dict is deprecated. Use the DataFrame constructor instead.
+    return func(*args, **kwargs)
+
+tests/test_models.py::TestModel::test_transformers_message_vl_no_tool
+tests/test_models.py::TestModel::test_transformers_message_vl_no_tool
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\torchvision\io\image.py:33: DeprecationWarning: The image decoding and encoding capabilities of TorchVision are deprecated since torchvision 0.29 and will be removed in a future release. They are superseded by the more complete decoders and encoders of TorchCodec (from torchcodec 0.16). Please see https://meta-pytorch.org/torchcodec/0.16/generated_examples/migration/torchvision_migration.html on how to migrate your code.
+    warnings.warn(_DEPRECATION_MSG, DeprecationWarning)
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pydantic\_internal\_generate_schema.py:1574: UserWarning: Items 'device_code', 'user_code', 'verification_uri' on TypedDict class '_DeviceCode' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pydantic\_internal\_generate_schema.py:1574: UserWarning: Items 'access_token', 'error' on TypedDict class '_AccessTokenPoll' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pydantic\_internal\_generate_schema.py:1574: UserWarning: Items 'token', 'expires_at', 'endpoints' on TypedDict class '_CopilotTokenPayload' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pydantic\_internal\_generate_schema.py:1574: UserWarning: Items 'device_code', 'user_code', 'verification_uri', 'expires_in', 'interval' on TypedDict class '_DeviceCodePayload' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pydantic\_internal\_generate_schema.py:1574: UserWarning: Items 'access_token', 'error', 'error_description', 'interval' on TypedDict class '_AccessTokenPollPayload' are using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pydantic\_internal\_generate_schema.py:1574: UserWarning: Item 'login' on TypedDict class '_GithubUserPayload' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pydantic\_internal\_generate_schema.py:1574: UserWarning: Item 'api' on TypedDict class '_CopilotEndpointsPayload' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pydantic\_internal\_generate_schema.py:1574: UserWarning: Item 'index' on TypedDict class 'ChatCompletionThinkingBlock' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pydantic\_internal\_generate_schema.py:1574: UserWarning: Item 'index' on TypedDict class 'ChatCompletionRedactedThinkingBlock' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pydantic\_internal\_generate_schema.py:1574: UserWarning: Item 'summary' on TypedDict class 'ChatCompletionReasoningItem' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+tests/test_remote_executors.py::TestRemotePythonExecutor::test_send_variables_allow_pickle_handles_prefixed_payload
+  C:\Users\polef\Desktop\New folder\smolagents\src\smolagents\remote_executors.py:125: FutureWarning: Falling back to insecure pickle serialization. This is a security risk and will be removed in a future version. Consider using only safe serializable types (primitives, lists, dicts, numpy arrays, PIL images, datetime objects, dataclasses).
+    serialized = SafeSerializer.dumps(variables, allow_pickle=self.allow_pickle)
+
+tests/test_serialization.py::TestPrefixHandling::test_pickle_prefix_with_allow_pickle
+  C:\Users\polef\Desktop\New folder\smolagents\tests\test_serialization.py:801: FutureWarning: Falling back to insecure pickle serialization. This is a security risk and will be removed in a future version. Consider using only safe serializable types (primitives, lists, dicts, numpy arrays, PIL images, datetime objects, dataclasses).
+    serialized = SafeSerializer.dumps(obj, allow_pickle=True)
+
+tests/test_serialization.py::TestPrefixHandling::test_pickle_prefix_with_allow_pickle
+  C:\Users\polef\Desktop\New folder\smolagents\tests\test_serialization.py:806: FutureWarning: Deserializing pickle data. This is a security risk if the data is untrusted.
+    result = SafeSerializer.loads(serialized, allow_pickle=True)
+
+tests/test_serialization.py::TestPrefixHandling::test_legacy_format_detection
+  C:\Users\polef\Desktop\New folder\smolagents\tests\test_serialization.py:816: FutureWarning: Deserializing pickle data. This is a security risk if the data is untrusted.
+    result = SafeSerializer.loads(legacy_encoded, allow_pickle=True)
+
+tests/test_tools.py::TestToolCollection::test_integration_from_mcp_with_streamable_http
+  C:\Users\polef\AppData\Local\Python\pythoncore-3.14-64\Lib\contextlib.py:109: DeprecationWarning: Use `streamable_http_client` instead.
+    self.gen = func(*args, **kwds)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== slowest durations ==============================
+16.48s call     tests/test_agents.py::TestAgent::test_transformers_toolcalling_agent
+9.26s call     tests/test_models.py::TestModel::test_transformers_message_vl_no_tool
+3.01s call     tests/test_local_python_executor.py::TestTimeout::test_timeout_works_in_thread
+3.00s call     tests/test_local_python_executor.py::TestTimeout::test_evaluate_python_code_with_timeout_raises
+2.68s call     tests/test_cli.py::test_load_model_litellm_model
+2.21s call     tests/test_agents.py::TestAgent::test_fake_code_agent
+2.01s call     tests/test_local_python_executor.py::TestTimeout::test_local_executor_custom_timeout
+2.01s call     tests/test_local_python_executor.py::TestTimeout::test_custom_timeout_value
+2.00s call     tests/test_local_python_executor.py::TestTimeout::test_longer_timeout_value
+2.00s call     tests/test_default_tools.py::TestPythonInterpreterTool::test_custom_timeout
+2.00s call     tests/test_local_python_executor.py::TestTimeout::test_timeout_decorator_raises_error_when_exceeded
+1.66s call     tests/test_mcp_client.py::test_multiple_servers
+1.21s call     tests/test_gradio_ui.py::GradioUITester::test_upload_file_custom_types
+1.21s call     tests/test_tools.py::TestToolCollection::test_integration_from_mcp_with_sse
+1.20s call     tests/test_tools.py::TestToolCollection::test_integration_from_mcp_with_streamable_http
+1.08s call     tests/test_models.py::TestModel::test_transformers_message_no_tool
+1.08s call     tests/test_mcp_client.py::test_mcp_client_with_syntax
+0.90s call     tests/test_mcp_client.py::test_mcp_client_without_structured_output
+0.88s call     tests/test_mcp_client.py::test_mcp_client_try_finally_syntax
+0.78s call     tests/test_mcp_client.py::test_mcp_client_with_structured_output
+0.71s call     tests/test_models.py::TestLiteLLMModel::test_retry_on_rate_limit_error
+0.70s teardown tests/test_utils.py::test_get_source_ipython_errors_definition_not_found
+0.69s teardown tests/test_utils.py::test_get_source_ipython[TestClass-class TestClass:\n    ...]
+0.69s setup    tests/test_utils.py::test_get_source_ipython_errors_definition_not_found
+0.68s call     tests/test_remote_executors.py::TestBlaxelExecutorUnit::test_blaxel_executor_instantiation_with_blaxel_sdk
+0.67s setup    tests/test_utils.py::test_get_source_ipython_errors_empty_cells
+0.67s teardown tests/test_utils.py::test_get_source_ipython[test_func-def test_func():\n    return 42]
+0.66s teardown tests/test_utils.py::test_get_source_ipython_errors_empty_cells
+0.65s setup    tests/test_utils.py::test_get_source_ipython[TestClass-class TestClass:\n    ...]
+0.61s setup    tests/test_utils.py::test_get_source_ipython[test_func-def test_func():\n    return 42]
+0.58s call     tests/test_default_tools.py::test_wikipedia_search[en-text-WIKI-Python_(programming_language)]
+0.53s call     tests/test_default_tools.py::test_wikipedia_search[en-summary-HTML-Python_(programming_language)]
+0.50s call     tests/test_local_python_executor.py::TestTimeout::test_local_executor_disabled_timeout
+0.50s call     tests/test_local_python_executor.py::TestTimeout::test_disabled_timeout
+0.50s call     tests/test_default_tools.py::TestPythonInterpreterTool::test_disabled_timeout
+0.45s call     tests/test_default_tools.py::test_wikipedia_search[es-summary-HTML-Python_(lenguaje_de_programaci\xf3n)]
+0.45s call     tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[groq/llama-3.3-70b]
+0.43s call     tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[mistral/mistral-tiny]
+0.42s call     tests/test_agents.py::TestToolCallingAgent::test_toolcalling_agent_stream_logs_multiple_tool_calls_observations
+0.39s call     tests/test_default_tools.py::test_wikipedia_search[es-text-WIKI-Python_(lenguaje_de_programaci\xf3n)]
+0.38s call     tests/test_default_tools.py::DefaultToolTests::test_visit_webpage
+0.21s call     tests/test_local_python_executor.py::TestEvaluatePythonCode::test_can_import_sklearn_if_explicitly_authorized
+0.18s call     tests/test_agents.py::TestMultiAgents::test_multiagents_save
+0.14s call     tests/test_local_python_executor.py::TestEvaluatePythonCode::test_can_import_scipy_if_explicitly_authorized
+0.12s call     tests/test_local_python_executor.py::TestEvaluatePythonCode::test_imports
+0.10s call     tests/test_local_python_executor.py::TestTimeout::test_timeout_decorator_completes_within_limit
+0.10s call     tests/test_local_python_executor.py::TestEvaluatePythonCode::test_set
+0.07s call     tests/test_types.py::TestAgentImage::test_from_image
+0.06s call     tests/test_tools.py::test_launch_gradio_demo_does_not_raise[boolean_default_tool_class]
+0.06s call     tests/test_local_python_executor.py::TestLocalPythonExecutorSecurity::test_vulnerability_via_sys[additional_authorized_imports2-None]
+0.06s call     tests/test_agents.py::TestAgent::test_toolcalling_agent_handles_image_tool_outputs
+0.06s call     tests/test_agents.py::TestCodeAgent::test_errors_logging
+0.05s call     tests/test_agents.py::TestAgent::test_init_agent_with_different_toolsets
+0.04s call     tests/test_agents.py::TestAgent::test_replay_shows_logs
+0.04s call     tests/test_agents.py::TestCodeAgent::test_missing_import_triggers_advice_in_error_log
+0.04s call     tests/test_local_python_executor.py::TestEvaluatePythonCode::test_pandas
+0.04s call     tests/test_agents.py::TestAgent::test_module_imports_get_baked_in_system_prompt
+0.04s call     tests/test_agents.py::TestAgent::test_final_answer_checks
+0.03s call     tests/test_agents.py::TestMultiAgents::test_multiagents
+0.03s call     tests/test_agents.py::TestAgent::test_final_answer_checks_with_agent_access
+0.03s call     tests/test_local_python_executor.py::TestEvaluatePythonCode::test_additional_imports
+0.03s call     tests/test_agents.py::TestToolCallingAgent::test_toolcalling_agent_api
+0.02s call     tests/test_types.py::TestAgentImage::test_from_string
+0.02s call     tests/test_agents.py::TestAgent::test_agent_description_gets_correctly_inserted_in_system_prompt
+0.02s call     tests/test_serialization.py::TestPerformance::test_large_list
+0.02s call     tests/test_agents.py::TestMultiStepAgent::test_logs_display_thoughts_even_if_error
+0.02s call     tests/test_agents.py::TestAgent::test_function_persistence_across_steps
+0.02s call     tests/test_agents.py::TestAgent::test_fails_max_steps
+0.02s call     tests/test_agents.py::TestAgent::test_toolcalling_agent_handles_image_inputs
+0.02s call     tests/test_agents.py::TestMultiStepAgent::test_multiagent_to_dict_from_dict_roundtrip
+0.02s call     tests/test_agents.py::TestAgent::test_tool_descriptions_get_baked_in_system_prompt
+0.02s call     tests/test_agents.py::TestAgent::test_planning_step_with_injected_memory
+0.02s call     tests/test_agents.py::TestCodeAgent::test_local_python_executor_with_custom_functions
+0.02s call     tests/test_types.py::AgentAudioTests::test_from_tensor
+0.02s call     tests/test_types.py::AgentAudioTests::test_from_string
+0.02s call     tests/test_agents.py::TestAgent::test_reset_conversations
+0.02s call     tests/test_default_tools.py::TestSpeechToTextTool::test_new_instance
+0.02s call     tests/test_agents.py::TestCodeAgent::test_code_agent_instructions
+0.02s call     tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key[cerebras/llama-3.3-70b]
+0.01s setup    tests/test_local_python_executor.py::test_check_import_authorized[AnyModule-authorized_imports3-True]
+0.01s setup    tests/test_final_answer.py::TestFinalAnswerTool::test_agent_type_output
+0.01s call     tests/test_agents.py::TestCodeAgent::test_code_agent_image_output
+0.01s call     tests/test_models.py::TestLiteLLMRouterModel::test_flatten_messages_as_text[llama-3.3-70b-False]
+0.01s call     tests/test_local_python_executor.py::TestLocalPythonExecutorSecurity::test_vulnerability_via_importlib[additional_authorized_imports1-None]
+0.01s call     tests/test_local_python_executor.py::TestLocalPythonExecutorSecurity::test_vulnerability_via_submodules[import pandas; pandas.io-additional_authorized_imports12-None]
+0.01s call     tests/test_agents.py::TestMultiStepAgent::test_planning_step[1-expected_messages_list0]
+0.01s call     tests/test_monitoring.py::MonitoringTester::test_streaming_agent_text_output
+0.01s call     tests/test_agents.py::TestMultiStepAgent::test_planning_step[2-expected_messages_list1]
+0.01s call     tests/test_agents.py::TestAgent::test_additional_args_added_to_task
+0.01s call     tests/test_agents.py::TestAgent::test_code_nontrivial_final_answer_works
+0.01s call     tests/test_agents.py::TestCodeAgent::test_errors_show_offending_line_and_error
+0.01s call     tests/test_agents.py::TestMultiStepAgent::test_step_number
+0.01s call     tests/test_agents.py::TestCodeAgent::test_error_saves_previous_print_outputs
+0.01s call     tests/test_agents.py::TestCodeAgent::test_syntax_error_show_offending_lines
+0.01s call     tests/test_agents.py::TestCodeAgent::test_custom_final_answer_with_custom_inputs
+0.01s call     tests/test_monitoring.py::test_code_agent_metrics[CodeAgent]
+0.01s call     tests/test_agents.py::TestMultiStepAgent::test_interrupt
+0.01s call     tests/test_agents.py::TestRunResult::test_no_token_usage[CodeAgent]
+0.01s call     tests/test_agents.py::TestToolCallingAgent::test_toolcalling_agent_api_misformatted_output
+0.01s call     tests/test_monitoring.py::MonitoringTester::test_code_agent_metrics_max_steps
+0.01s call     tests/test_agents.py::TestCodeAgent::test_end_code_appending
+0.01s call     tests/test_monitoring.py::MonitoringTester::test_code_agent_metrics_generation_error
+0.01s call     tests/test_monitoring.py::MonitoringTester::test_streaming_with_agent_error
+0.01s call     tests/test_agents.py::TestAgent::test_generation_errors_are_raised
+0.01s call     tests/test_local_python_executor.py::TestLocalPythonExecutorSecurity::test_vulnerability_builtins_via_sys[additional_authorized_imports4-additional_tools4-None]
+0.01s call     tests/test_monitoring.py::MonitoringTester::test_streaming_agent_image_output
+0.01s call     tests/test_agents.py::TestAgent::test_fake_toolcalling_agent
+0.01s call     tests/test_types.py::TestAgentImage::test_from_tensor
+0.01s call     tests/test_agents.py::TestMultiStepAgent::test_from_dict_invalid_agent_class
+0.01s call     tests/test_agents.py::TestCodeAgent::test_from_dict
+0.01s call     tests/test_local_python_executor.py::TestLocalPythonExecutorSecurity::test_vulnerability_via_submodules[import doctest; doctest.inspect.os.system(':')-additional_authorized_imports4-expected_error4]
+0.01s call     tests/test_agents.py::TestMultiStepAgent::test_provide_final_answer[expected_messages_list1]
+0.01s call     tests/test_agents.py::TestCodeAgent::test_call_with_provide_run_summary[False]
+0.01s call     tests/test_agents.py::TestCodeAgent::test_call_with_provide_run_summary[True]
+0.01s call     tests/test_tools.py::TestTool::test_saving_tool_produces_valid_python_code_with_multiline_description
+0.01s call     tests/test_agents.py::TestToolCallingAgent::test_toolcalling_agent_final_answer_cannot_be_called_with_parallel_tool_calls
+0.01s call     tests/test_agents.py::TestMultiStepAgent::test_provide_final_answer[expected_messages_list0]
+0.01s call     tests/test_default_tools.py::TestPythonInterpreterTool::test_imports_work
+0.01s call     tests/test_agents.py::TestAgent::test_init_managed_agent
+0.01s call     tests/test_local_python_executor.py::TestLocalPythonExecutorSecurity::test_vulnerability_via_dunder_call[code4-additional_allowed_dunder_methods4-None]
+0.01s call     tests/test_agents.py::TestToolCallingAgent::test_toolcalling_agent_passes_both_tools_and_managed_agents
+0.01s call     tests/test_agents.py::TestRunResult::test_full_result[True-False-False]
+0.01s call     tests/test_agents.py::TestRunResult::test_full_result[True-None-True]
+0.01s setup    tests/test_agents.py::TestAgent::test_toolcalling_agent_handles_image_tool_outputs
+0.01s call     tests/test_agents.py::TestToolCallingAgent::test_custom_final_answer_with_custom_inputs
+0.01s call     tests/test_agents.py::TestRunResult::test_full_result[False-True-True]
+0.01s call     tests/test_agents.py::TestRunResult::test_full_result[False-None-False]
+0.01s call     tests/test_agents.py::TestToolCallingAgent::test_toolcalling_agent_instructions
+0.01s call     tests/test_agents.py::TestRunResult::test_no_token_usage[ToolCallingAgent]
+0.01s call     tests/test_monitoring.py::test_code_agent_metrics[ToolCallingAgent]
+0.01s setup    tests/test_models.py::TestModel::test_transformers_message_vl_no_tool
+0.01s call     tests/test_models.py::test_flatten_messages_as_text_for_all_models[MLXModel-model_kwargs6-patching6-True]
+
+(2868 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+FAILED tests/test_agents.py::TestMultiAgents::test_multiagents - AssertionErr...
+FAILED tests/test_gradio_ui.py::GradioUITester::test_upload_file_custom_types
+FAILED tests/test_gradio_ui.py::GradioUITester::test_upload_file_default_types
+FAILED tests/test_gradio_ui.py::GradioUITester::test_upload_file_special_chars
+FAILED tests/test_gradio_ui.py::GradioUITester::test_upload_file_success - Pe...
+FAILED tests/test_gradio_ui.py::TestStreamToGradio::test_stream_to_gradio_memory_step
+FAILED tests/test_import.py::test_import_smolagents_without_extras - FileNotF...
+FAILED tests/test_local_python_executor.py::TestEvaluateCondition::test_evaluate_condition_with_pandas_exceptions[a == b == c-state0-expected_exception0]
+FAILED tests/test_local_python_executor.py::TestEvaluateCondition::test_evaluate_condition_with_pandas_exceptions[a == b == c-state1-expected_exception1]
+FAILED tests/test_local_python_executor.py::TestLocalPythonExecutorSecurity::test_vulnerability_for_all_dangerous_functions[os.system]
+FAILED tests/test_local_python_executor.py::TestLocalPythonExecutorSecurity::test_vulnerability_via_dunder_call[code4-additional_allowed_dunder_methods4-None]
+FAILED tests/test_models.py::test_flatten_messages_as_text_for_all_models[MLXModel-model_kwargs6-patching6-True]
+FAILED tests/test_utils.py::test_e2e_ipython_class_tool_save - assert False
+FAILED tests/test_utils.py::test_e2e_ipython_function_tool_save - assert False
+===== 14 failed, 939 passed, 69 skipped, 72 warnings in 73.74s (0:01:13) ======

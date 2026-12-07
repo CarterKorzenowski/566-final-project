@@ -1,0 +1,798 @@
+[
+ {
+  "type": "local",
+  "managed": false,
+  "kwargs": {},
+  "result": {
+   "ok": true,
+   "class": "LocalPythonExecutor"
+  },
+  "calls": [
+   {
+    "class": "LocalPythonExecutor",
+    "args": [
+     [
+      "numpy"
+     ]
+    ],
+    "kwargs": {
+     "max_print_outputs_length": 123
+    }
+   }
+  ]
+ },
+ {
+  "type": "local",
+  "managed": false,
+  "kwargs": {
+   "foo": 1
+  },
+  "result": {
+   "ok": true,
+   "class": "LocalPythonExecutor"
+  },
+  "calls": [
+   {
+    "class": "LocalPythonExecutor",
+    "args": [
+     [
+      "numpy"
+     ]
+    ],
+    "kwargs": {
+     "max_print_outputs_length": 123,
+     "foo": 1
+    }
+   }
+  ]
+ },
+ {
+  "type": "local",
+  "managed": false,
+  "kwargs": {
+   "max_print_outputs_length": 5
+  },
+  "result": {
+   "ok": true,
+   "class": "LocalPythonExecutor"
+  },
+  "calls": [
+   {
+    "class": "LocalPythonExecutor",
+    "args": [
+     [
+      "numpy"
+     ]
+    ],
+    "kwargs": {
+     "max_print_outputs_length": 5
+    }
+   }
+  ]
+ },
+ {
+  "type": "local",
+  "managed": true,
+  "kwargs": {},
+  "result": {
+   "ok": true,
+   "class": "LocalPythonExecutor"
+  },
+  "calls": [
+   {
+    "class": "LocalPythonExecutor",
+    "args": [
+     [
+      "numpy"
+     ]
+    ],
+    "kwargs": {
+     "max_print_outputs_length": 123
+    }
+   }
+  ]
+ },
+ {
+  "type": "local",
+  "managed": true,
+  "kwargs": {
+   "foo": 1
+  },
+  "result": {
+   "ok": true,
+   "class": "LocalPythonExecutor"
+  },
+  "calls": [
+   {
+    "class": "LocalPythonExecutor",
+    "args": [
+     [
+      "numpy"
+     ]
+    ],
+    "kwargs": {
+     "max_print_outputs_length": 123,
+     "foo": 1
+    }
+   }
+  ]
+ },
+ {
+  "type": "local",
+  "managed": true,
+  "kwargs": {
+   "max_print_outputs_length": 5
+  },
+  "result": {
+   "ok": true,
+   "class": "LocalPythonExecutor"
+  },
+  "calls": [
+   {
+    "class": "LocalPythonExecutor",
+    "args": [
+     [
+      "numpy"
+     ]
+    ],
+    "kwargs": {
+     "max_print_outputs_length": 5
+    }
+   }
+  ]
+ },
+ {
+  "type": "e2b",
+  "managed": false,
+  "kwargs": {},
+  "result": {
+   "ok": true,
+   "class": "E2BExecutor"
+  },
+  "calls": [
+   {
+    "class": "E2BExecutor",
+    "args": [
+     [
+      "numpy"
+     ],
+     "LOGGER"
+    ],
+    "kwargs": {}
+   }
+  ]
+ },
+ {
+  "type": "e2b",
+  "managed": false,
+  "kwargs": {
+   "foo": 1
+  },
+  "result": {
+   "ok": true,
+   "class": "E2BExecutor"
+  },
+  "calls": [
+   {
+    "class": "E2BExecutor",
+    "args": [
+     [
+      "numpy"
+     ],
+     "LOGGER"
+    ],
+    "kwargs": {
+     "foo": 1
+    }
+   }
+  ]
+ },
+ {
+  "type": "e2b",
+  "managed": false,
+  "kwargs": {
+   "max_print_outputs_length": 5
+  },
+  "result": {
+   "ok": true,
+   "class": "E2BExecutor"
+  },
+  "calls": [
+   {
+    "class": "E2BExecutor",
+    "args": [
+     [
+      "numpy"
+     ],
+     "LOGGER"
+    ],
+    "kwargs": {
+     "max_print_outputs_length": 5
+    }
+   }
+  ]
+ },
+ {
+  "type": "e2b",
+  "managed": true,
+  "kwargs": {},
+  "result": {
+   "ok": false,
+   "error": "Exception",
+   "msg": "Managed agents are not yet supported with remote code execution."
+  },
+  "calls": []
+ },
+ {
+  "type": "e2b",
+  "managed": true,
+  "kwargs": {
+   "foo": 1
+  },
+  "result": {
+   "ok": false,
+   "error": "Exception",
+   "msg": "Managed agents are not yet supported with remote code execution."
+  },
+  "calls": []
+ },
+ {
+  "type": "e2b",
+  "managed": true,
+  "kwargs": {
+   "max_print_outputs_length": 5
+  },
+  "result": {
+   "ok": false,
+   "error": "Exception",
+   "msg": "Managed agents are not yet supported with remote code execution."
+  },
+  "calls": []
+ },
+ {
+  "type": "docker",
+  "managed": false,
+  "kwargs": {},
+  "result": {
+   "ok": true,
+   "class": "DockerExecutor"
+  },
+  "calls": [
+   {
+    "class": "DockerExecutor",
+    "args": [
+     [
+      "numpy"
+     ],
+     "LOGGER"
+    ],
+    "kwargs": {}
+   }
+  ]
+ },
+ {
+  "type": "docker",
+  "managed": false,
+  "kwargs": {
+   "foo": 1
+  },
+  "result": {
+   "ok": true,
+   "class": "DockerExecutor"
+  },
+  "calls": [
+   {
+    "class": "DockerExecutor",
+    "args": [
+     [
+      "numpy"
+     ],
+     "LOGGER"
+    ],
+    "kwargs": {
+     "foo": 1
+    }
+   }
+  ]
+ },
+ {
+  "type": "docker",
+  "managed": false,
+  "kwargs": {
+   "max_print_outputs_length": 5
+  },
+  "result": {
+   "ok": true,
+   "class": "DockerExecutor"
+  },
+  "calls": [
+   {
+    "class": "DockerExecutor",
+    "args": [
+     [
+      "numpy"
+     ],
+     "LOGGER"
+    ],
+    "kwargs": {
+     "max_print_outputs_length": 5
+    }
+   }
+  ]
+ },
+ {
+  "type": "docker",
+  "managed": true,
+  "kwargs": {},
+  "result": {
+   "ok": false,
+   "error": "Exception",
+   "msg": "Managed agents are not yet supported with remote code execution."
+  },
+  "calls": []
+ },
+ {
+  "type": "docker",
+  "managed": true,
+  "kwargs": {
+   "foo": 1
+  },
+  "result": {
+   "ok": false,
+   "error": "Exception",
+   "msg": "Managed agents are not yet supported with remote code execution."
+  },
+  "calls": []
+ },
+ {
+  "type": "docker",
+  "managed": true,
+  "kwargs": {
+   "max_print_outputs_length": 5
+  },
+  "result": {
+   "ok": false,
+   "error": "Exception",
+   "msg": "Managed agents are not yet supported with remote code execution."
+  },
+  "calls": []
+ },
+ {
+  "type": "modal",
+  "managed": false,
+  "kwargs": {},
+  "result": {
+   "ok": true,
+   "class": "ModalExecutor"
+  },
+  "calls": [
+   {
+    "class": "ModalExecutor",
+    "args": [
+     [
+      "numpy"
+     ],
+     "LOGGER"
+    ],
+    "kwargs": {}
+   }
+  ]
+ },
+ {
+  "type": "modal",
+  "managed": false,
+  "kwargs": {
+   "foo": 1
+  },
+  "result": {
+   "ok": true,
+   "class": "ModalExecutor"
+  },
+  "calls": [
+   {
+    "class": "ModalExecutor",
+    "args": [
+     [
+      "numpy"
+     ],
+     "LOGGER"
+    ],
+    "kwargs": {
+     "foo": 1
+    }
+   }
+  ]
+ },
+ {
+  "type": "modal",
+  "managed": false,
+  "kwargs": {
+   "max_print_outputs_length": 5
+  },
+  "result": {
+   "ok": true,
+   "class": "ModalExecutor"
+  },
+  "calls": [
+   {
+    "class": "ModalExecutor",
+    "args": [
+     [
+      "numpy"
+     ],
+     "LOGGER"
+    ],
+    "kwargs": {
+     "max_print_outputs_length": 5
+    }
+   }
+  ]
+ },
+ {
+  "type": "modal",
+  "managed": true,
+  "kwargs": {},
+  "result": {
+   "ok": false,
+   "error": "Exception",
+   "msg": "Managed agents are not yet supported with remote code execution."
+  },
+  "calls": []
+ },
+ {
+  "type": "modal",
+  "managed": true,
+  "kwargs": {
+   "foo": 1
+  },
+  "result": {
+   "ok": false,
+   "error": "Exception",
+   "msg": "Managed agents are not yet supported with remote code execution."
+  },
+  "calls": []
+ },
+ {
+  "type": "modal",
+  "managed": true,
+  "kwargs": {
+   "max_print_outputs_length": 5
+  },
+  "result": {
+   "ok": false,
+   "error": "Exception",
+   "msg": "Managed agents are not yet supported with remote code execution."
+  },
+  "calls": []
+ },
+ {
+  "type": "blaxel",
+  "managed": false,
+  "kwargs": {},
+  "result": {
+   "ok": true,
+   "class": "BlaxelExecutor"
+  },
+  "calls": [
+   {
+    "class": "BlaxelExecutor",
+    "args": [
+     [
+      "numpy"
+     ],
+     "LOGGER"
+    ],
+    "kwargs": {}
+   }
+  ]
+ },
+ {
+  "type": "blaxel",
+  "managed": false,
+  "kwargs": {
+   "foo": 1
+  },
+  "result": {
+   "ok": true,
+   "class": "BlaxelExecutor"
+  },
+  "calls": [
+   {
+    "class": "BlaxelExecutor",
+    "args": [
+     [
+      "numpy"
+     ],
+     "LOGGER"
+    ],
+    "kwargs": {
+     "foo": 1
+    }
+   }
+  ]
+ },
+ {
+  "type": "blaxel",
+  "managed": false,
+  "kwargs": {
+   "max_print_outputs_length": 5
+  },
+  "result": {
+   "ok": true,
+   "class": "BlaxelExecutor"
+  },
+  "calls": [
+   {
+    "class": "BlaxelExecutor",
+    "args": [
+     [
+      "numpy"
+     ],
+     "LOGGER"
+    ],
+    "kwargs": {
+     "max_print_outputs_length": 5
+    }
+   }
+  ]
+ },
+ {
+  "type": "blaxel",
+  "managed": true,
+  "kwargs": {},
+  "result": {
+   "ok": false,
+   "error": "Exception",
+   "msg": "Managed agents are not yet supported with remote code execution."
+  },
+  "calls": []
+ },
+ {
+  "type": "blaxel",
+  "managed": true,
+  "kwargs": {
+   "foo": 1
+  },
+  "result": {
+   "ok": false,
+   "error": "Exception",
+   "msg": "Managed agents are not yet supported with remote code execution."
+  },
+  "calls": []
+ },
+ {
+  "type": "blaxel",
+  "managed": true,
+  "kwargs": {
+   "max_print_outputs_length": 5
+  },
+  "result": {
+   "ok": false,
+   "error": "Exception",
+   "msg": "Managed agents are not yet supported with remote code execution."
+  },
+  "calls": []
+ },
+ {
+  "type": "bogus",
+  "managed": false,
+  "kwargs": {},
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: bogus"
+  },
+  "calls": []
+ },
+ {
+  "type": "bogus",
+  "managed": false,
+  "kwargs": {
+   "foo": 1
+  },
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: bogus"
+  },
+  "calls": []
+ },
+ {
+  "type": "bogus",
+  "managed": false,
+  "kwargs": {
+   "max_print_outputs_length": 5
+  },
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: bogus"
+  },
+  "calls": []
+ },
+ {
+  "type": "bogus",
+  "managed": true,
+  "kwargs": {},
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: bogus"
+  },
+  "calls": []
+ },
+ {
+  "type": "bogus",
+  "managed": true,
+  "kwargs": {
+   "foo": 1
+  },
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: bogus"
+  },
+  "calls": []
+ },
+ {
+  "type": "bogus",
+  "managed": true,
+  "kwargs": {
+   "max_print_outputs_length": 5
+  },
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: bogus"
+  },
+  "calls": []
+ },
+ {
+  "type": "",
+  "managed": false,
+  "kwargs": {},
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: "
+  },
+  "calls": []
+ },
+ {
+  "type": "",
+  "managed": false,
+  "kwargs": {
+   "foo": 1
+  },
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: "
+  },
+  "calls": []
+ },
+ {
+  "type": "",
+  "managed": false,
+  "kwargs": {
+   "max_print_outputs_length": 5
+  },
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: "
+  },
+  "calls": []
+ },
+ {
+  "type": "",
+  "managed": true,
+  "kwargs": {},
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: "
+  },
+  "calls": []
+ },
+ {
+  "type": "",
+  "managed": true,
+  "kwargs": {
+   "foo": 1
+  },
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: "
+  },
+  "calls": []
+ },
+ {
+  "type": "",
+  "managed": true,
+  "kwargs": {
+   "max_print_outputs_length": 5
+  },
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: "
+  },
+  "calls": []
+ },
+ {
+  "type": null,
+  "managed": false,
+  "kwargs": {},
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: None"
+  },
+  "calls": []
+ },
+ {
+  "type": null,
+  "managed": false,
+  "kwargs": {
+   "foo": 1
+  },
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: None"
+  },
+  "calls": []
+ },
+ {
+  "type": null,
+  "managed": false,
+  "kwargs": {
+   "max_print_outputs_length": 5
+  },
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: None"
+  },
+  "calls": []
+ },
+ {
+  "type": null,
+  "managed": true,
+  "kwargs": {},
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: None"
+  },
+  "calls": []
+ },
+ {
+  "type": null,
+  "managed": true,
+  "kwargs": {
+   "foo": 1
+  },
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: None"
+  },
+  "calls": []
+ },
+ {
+  "type": null,
+  "managed": true,
+  "kwargs": {
+   "max_print_outputs_length": 5
+  },
+  "result": {
+   "ok": false,
+   "error": "ValueError",
+   "msg": "Unsupported executor type: None"
+  },
+  "calls": []
+ }
+]
