@@ -91,7 +91,8 @@ python3.12 -m venv .venv                          # or python3.11 / python3.10
 .venv/bin/python -c "import smolagents; print(smolagents.__version__)"      # prints 1.27.0.dev0
 ```
 
-The version string is the one in upstream's source at the commit we pinned, `96f33fa`.
+This is v1.26.0: at the upstream commit we pinned, `96f33fa`, the code in `src/` is identical to the v1.26.0 release
+except for this version string.
 
 ## Running the pipeline
 
