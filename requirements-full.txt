@@ -1,0 +1,17 @@
+# Only for "bash demo.sh full" (the whole smolagents test suite).
+-r requirements.txt
+arize-phoenix==20.6.0
+ddgs==9.16.1
+docker==7.2.0
+gradio==6.33.0
+ipython==9.19.1
+markdownify==1.2.4
+mcp==1.30.0
+mcpadapt==0.1.19
+openai==3.63.0
+openinference-instrumentation-smolagents==0.1.54
+opentelemetry-exporter-otlp==1.45.3
+opentelemetry-sdk==1.45.3
+rank-bm25==0.2.2
+websockets==17.4
+Wikipedia-API==0.16.0

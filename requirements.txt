@@ -1,0 +1,18 @@
+# What the demo scripts need (Python 3.11 or 3.12). The versions are the ones we tested with.
+huggingface_hub==2.5.0
+requests==2.34.2
+rich==15.0.0
+Jinja2==3.1.6
+pillow==13.0.0
+python-dotenv==1.2.4
+PyYAML==6.0.4
+numpy==2.4.6
+pandas==3.1.2
+litellm==1.112.1
+lizard==1.26.1
+anyio==4.16.0
+pytest==9.2.0
+pytest-datadir==1.9.0
+pytest-timeout==2.4.0
+scipy==1.17.1
+scikit-learn==1.9.1

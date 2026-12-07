@@ -8,8 +8,11 @@
 # PY=/path/to/python bash demo.sh uses another Python that has smolagents' test dependencies.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
-PY=${PY:-$HOME/cis566-final/smolagents/.venv/bin/python}
-[ -x "$PY" ] || { echo "Python not found: $PY (set PY=...)"; exit 1; }
+if [ -z "${PY:-}" ]; then   # the environment from README step 3, or the one on the Mac where we ran the project
+  PY=$HERE/.venv/bin/python
+  [ -x "$PY" ] || PY=$HOME/cis566-final/smolagents/.venv/bin/python
+fi
+[ -x "$PY" ] || { echo "The Python environment is missing. Do the setup in README.md first."; exit 1; }
 export PYTHONHASHSEED=0 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1
 OUT=$(mktemp -d)
 say()  { printf '\n\033[1;36m=== %s ===\033[0m\n' "$*"; }

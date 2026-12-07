@@ -6,9 +6,12 @@
 #   bash demo_llm.sh qwen new     only the refactored smolagents (also: codex new)
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
-PY=${PY:-$HOME/cis566-final/smolagents/.venv/bin/python}
+if [ -z "${PY:-}" ]; then   # the environment from README step 3, or the one on the Mac where we ran the project
+  PY=$HERE/.venv/bin/python
+  [ -x "$PY" ] || PY=$HOME/cis566-final/smolagents/.venv/bin/python
+fi
 usage() { sed -n '3,6s/^# *//p' "$0"; exit 1; }
-[ -x "$PY" ] || { echo "Python not found: $PY (set PY=...)"; exit 1; }
+[ -x "$PY" ] || { echo "The Python environment is missing. Do the setup in README.md first."; exit 1; }
 LLM=${1:-}
 case "${2:-both}" in old) VERSIONS=original ;; new) VERSIONS=refactored ;; both) VERSIONS="original refactored" ;; *) usage ;; esac
 case "$LLM" in
