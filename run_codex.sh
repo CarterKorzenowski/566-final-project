@@ -1,13 +1,26 @@
 #!/usr/bin/env bash
 # All Codex runs of the final phase, with the model pinned to gpt-6-luna, then the report.
-# Usage: bash run_codex.sh <smolagents_repo>      (the repo that setup.sh created, e.g. ~/cis566-codex/smolagents)
+# Usage: bash run_codex.sh                        (sets everything up in ~/cis566-codex the first time, then runs)
+#        bash run_codex.sh <smolagents_repo>      (uses a checkout that setup.sh already created)
 #
 # Runs one after another, never in parallel: they share the smolagents repo, its working tree and the gate.
 # A run that already has runs/<name>/summary.md is skipped, so the script can be restarted after an interruption.
 # After each run a WARNING is printed if Codex itself errored (llm_error.txt, e.g. a usage limit) in any attempt.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
-REPO=$(cd "$1" && pwd)
+if ! command -v codex >/dev/null; then
+  echo "Error: the Codex CLI is not installed. See 'Requirements' in README.md." >&2; exit 1
+fi
+if [ $# -ge 1 ]; then
+  REPO=$(cd "$1" && pwd) || exit 1
+else
+  WORK=${WORK:-$HOME/cis566-codex}
+  if ! "$WORK/smolagents/.venv/bin/python" -c "import smolagents, lizard, radon, cognitive_complexity" 2>/dev/null; then
+    echo "== first run: setting up $WORK"
+    bash "$HERE/setup.sh" "$WORK" || exit 1
+  fi
+  REPO=$(cd "$WORK/smolagents" && pwd) || exit 1
+fi
 PY=$REPO/.venv/bin/python
 export PATH=$REPO/.venv/bin:$PATH
 MODEL=${MODEL:-codex:gpt-6-luna}     # override with MODEL=codex (the CLI's default model) or another codex:<model>

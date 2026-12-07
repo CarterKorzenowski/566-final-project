@@ -37,11 +37,13 @@ metric and rule.
 
 Overall:
 
-- 58 of 94 Codex attempts were accepted, and every final version passed the full validation.
+- 58 of 94 Codex attempts were accepted, and every final version passed our behavior gate. That is strong evidence,
+  but not proof, that behavior is unchanged.
 - On the original code, average cyclomatic complexity fell by 7 to 14%. `evaluate_ast` went from CCN 58 to 4, and
   `SafeSerializer.to_json_safe` from 43 to 3.
-- A later differential audit of the interpreter found one accepted step that changed behavior: in codex-baseline
-  step 1, `[*a, 3]` now raises a RecursionError.
+- Differential audits after the runs found that 8 of the 59 kept steps (58 by Codex, 1 by Qwen) change behavior on
+  valid inputs the gate does not cover: 7 by Codex and 1 by Qwen. For example, after codex-baseline step 1, `[*a, 3]`
+  raises a RecursionError in the sandbox interpreter. The final report lists all of them.
 
 Results files:
 
@@ -78,29 +80,38 @@ model explicitly.
 - **Not needed**: Ollama or Docker. Tests that need Docker, the Hugging Face Hub or the internet are compared with
   the same tests on the starting version, so failing them the same way is fine.
 
-## Setup (once)
+## Quick start: just smolagents
 
-Run these commands from inside this folder. The work folder you give `setup.sh` must be outside this Git repository
-and should be a **new** folder: if it already contains a `smolagents` checkout, `setup.sh` resets that checkout's
-branches to the versions in the bundle.
+The smolagents source is in `smolagents/`, so you don't need `setup.sh` to read or use it. Python still has to install
+its dependencies once. From inside this folder:
 
 ```bash
-bash setup.sh ~/cis566-codex              # or: bash setup.sh ~/cis566-codex python3.12
+python3.12 -m venv .venv                          # or python3.11 / python3.10
+.venv/bin/pip install -e "./smolagents[toolkit]"
+.venv/bin/python -c "import smolagents; print(smolagents.__version__)"      # prints 1.27.0.dev0
 ```
 
-This takes about 1 minute. It:
+The version string is the one in upstream's source at the commit we pinned, `96f33fa`.
 
-- clones `codebase/smolagents-final.bundle` into `~/cis566-codex/smolagents`, with the branches `baseline`
-  (smolagents v1.26.0) and `hand` (the team's Factory, Chain of Responsibility, Command-style and Strategy
-  refactorings);
-- creates the Python environment `~/cis566-codex/smolagents/.venv`.
-
-## Running
+## Running the pipeline
 
 All 10 Codex runs, in sequence, then the report:
 
 ```bash
-bash run_codex.sh ~/cis566-codex/smolagents
+bash run_codex.sh
+```
+
+You don't need to run `setup.sh` yourself. The first time, `run_codex.sh` calls it to create `~/cis566-codex`, which
+takes a minute or more depending on your connection. The pipeline needs this separate copy of smolagents, not the
+`smolagents/` folder here, because it commits, rolls back and switches between the git branches `baseline` (the
+original) and `hand` (the team's refactorings).
+
+To do the setup by hand, or in another place, give `setup.sh` a **new** folder outside this Git repository. If the
+folder already contains a `smolagents` checkout, `setup.sh` resets that checkout's `baseline` and `hand` branches.
+
+```bash
+bash setup.sh ~/my-folder python3.12
+bash run_codex.sh ~/my-folder/smolagents
 ```
 
 What to expect:
@@ -118,7 +129,7 @@ What to expect:
   skipped. A `WARNING ... llm_error.txt` line means Codex itself failed in that run: delete `runs/<name>` and run the
   script again.
 - **Results**: they will not be identical to ours, because the model's answers vary. The overall picture (most
-  targets kept, every final version behavior-preserving) should be similar. Our results are in `results/`.
+  targets kept, every final version passing the gate) should be similar. Our results are in `results/`.
 
 Watch the progress from a second terminal:
 
@@ -129,6 +140,7 @@ Watch the progress from a second terminal:
 A quick check that everything works (one Codex call, about 6 minutes including the reference checks):
 
 ```bash
+# after the setup (bash setup.sh ~/cis566-codex, or a first start of run_codex.sh)
 PY=~/cis566-codex/smolagents/.venv/bin/python
 $PY run_pipeline.py --repo ~/cis566-codex/smolagents --start baseline --model codex:gpt-6-luna --name smoke --stage1-only
 ```
@@ -171,7 +183,8 @@ report.py            all runs -> report/RESULTS.md and CSV tables
 check_branch.py      gate check of a whole branch against baseline
 progress.py          progress bars of running runs
 METRICS.md           metrics, gate and labels, defined
-setup.sh             one-time setup
+setup.sh             one-time setup (run_codex.sh calls it when needed)
+smolagents/          smolagents source, upstream commit 96f33fa (the baseline), to read or install directly
 pipeline/
   llm.py             model back ends: Codex CLI (codex exec, read-only sandbox), Ollama, Gemini, replay
   stage1.py          target picking
@@ -185,3 +198,8 @@ codebase/            smolagents-final.bundle: baseline (v1.26.0) and hand (team 
 plans/               checklists reused by run_codex.sh (Qwen 7B's checklist; MultiStepAgent.run only)
 results/             report and per-run results of the Codex runs; codex-runs.bundle = Codex's refactored code
 ```
+
+## Credits
+
+smolagents is by Hugging Face (https://github.com/huggingface/smolagents) and is licensed under Apache-2.0; see
+`smolagents/LICENSE`. The copy here is commit `96f33fa` without one test image (`tests/data/000000039769.png`).

@@ -6,7 +6,7 @@
 # Needs git, network access to PyPI, and about 3 GB of disk. Ollama is set up separately (see README).
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd -P)
-PROJECT_ROOT=$(git -C "$HERE" rev-parse --show-toplevel)
+PROJECT_ROOT=$(git -C "$HERE" rev-parse --show-toplevel 2>/dev/null || echo "$HERE")   # $HERE: unpacked from a zip
 PROJECT_ROOT=$(cd "$PROJECT_ROOT" && pwd -P)
 mkdir -p "$1"
 WORK=$(cd "$1" && pwd -P)
@@ -17,7 +17,12 @@ case "$WORK/" in
     exit 1
     ;;
 esac
-PY=${2:-$(command -v python3.11 || command -v python3.12 || command -v python3)}
+PY=${2:-$(command -v python3.11 || command -v python3.12 || command -v python3.10 || command -v python3 || true)}
+if ! "${PY:-python3}" -c 'import sys; sys.exit(not (3, 10) <= sys.version_info[:2] <= (3, 12))' 2>/dev/null; then
+  echo "Error: Python 3.10, 3.11 or 3.12 is needed (found: ${PY:-none})." >&2
+  echo "Install one, e.g. 'brew install python@3.12', then run this again." >&2
+  exit 1
+fi
 BUNDLE=$HERE/codebase/smolagents-final.bundle
 
 echo "== 1. Restore the code (branches: baseline, hand, and the hand-guided refactorings)"
